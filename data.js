@@ -668,39 +668,147 @@ window.HOA={
     ],
     [
       "Weapons",
-      "AAM",
-      "Air-to-air missile",
-      "Conventional aviation weapon class"
+      "AAM-42",
+      "Falcon",
+      "Radar-guided air-to-air missile"
     ],
     [
       "Weapons",
-      "ASM",
-      "Air-to-surface missile",
-      "Conventional strike weapon class"
+      "AAM-9",
+      "Sparrowhawk",
+      "Short-range air-to-air missile"
     ],
     [
       "Weapons",
-      "AGM",
-      "Guided air-to-ground munition",
-      "Precision weapon class"
+      "AAM-71",
+      "Longbow",
+      "Long-range air-to-air missile"
     ],
     [
       "Weapons",
-      "GUN",
-      "Aircraft cannon",
-      "Conventional aircraft armament"
+      "AGM-65",
+      "Lance",
+      "Guided air-to-ground missile"
     ],
     [
       "Weapons",
-      "AC",
+      "GBU-24",
+      "Hammer",
+      "Laser-guided bomb"
+    ],
+    [
+      "Weapons",
+      "GBU-38",
+      "Keystone",
+      "Satellite-guided bomb"
+    ],
+    [
+      "Weapons",
+      "GBU-53",
+      "Needle",
+      "Compact guided bomb"
+    ],
+    [
+      "Weapons",
+      "UGB-12",
+      "Standard bomb",
+      "Unguided general-purpose bomb"
+    ],
+    [
+      "Weapons",
+      "GP-27",
+      "Raptor",
+      "Aircraft gun pod"
+    ],
+    [
+      "Weapons",
+      "ASM-81",
+      "Trident",
+      "Anti-ship missile"
+    ],
+    [
+      "Weapons",
+      "ARM-16",
+      "Shrike",
+      "Anti-radiation missile"
+    ],
+    [
+      "Weapons",
+      "ATGM-19",
+      "Pike",
+      "Anti-tank guided missile"
+    ],
+    [
+      "Weapons",
+      "ACG-30",
+      "Cyclone",
+      "Aircraft cannon"
+    ],
+    [
+      "Weapons",
+      "EW-14",
+      "Shroud",
+      "Electronic warfare pod"
+    ],
+    [
+      "Weapons",
+      "AWM-08",
+      "Arc",
+      "Aetheric weapon module"
+    ],
+    [
+      "Weapons",
+      "RKT-7",
+      "Hail",
+      "Aircraft rocket pod"
+    ],
+    [
+      "Weapons",
+      "TC-120",
+      "Standard tank cannon",
+      "Main battle tank armament"
+    ],
+    [
+      "Weapons",
+      "MG-12",
+      "Sentinel",
+      "Vehicle-mounted machine gun"
+    ],
+    [
+      "Weapons",
+      "AC-35",
+      "Vigil",
+      "Vehicle-mounted autocannon"
+    ],
+    [
+      "Weapons",
+      "ART-155",
+      "Longhammer",
+      "Field artillery weapon class"
+    ],
+    [
+      "Weapons",
+      "CIWS-20",
+      "Breakwater",
+      "Naval close-in defence system"
+    ],
+    [
+      "Weapons",
+      "NT-48",
+      "Marlin",
+      "Naval torpedo"
+    ],
+    [
+      "Weapons",
+      "NCM-60",
+      "Tidebreaker",
+      "Naval cruise missile"
+    ],
+    [
+      "Weapons",
+      "AC-8",
       "Computation core",
       "Magical formula processing equipment"
-    ],
-    [
-      "Weapons",
-      "EW",
-      "Electronic warfare system",
-      "Electronic support and disruption equipment"
     ]
   ],
   "people": [],
