@@ -1,6 +1,6 @@
 /* Official site soundtrack. Files are stored at the GitHub Pages root.
    Page cues are optional; the vocal edition has no automatic page cue.
-   The existing player retains user-initiated playback, page-follow and engine ducking. */
+   The player attempts immediate playback, with a first-interaction fallback, page-follow and engine ducking. */
 window.HOA=window.HOA||{};
 HOA.tracks=[
   {
