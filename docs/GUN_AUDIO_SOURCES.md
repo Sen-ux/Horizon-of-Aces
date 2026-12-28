@@ -22,7 +22,7 @@ The mapping describes the selected real weapon family for a fictional project re
 | GAU-22/A — 25 mm, 4 barrels, rotary | `ca-29`, `ca-29n`, `ca-29d` | Recorded; weapon family |
 | GAU-8/A Avenger — 30 mm, 7 barrels, rotary | `ga-10` | Recorded; weapon family |
 | M230 — 30 mm, 1 barrel, chain | `ah-64` | Recorded; weapon family |
-| BK 27 — 27 mm, 1 barrel, revolver | `ca-18`, `ca-18m`, `ca-17` | Unavailable; no substitute |
+| Mauser BK 27 — 27 mm, 1 barrel, revolver | `ca-18`, `ca-18m`, `ca-17` | Unavailable; no substitute |
 | GSh-30-1 — 30 mm, 1 barrel, single-barrel | `ca-43`, `ca-43m`, `ca-43r`, `ca-43m-voss`, `ca-47`, `sa-34`, `xsf-92` | Unavailable; no substitute |
 | 30M791 — 30 mm, 1 barrel, revolver | `ca-36`, `ea-ca-36`, `sf-61`, `sf-61m`, `xsf-61`, `sf-52`, `xsf-90` | Unavailable; no substitute |
 | GSh-6-23M — 23 mm, 6 barrels, rotary | `if-31` | Unavailable; no substitute |
@@ -71,7 +71,7 @@ The catalog records each high/low-pass cutoff and fade duration. The manifest re
 
 ## Missing source families
 
-- **BK 27 (27 mm):** A reusable, verified BK 27 firing recording is not yet available.
+- **Mauser BK 27 (27 mm):** A reusable, verified Mauser BK 27 firing recording is not yet available.
 - **GSh-30-1 (30 mm):** A reusable, verified GSh-30-1 firing recording is not yet available.
 - **30M791 (30 mm):** A reusable, verified 30 mm aircraft revolver-cannon recording is not yet available.
 - **GSh-6-23M (23 mm):** A reusable, verified GSh-6-23 firing recording is not yet available.
@@ -81,7 +81,7 @@ The catalog records each high/low-pass cutoff and fade duration. The manifest re
 
 Missing previews are deliberate gaps, not aliases to the AH-64 or a different calibre. In particular, a 30 mm chain gun is not presented as a GSh-30-1, a revolver cannon or a twin-barrel aircraft gun. A paired KDA installation is not presented as the native cadence of one isolated KDA cannon.
 
-Research identified potential BK 27 firing videos in Levente B.'s [first-person Gripen report](https://combatant.blog.hu/2020/10/31/oszi_szunetbeli_elesloveszet_a_bakonyban), whose site carries CC BY 4.0. The embedded footage is from the author's Combatant Blog channel. A normal public download did not succeed; no protected access was bypassed and the footage is not included in this bank. Ordinary [Bundeswehr site footage requires prior permission for republication](https://www.bundeswehr.de/de/organisation/marine/benutzerhinweise), so it was not treated as open stock. The KNDS 30M791 music-backed promotional film was excluded. Unverified user uploads and commercial game effects were not substituted.
+Research identified potential Mauser BK 27 firing videos in Levente B.'s [first-person Gripen report](https://combatant.blog.hu/2020/10/31/oszi_szunetbeli_elesloveszet_a_bakonyban), whose site carries CC BY 4.0. The embedded footage is from the author's Combatant Blog channel. A normal public download did not succeed; no protected access was bypassed and the footage is not included in this bank. Ordinary [Bundeswehr site footage requires prior permission for republication](https://www.bundeswehr.de/de/organisation/marine/benutzerhinweise), so it was not treated as open stock. The KNDS 30M791 music-backed promotional film was excluded. Unverified user uploads and commercial game effects were not substituted.
 
 The public-domain [French Mirage close-air-support B-roll](https://www.dvidshub.net/video/604143/82-erqs-det-1-jtacs-conduct-coalition-forces-cas-training) is retained as a research lead. The inspected frames show flybys and ground impacts, but they do not establish the exact cannon or isolate a verified revolver-cannon report. It is not shipped as 30M791 audio. Public-domain [Romanian Gepard live-fire B-roll](https://www.dvidshub.net/video/920608/us-and-romanian-air-defense-live-fire-exercise-saber-strike-2024-b-roll) provides a paired 35 mm lead; it is not substituted for the single KDA, and no unused SPA-35 preview asset or new vehicle audio control is added.
 

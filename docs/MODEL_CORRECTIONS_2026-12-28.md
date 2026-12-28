@@ -11,7 +11,7 @@ Equipment descriptions, packed gun labels, muzzle calibre values and structured 
 | M61 | 20 mm, six-barrel rotary | SF-25, SF-25K, CA-22, CA-24, EA-24, SA-15 |
 | GAU-22/A | 25 mm, four-barrel rotary | CA-29, CA-29N, CA-29D |
 | GAU-8/A | 30 mm, seven-barrel rotary | GA-10 |
-| BK 27 | 27 mm, single-barrel revolver | CA-18, CA-18M, CA-17 |
+| Mauser BK 27 | 27 mm, single-barrel revolver | CA-18, CA-18M, CA-17 |
 | 30M791 | 30 mm, single-barrel revolver | CA-36, EA-CA-36, SF-61, SF-61M, XSF-61, SF-52, XSF-90 |
 | GSh-30-1 family | 30 mm, single barrel | CA-43, CA-43M, CA-43R, CA-43M Voss, CA-47, SA-34, XSF-92 |
 | GSh-6-23M | 23 mm, six-barrel rotary | IF-31 |

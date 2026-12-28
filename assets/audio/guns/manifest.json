@@ -352,14 +352,14 @@
       "nativePlayback": true
     },
     "bk27-27": {
-      "weapon": "BK 27",
+      "weapon": "Mauser BK 27",
       "calibreMm": 27,
       "mechanism": "revolver",
       "barrels": 1,
       "family": "bk27-27",
       "available": false,
       "adapted": false,
-      "reason": "A reusable, verified BK 27 firing recording is not yet available."
+      "reason": "A reusable, verified Mauser BK 27 firing recording is not yet available."
     },
     "gsh301-30": {
       "weapon": "GSh-30-1",
