@@ -10,15 +10,15 @@ export function surface(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
  #ifdef USE_INSTANCING
  q=instanceMatrix*q;
  #endif
- vOp=position;vOn=qn;vXz=(xi*modelMatrix*q).z;}`);
- s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOp,vOn;varying float vXz;uniform sampler2D det;uniform float ds,dk,xs;uniform mat3 normalMatrix;vec3 dA,dN;')
+ vec4 localPoint=xi*modelMatrix*q;vOp=localPoint.xyz;vOn=normalize(transpose(inverse(mat3(xi*modelMatrix)))*qn);vXz=localPoint.z;}`);
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOp,vOn;varying float vXz;uniform sampler2D det;uniform float ds,dk,xs;uniform mat4 xi;vec3 dA,dN;')
  .replace('#include <map_fragment>',`#include <map_fragment>
  if(vXz>xs)discard;
  {vec3 an=pow(abs(normalize(vOn)),vec3(5.));an/=an.x+an.y+an.z;vec3 p=vOp*ds;vec3 a=texture2D(det,p.zy).rgb-.5,b=texture2D(det,p.zx+.37).rgb-.5,c=texture2D(det,p.yx+.71).rgb-.5;vec3 q=p*.137;vec3 e=(texture2D(det,q.zy).rgb-.5)*an.x+(texture2D(det,q.zx).rgb-.5)*an.y+(texture2D(det,q.yx).rgb-.5)*an.z;
- dA=vec3((a.r*an.x+b.r*an.y+c.r*an.z),e.r,0.);dN=(vec3(0.,a.b,a.g)*an.x+vec3(b.b,0.,b.g)*an.y+vec3(c.b,c.g,0.)*an.z)*.62+(vec3(0.,e.b,e.g))*.30;diffuseColor.rgb*=1.+dk*(dA.x*.62+dA.y*.42);}`)
- .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+dk*(dA.x*.42+dA.y*.34),.07,1.);')
- .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal+normalMatrix*dN*dk*.42);')};m.customProgramCacheKey=()=>'surf';return m}
-export function detail(t){t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;U.det.value=t}
+ dA=vec3((a.r*an.x+b.r*an.y+c.r*an.z),e.r,0.);dN=(vec3(0.,a.b,a.g)*an.x+vec3(b.b,0.,b.g)*an.y+vec3(c.b,c.g,0.)*an.z)*.62+(vec3(0.,e.b,e.g))*.30;diffuseColor.rgb*=1.+dk*(dA.x*.28+dA.y*.16);}`)
+ .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+dk*(dA.x*.20+dA.y*.14),.07,1.);')
+ .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal+mat3(viewMatrix*inverse(xi))*dN*dk*.12);')};m.customProgramCacheKey=()=>'surf-physical-v2';return m}
+export function detail(t){if(U.det.value&&U.det.value!==t)U.det.value.dispose();t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;U.det.value=t}
 /* the skin as glass: clear when seen square on, bright toward the edges, with a line of light where the change is passing */
 const shell=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{xs:U.xs,xi:U.xi,xl:U.xl},vertexShader:`varying vec3 n,v;varying float z;uniform mat4 xi;void main(){vec4 q=vec4(position,1.);vec3 m=normal;
  #ifdef USE_INSTANCING

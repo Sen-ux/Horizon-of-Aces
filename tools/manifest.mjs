@@ -17,6 +17,7 @@ fs.writeFileSync(path.join(root,'docs/ASSET_STATUS.md'),`# Asset status
 | assets/map | World picture at three sizes, clouds | ${size('assets/map')} | Generated for this site |
 | assets/models | ${H.equipment.filter(own).length} original 3D models and one scale figure | ${size('assets/models')} | Made for this site in Blender |
 | assets/audio/engines | Engine loops, one for each aircraft and each ground vehicle | ${size('assets/audio/engines')} | Made for this site from openly licensed recordings, see AUDIO_CREDITS.md |
+| assets/audio/ambience | Four original environmental beds: apron, hangar, sea and altitude | ${size('assets/audio/ambience')} | Generated for this site with OpenAI Sound, see AMBIENCE_CREDITS.md |
 | assets/ui | Interface mark, sea, high-altitude and orbital skies | ${size('assets/ui')} | Made for this site |
 | assets/fonts | Saira, B612, B612 Mono | ${size('assets/fonts')} | SIL Open Font Licence |
 

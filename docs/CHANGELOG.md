@@ -1,5 +1,16 @@
 # Overhaul change log
 
+## 28 December 2026 — rendering, atmosphere and accessible music
+
+- Replaced ordinary page-door transitions with short cancellable instrument scans; refined the dedicated hangar reveal and reduced-motion behaviour.
+- Added a labelled Music control, compact accessible transport/seek/volume controls and a native hangar player dialog using the same persistent audio element.
+- Added physical paint and canopy finishes, consistent object-space surface detail, adaptive reflections/shadows, displaced water, and conservative CA-29/CA-43 body-normal seam repairs.
+- Added cloud movement and shade, low fog, sunlight scattering, apron lamp shafts, subtle structure weathering, cockpit stairs, tow tractors, power carts and chocks.
+- Added four original environment ambience beds, scene crossfades, engine ducking and independent saved volume.
+- Added automatic quality degradation/recovery plus manual High, Balanced and Performance presets, and independent Weather/Ground equipment controls.
+- Fixed stale location loading, cockpit material restoration, deferred focus races and graphics-recovery lifecycle issues.
+- See [IMMERSION_UPDATE.md](IMMERSION_UPDATE.md) for implementation, validation and the available review environment's visual/audio limitations.
+
 ## 28 December 2026 — world histories, service dossiers and usability
 
 - Added nine national histories with 63 chapters, ten chronology entries, eight aviation essays and five conflict studies. The collection has chapter navigation, searchable content, direct links, pins, aircraft references and links back to each nation and the atlas.

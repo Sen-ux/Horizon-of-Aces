@@ -17,13 +17,14 @@ Open `http://localhost:8000`. Use a local server rather than opening `index.html
 ```sh
 node tools/validate.mjs
 node tools/model-check.mjs
+node tools/rendering-check.mjs
 ```
 
 The first command checks the source registers, references, historical chapters, personnel dossier coverage, scripts, styles, music and model assets. The second examines the existing model geometry. Geometry checks do not replace viewing a model and testing its moving parts in a WebGL-capable browser.
 
 The deployed site is served from this repository through GitHub Pages. Preserve `.nojekyll` and relative asset paths. After publishing changes, verify the live page and the Pages deployment; a successful commit alone does not establish that a new deployment is visible yet.
 
-The latest content, usability and validation notes are in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
+The latest rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
 
 ## Explore
 
@@ -68,20 +69,24 @@ The current seven tracks are user-supplied MP3s in the repository root, referenc
 
 The compact header player collapses without replacing the audio element. It remembers the selected track and position. Page soundtrack switching is opt-in through Preferences; it is off by default so navigation continues the current track. The site attempts playback on entry and retries on the first eligible interaction if the browser requires one.
 
-Engine and effect volume controls are independent. The master mute remains available while audio is active. Engine sources and licence requirements are documented in `docs/AUDIO_CREDITS.md`.
+The header's labelled Music control and the viewer's Music dialog use the same player. Engine, effect and environmental ambience volumes are independent. The master mute remains available while audio is active. Engine sources and licence requirements are documented in `docs/AUDIO_CREDITS.md`; the four original environment beds are described in `docs/AMBIENCE_CREDITS.md`.
 
 ## Main presentation files
 
 - `index.html`: page shell and script order.
 - `css/site.css`: original airfield theme, atlas and hangar styling.
 - `css/archive.css`: reading views, service dossier presentation and usability refinements.
+- `css/immersion.css`: instrument graphics, transitions and accessible music controls.
 - `js/core.js`: routing, search index, storage and navigation history.
 - `js/pages.js`: core page templates and personnel-file shell.
 - `js/lore-ui.js`: historical collection and chapter navigation.
 - `js/dossier-ui.js`: service-record sections.
 - `js/app.js`: search, menus, comparison, preferences and modal behavior.
 - `js/player.js`: continuous soundtrack playback.
-- `js/viewer.js`, `js/bases.js`, `js/xray.js`: 3D inspection.
+- `js/viewer.js`, `js/bases.js`, `js/xray.js`: 3D inspection and base lighting.
+- `js/rendering.js`: physical materials, water geometry and adaptive rendering budget.
+- `js/atmosphere.js`: clouds, fog, light shafts and model-aware ground equipment.
+- `js/ambience.js`: scene ambience, crossfades, visibility and mixer integration.
 
 ## Licences
 

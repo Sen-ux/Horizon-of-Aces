@@ -10,13 +10,14 @@
 | assets/map | World picture at three sizes, clouds | 11 files, 2.4 MB | Generated for this site |
 | assets/models | 96 original 3D models and one scale figure | 465 files, 169.1 MB | Made for this site in Blender |
 | assets/audio/engines | Engine loops, one for each aircraft and each ground vehicle | 64 files, 23.3 MB | Made for this site from openly licensed recordings, see AUDIO_CREDITS.md |
+| assets/audio/ambience | Four original environmental beds: apron, hangar, sea and altitude | 4 files, 1.4 MB | Generated for this site with OpenAI Sound, see AMBIENCE_CREDITS.md |
 | assets/ui | Interface mark, sea, high-altitude and orbital skies | 19 files, 1.4 MB | Made for this site |
 | assets/fonts | Saira, B612, B612 Mono | 10 files, 0.4 MB | SIL Open Font Licence |
 
 ## Still missing
 
 - **Portraits:** 237 of 237. Placeholders are drawn by the site from each person's trade and colours. No downtime art is shown.
-- **Music:** 0 songs loaded.
+- **Music:** 7 songs loaded.
 - **Company facilities:** no base picture for Black Meridian, Iron Covenant, Nachtfalke, Red Standard, Pelagic. Those pages show the emblem instead.
 - **Public story address:** not supplied, so there is no Play button.
 - **3D models:** none missing. Every record has one.
