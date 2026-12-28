@@ -2,29 +2,57 @@
    only bounded instance transforms and small terrain-conforming patches are
    built on a location change. Wind is a shared GPU deformation in colour/depth. */
 import * as T from './vendor/three.min.js';
-import {createBaseSurfaceSampler} from './terrain.js?v=20261228-field-audio';
+import {createBaseSurfaceSampler} from './terrain.js?v=20261228-grass';
+import {WIND_FIELD_GLSL,createWindUniforms,copyWindUniforms} from './wind-field.js?v=20261228-grass';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),hash=(x,z)=>{const n=Math.sin(x*127.1+z*311.7)*43758.5453123;return n-Math.floor(n);},UP=new T.Vector3(0,1,0);
 const ROOT='assets/vendor/',FLOWER_BASES=new Set(['fort-halden','fort-halden-mobilised','falkenheim','montclair','brunnthal','ravenswick','vultureni']);
 const FILES={trees:'hoa-woodland/trees.glb',daisy:'hoa-meadow/meadow-daisy-cluster.glb',daffodil:'hoa-meadow/meadow-daffodil-yellow.glb',...Object.fromEntries(['06','11','12','16','17'].map(n=>['stick'+n,'hoa-forest-floor/sticks/stick-'+n+'.glb']))};
 export const LANDSCAPE_WIND=`
-uniform vec2 hoaAssetWind;uniform float hoaAssetTime,hoaAssetSpan,hoaAssetFlex;
+${WIND_FIELD_GLSL}
+uniform float hoaAssetSpan,hoaAssetCompliance,hoaAssetFrequency,hoaAssetDamping,hoaAssetMaxBend;
 #ifdef HOA_WIND_WEIGHTS
 attribute vec3 _wind;
 #endif
-vec3 hoaBendAsset(vec3 p){
+mat4 hoaAssetTransform(){
  mat4 hm=modelMatrix;
  #ifdef USE_INSTANCING
  hm=modelMatrix*instanceMatrix;
  #endif
- float w=clamp(p.y/max(.01,hoaAssetSpan),0.,1.),phase=0.,flutter=.18;
+ return hm;
+}
+float hoaAssetWeightAt(vec3 p){
+ float w=clamp(p.y/max(.01,hoaAssetSpan),0.,1.);
  #ifdef HOA_WIND_WEIGHTS
- w=clamp(_wind.x,0.,1.);phase=_wind.y*6.2831853;flutter=_wind.z;
+ w=clamp(_wind.x,0.,1.);
  #endif
- vec3 root=hm[3].xyz;float height=length(hm[1].xyz)*hoaAssetSpan;
- float gust=.78+.22*sin(dot(root.xz,vec2(.091,.063))-hoaAssetTime*1.35);
- vec2 bend=hoaAssetWind*gust+vec2(-hoaAssetWind.y,hoaAssetWind.x)*sin(hoaAssetTime*3.2+phase)*flutter*.05;
- vec3 offset=vec3(bend.x,-dot(bend,bend)*.14,bend.y)*height*w*w*hoaAssetFlex;
- return p+vec3(dot(offset,hm[0].xyz)/max(1e-8,dot(hm[0].xyz,hm[0].xyz)),dot(offset,hm[1].xyz)/max(1e-8,dot(hm[1].xyz,hm[1].xyz)),dot(offset,hm[2].xyz)/max(1e-8,dot(hm[2].xyz,hm[2].xyz)));
+ return w;
+}
+vec3 hoaAssetTipLocal(){
+ mat4 hm=hoaAssetTransform();vec3 root=hm[3].xyz;
+ float height=length(hm[1].xyz)*hoaAssetSpan,flex=1.;
+ #ifdef HOA_WIND_WEIGHTS
+ flex=mix(.75,1.25,clamp(_wind.z,0.,1.));
+ #endif
+ // The shared advected field is the sole forcing. Source weights describe
+ // anchoring/compliance; trees and flowers filter it with different springs.
+ vec2 velocity=hoaWindResponseAt(root.xz,height,hoaAssetFrequency,hoaAssetDamping);
+ vec2 drag=velocity*length(velocity)*hoaAssetCompliance*flex;
+ drag/=1.+length(drag)/max(.01,hoaAssetMaxBend);
+ vec3 offset=vec3(drag.x,-min(.18,dot(drag,drag)*.38),drag.y)*height;
+ return vec3(dot(offset,hm[0].xyz)/max(1e-8,dot(hm[0].xyz,hm[0].xyz)),dot(offset,hm[1].xyz)/max(1e-8,dot(hm[1].xyz,hm[1].xyz)),dot(offset,hm[2].xyz)/max(1e-8,dot(hm[2].xyz,hm[2].xyz)));
+}
+vec3 hoaBendAsset(vec3 p){
+ float w=hoaAssetWeightAt(p);return p+hoaAssetTipLocal()*w*w;
+}
+vec3 hoaAssetNormal(vec3 p,vec3 n){
+ // Inverse transpose of the local height-bend Jacobian. It keeps lighting
+ // aligned with the bent stem/card instead of using the undeformed normal.
+ vec3 gradient=hoaAssetTipLocal()*(2.*hoaAssetWeightAt(p)/max(.01,hoaAssetSpan));
+ return normalize(n-vec3(0.,dot(n,gradient)/max(.25,1.+gradient.y),0.));
+}
+vec3 hoaAssetTangent(vec3 p,vec3 tangent){
+ vec3 gradient=hoaAssetTipLocal()*(2.*hoaAssetWeightAt(p)/max(.01,hoaAssetSpan));
+ return normalize(tangent+gradient*tangent.y);
 }`;
 export const LANDSCAPE_FOG=`
 uniform sampler2D hoaAssetSky;uniform float hoaAssetFog,hoaAssetHasSky,hoaAssetNight;varying vec3 hoaAssetWorld;
@@ -34,7 +62,7 @@ vec3 hoaAssetHaze(vec3 c){if(hoaAssetHasSky<.5)return c;vec3 v=hoaAssetWorld-cam
 
 export function createLandscapeAssets({scene,baseUniforms={},onChange=()=>{},loadGLTF,loadTexture}={}){
  const group=new T.Group;group.name='supplied-landscape-assets';scene.add(group);const treeGroup=new T.Group,flowerGroup=new T.Group,stickGroup=new T.Group,patchGroup=new T.Group;treeGroup.name='supplied-woodland-trees';flowerGroup.name='sparse-meadow-flowers';stickGroup.name='forest-stick-clutter';patchGroup.name='conforming-forest-floor';group.add(treeGroup,flowerGroup,stickGroup,patchGroup);
- const U={time:{value:0},wind:{value:new T.Vector2},sky:baseUniforms.sky||{value:null},fog:baseUniforms.fogk||{value:.0015},night:baseUniforms.night||{value:0},hasSky:{value:0}};
+ const field=createWindUniforms(),U={...field,time:field.hoaWindTime,wind:{value:new T.Vector2},sky:baseUniforms.sky||{value:null},fog:baseUniforms.fogk||{value:.0015},night:baseUniforms.night||{value:0},hasSky:{value:0}};
  const assets=new Map,variants=new Map,pending=new Map,instanceMeshes=[],ownedMaterials=new Set,patchGeometries=new Set,materialCache=new Map;
  let base=null,terrain=null,living=null,name='',active=false,visible=true,disposed=false,requested=false,dirty=true,floorTextures=null,floorPending=null,rebuildQueued=false,loadingBatches=0,rebuildPending=false,layoutVersion=0;
  const stats={active:false,trees:0,flowers:0,sticks:0,patches:0,patchTriangles:0,draws:0,triangles:0,visibleDraws:0,visibleTriangles:0,quality:0,windBufferUploads:0,textureTier:1024,assetStates:{},placements:[],patchCells:[],errors:[],layoutVersion:0};
@@ -55,13 +83,13 @@ export function createLandscapeAssets({scene,baseUniforms={},onChange=()=>{},loa
  function loadAssets(){requested=true;if(disposed||!active)return Promise.resolve(false);const keys=['trees',...Object.keys(FILES).filter(k=>k.startsWith('stick'))];if(FLOWER_BASES.has(name))keys.push('daisy','daffodil');loadingBatches++;return Promise.all([...keys.map(oneAsset),floorAsset()]).then(a=>a.some(Boolean)).finally(()=>{loadingBatches--;if(!loadingBatches&&rebuildPending)queueRebuild();});}
  function patchMaterial(){const key='floor';if(materialCache.has(key))return materialCache.get(key);const m=new T.MeshStandardMaterial({map:floorTextures.base,normalMap:floorTextures.normal,aoMap:floorTextures.orm,roughnessMap:floorTextures.orm,metalnessMap:floorTextures.orm,roughness:1,metalness:1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});ownedMaterials.add(m);m.onBeforeCompile=s=>{fogHook(s);s.vertexShader='attribute float hoaEdge;varying float hoaPatchEdge;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nhoaPatchEdge=hoaEdge;');s.fragmentShader='varying float hoaPatchEdge;\n'+s.fragmentShader.replace('#include <alphatest_fragment>','#include <alphatest_fragment>\nfloat hoaThreshold=fract(sin(dot(floor(hoaAssetWorld.xz*23.),vec2(12.9898,78.233)))*43758.5453);if(hoaPatchEdge<hoaThreshold)discard;');};m.customProgramCacheKey=()=> 'hoa-forest-patch-v1';materialCache.set(key,m);return m;}
  function fogHook(s){Object.assign(s.uniforms,{hoaAssetSky:U.sky,hoaAssetFog:U.fog,hoaAssetNight:U.night,hoaAssetHasSky:U.hasSky});s.vertexShader='varying vec3 hoaAssetWorld;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 hoaWorld=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nhoaWorld=instanceMatrix*hoaWorld;\n#endif\nhoaAssetWorld=(modelMatrix*hoaWorld).xyz;');s.fragmentShader=LANDSCAPE_FOG+'\n'+s.fragmentShader.replace('#include <tonemapping_fragment>','gl_FragColor.rgb=hoaAssetHaze(gl_FragColor.rgb);\n#include <tonemapping_fragment>');}
- function materialsFor(part,kind,span){const key=part.geometry.uuid+':'+kind;if(materialCache.has(key))return materialCache.get(key);const m=part.material.clone(),depth=new T.MeshDepthMaterial({depthPacking:3201,map:m.map,alphaMap:m.alphaMap,alphaTest:m.alphaTest,side:m.side}),moving=kind==='tree'||kind==='flower';ownedMaterials.add(m);ownedMaterials.add(depth);const uniforms={hoaAssetWind:U.wind,hoaAssetTime:U.time,hoaAssetSpan:{value:span},hoaAssetFlex:{value:kind==='tree'?.12:.36}};
-  const windHook=s=>{Object.assign(s.uniforms,uniforms);s.vertexShader=LANDSCAPE_WIND+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaBendAsset(transformed);');};if(moving){const defines=part.geometry.attributes._wind?{HOA_WIND_WEIGHTS:1}:{};m.defines={...m.defines,...defines};depth.defines={...depth.defines,...defines};depth.onBeforeCompile=windHook;depth.customProgramCacheKey=()=> 'hoa-landscape-depth-v1-'+kind;}
-  m.onBeforeCompile=s=>{fogHook(s);if(moving)windHook(s);};m.customProgramCacheKey=()=> 'hoa-landscape-colour-v1-'+kind;const result={material:m,depth};materialCache.set(key,result);return result;
+ function materialsFor(part,kind,span){const key=part.geometry.uuid+':'+kind;if(materialCache.has(key))return materialCache.get(key);const m=part.material.clone(),depth=new T.MeshDepthMaterial({depthPacking:3201,map:m.map,alphaMap:m.alphaMap,alphaTest:m.alphaTest,side:m.side}),moving=kind==='tree'||kind==='flower',tree=kind==='tree';ownedMaterials.add(m);ownedMaterials.add(depth);const uniforms={...field,hoaAssetSpan:{value:span},hoaAssetCompliance:{value:tree?.0042:.013},hoaAssetFrequency:{value:tree?1.9:8.8},hoaAssetDamping:{value:tree?.82:.76},hoaAssetMaxBend:{value:tree?.32:.55}};
+  const windHook=(s,normals=false)=>{Object.assign(s.uniforms,uniforms);s.vertexShader=LANDSCAPE_WIND+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaBendAsset(transformed);');if(normals)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=hoaAssetNormal(position,objectNormal);\n#ifdef USE_TANGENT\nobjectTangent=hoaAssetTangent(position,objectTangent);\n#endif');};if(moving){const defines=part.geometry.attributes._wind?{HOA_WIND_WEIGHTS:1}:{};m.defines={...m.defines,...defines};depth.defines={...depth.defines,...defines};depth.onBeforeCompile=s=>windHook(s);depth.customProgramCacheKey=()=> 'hoa-landscape-depth-v2-shared-wind-'+kind;}
+  m.onBeforeCompile=s=>{fogHook(s);if(moving)windHook(s,true);};m.customProgramCacheKey=()=> 'hoa-landscape-colour-v2-shared-wind-'+kind;const result={material:m,depth};materialCache.set(key,result);return result;
  }
  function batch(variant,placements,kind,parent){if(!placements.length)return;const buckets=new Map,tile=kind==='tree'?240:kind==='flower'?180:240;for(const p of placements){const key=Math.floor(p.x/tile)+':'+Math.floor(p.z/tile);let b=buckets.get(key);if(!b)buckets.set(key,b=[]);b.push(p);}
   for(const items of buckets.values())for(const part of variant.parts){const M=materialsFor(part,kind,variant.height),mesh=new T.InstancedMesh(part.geometry,M.material,items.length);mesh.name='supplied-'+kind+'-'+variant.label;mesh.customDepthMaterial=M.depth;mesh.castShadow=kind!=='stick';mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.raycast=()=>{};
-   items.forEach((p,i)=>{rotation.setFromAxisAngle(UP,p.yaw??hash(p.x+13,p.z)*Math.PI*2);if(p.normal){tilt.setFromUnitVectors(UP,p.normal);rotation.premultiply(tilt);}matrix.compose(position.set(p.x,p.y,p.z),rotation,scale.setScalar(p.scale??1));mesh.setMatrixAt(i,matrix);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.boundingBox.expandByScalar(kind==='tree'?3:.35);mesh.boundingSphere.radius+=kind==='tree'?3:.35;mesh.userData={landscapeKind:kind,capacity:items.length,triangles:part.triangles,variant:variant.label};parent.add(mesh);instanceMeshes.push(mesh);stats.draws++;stats.triangles+=items.length*part.triangles;
+   items.forEach((p,i)=>{rotation.setFromAxisAngle(UP,p.yaw??hash(p.x+13,p.z)*Math.PI*2);if(p.normal){tilt.setFromUnitVectors(UP,p.normal);rotation.premultiply(tilt);}matrix.compose(position.set(p.x,p.y,p.z),rotation,scale.setScalar(p.scale??1));mesh.setMatrixAt(i,matrix);});mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();const windMargin=kind==='tree'?items.reduce((r,p)=>Math.max(r,variant.height*(p.scale??1)*.33),3):.35;mesh.boundingBox.expandByScalar(windMargin);mesh.boundingSphere.radius+=windMargin;mesh.userData={landscapeKind:kind,capacity:items.length,triangles:part.triangles,variant:variant.label};parent.add(mesh);instanceMeshes.push(mesh);stats.draws++;stats.triangles+=items.length*part.triangles;
   }
  }
  function rebuild(){clearLayout();stats.active=active;group.visible=visible&&active;stats.layoutVersion=++layoutVersion;if(!active){dirty=true;return;}const sampler=createBaseSurfaceSampler(base,{radius:720}),obstacles=(living?.getColliders?.()||[]).filter(b=>b.userData?.id!=='tree-trunk');
@@ -80,7 +108,7 @@ export function createLandscapeAssets({scene,baseUniforms={},onChange=()=>{},loa
   dirty=true;
  }
  function setEnvironment({name:next='studio',base:nextBase=null,terrain:nextTerrain=null,living:nextLiving=null}={}){if(disposed)return;if(next===name&&nextBase===base&&nextTerrain===terrain&&nextLiving===living)return;clearLayout();base=nextBase;terrain=nextTerrain;living=nextLiving;name=next;active=!!base&&!base.B?.x&&name!=='severograd'&&!['sea','sky','space','studio'].includes(name);rebuild();if(requested)loadAssets();}
- function update({camera,quality=0,wind=null,calm=false,weatherEnabled=true}={}){if(disposed||!visible||!active)return {animated:false,dirty:false,shadowDirty:false};const level=clamp(quality|0,0,3),enabled=weatherEnabled&&!calm&&(wind?.enabled??true);if(enabled&&wind){U.time.value=wind.time?.value??U.time.value;U.wind.value.copy(wind.vector?.value||wind.vector||U.wind.value);}U.hasSky.value=U.sky.value?1:0;let changed=dirty,shadowDirty=dirty,draws=0,triangles=0;dirty=false;stats.quality=level;
+ function update({camera,quality=0,wind=null,calm=false}={}){if(disposed||!visible||!active)return {animated:false,dirty:false,shadowDirty:false};const level=clamp(quality|0,0,3),enabled=!calm&&(wind?.enabled??!!wind);if(enabled&&wind){copyWindUniforms(field,wind);U.wind.value.copy(field.hoaWindBase.value).multiplyScalar(.065);}U.hasSky.value=U.sky.value?1:0;let changed=dirty,shadowDirty=dirty,draws=0,triangles=0;dirty=false;stats.quality=level;
   for(const q of instanceMeshes){const kind=q.userData.landscapeKind,d=camera?Math.max(0,q.boundingSphere.center.distanceTo(camera.position)-q.boundingSphere.radius):0,range=(kind==='tree'?[1050,800,600,420]:kind==='flower'?[100,80,55,30]:[130,100,65,35])[level],ratio=(kind==='tree'?[1,.85,.62,.40]:[1,.75,.45,.25])[level],count=Math.max(1,Math.floor(q.userData.capacity*ratio)),on=d<range,cast=on&&level<3&&d<(kind==='tree'?[150,110,65,0]:[65,45,25,0])[level];if(q.visible!==on||q.count!==(on?count:0)){changed=true;shadowDirty=true;}if(q.castShadow!==cast)shadowDirty=true;q.visible=on;q.count=on?count:0;q.castShadow=cast;if(on){draws++;triangles+=count*q.userData.triangles;}if(enabled&&U.wind.value.lengthSq()>1e-8&&cast&&(kind==='tree'||kind==='flower'))shadowDirty=true;}
   for(const q of patchGroup.children){const sphere=q.geometry.boundingSphere,d=camera?Math.max(0,sphere.center.distanceTo(camera.position)-sphere.radius):0,on=d<[300,250,180,120][level];if(q.visible!==on)changed=true;q.visible=on;if(on){draws++;triangles+=q.geometry.index.count/3;}}
   stats.visibleDraws=draws;stats.visibleTriangles=triangles;return {animated:enabled&&U.wind.value.lengthSq()>1e-8&&(stats.trees>0||stats.flowers>0),dirty:changed,shadowDirty,stats};

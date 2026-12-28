@@ -32,9 +32,11 @@ coastal apron in its source layout rather than that runway layer; it is checked
 against its compound and coast. These distances are scene-design choices,
 not claims of compliance with an aviation or perimeter-security standard.
 
-Grass blades have a closed cross-section and several height segments. Near
-tiles follow a walking camera and are constructed in small batches; bending
-stays in the GPU shader. Existing licensed grass clumps remain accent assets.
+The grass layer uses the six supplied Realtime Grass variants by mfhscoobydoo,
+with their original cutout textures and authored curved shapes. These replace
+the earlier procedural blade layer and sparse grass accents. Near tiles follow
+a walking camera in bounded batches; bending stays in the GPU shader. See
+[REALTIME_GRASS_UPDATE.md](REALTIME_GRASS_UPDATE.md) for source details and limits.
 The outer terrain extends from the original field to a 3.8 km horizon with
 coast-aware sampling, providing continuous ground under the distant view.
 
@@ -42,9 +44,9 @@ Each operational variant adds two service structures appropriate to its
 profile, a faction flag, a windsock, four suspended signs or lights, and 96
 additional trees placed against source-surface and clearance checks. Existing
 tree clusters also receive wind deformation. The shared, damped wind state
-drives grass, cloth, tree movement and the weighted suspended props. Weather
-and reduced-motion preferences stop environmental animation without uploading
-new grass vertices each frame. Flag and windsock depth shaders match their
+drives grass, cloth, tree movement and the weighted suspended props. Wind runs automatically, independently of the visual Weather toggle.
+Reduced-motion preferences and inactive viewers freeze environmental animation
+without uploading new grass vertices each frame. Flag and windsock depth shaders match their
 visible deformation; their dynamic shadows are distance- and quality-limited.
 
 The uploaded wind-mod archive was used to understand the desired behaviour.
@@ -66,7 +68,8 @@ clusters. Up to 42 scanned sticks and 14 terrain-conforming forest-floor patches
 add ground detail under trees, with pavement and water excluded.
 
 - [Low Poly Tree Scene Free — Nicholas-3D](../assets/vendor/hoa-woodland/SOURCE.md):
-  two tree variants and grass clumps; **CC BY 4.0**, with the source's NoAI
+  two tree variants (its archived grass clumps are no longer loaded);
+  **CC BY 4.0**, with the source's NoAI
   notice retained.
 - [Low poly trees, flowers and grass — MMC Works](../assets/vendor/hoa-meadow/SOURCE.md):
   daisy and daffodil accents; **CC BY 4.0**, with the source's
@@ -125,8 +128,9 @@ when the flow is switched off or the explorer closes.
 This is an illustrative CFD-style view. It does not resolve detailed terrain,
 porous fencing, aerodynamic boundary layers, engineering turbulence models or
 aircraft aerodynamics, and is not validated for design or safety decisions.
-Its label in the interface states that limitation. The visual wind controls
-set the environmental wind and the solver's inflow; the simulation is not a
+Its label in the interface states that limitation. There are no visible wind
+controls: the diagnostic solver samples the automatic environmental field for
+its inflow. The optional flow view does not control vegetation and is not a
 structural-load analysis of the moving flags or grass.
 
 ## Validation and remaining visual review
@@ -166,6 +170,8 @@ node tools/perimeter-check.mjs
 node tools/base-tour-check.mjs
 node tools/base-tour-layout-check.mjs
 node tools/living-airfield-check.mjs
+node tools/realtime-grass-check.mjs
+node tools/wind-field-check.mjs
 node tools/landscape-assets-check.mjs
 node tools/airfield-support-check.mjs
 node tools/engineering-check.mjs

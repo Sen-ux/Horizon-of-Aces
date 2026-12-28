@@ -2,7 +2,8 @@
    set of suspended signs and lamps use damped hinges with different inertia.
    All flags use the project's own faction artwork. No external game assets. */
 import * as T from './vendor/three.min.js';
-import {createBaseSurfaceSampler} from './terrain.js?v=20261228-field-audio';
+import {createBaseSurfaceSampler} from './terrain.js?v=20261228-grass';
+import {WIND_FIELD_GLSL,createWindUniforms,copyWindUniforms,sampleWindUniforms,stepWindSpring} from './wind-field.js?v=20261228-grass';
 
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),hash=(x,z)=>{const n=Math.sin(x*127.1+z*311.7)*43758.5453123;return n-Math.floor(n);},UP=new T.Vector3(0,1,0);
 const PROFILES={
@@ -19,25 +20,31 @@ const PROFILES={
  'crows-rest':{label:'CONTRACT SUPPORT',colour:'#8c8065',role:'contractor-workshop'},
  'crows-rest-dusk':{label:'CONTRACT SUPPORT',colour:'#8c8065',role:'contractor-workshop'}
 };
-export const CLOTH_DEFORMATION=`
-uniform float hoaWindTime,hoaClothWidth,hoaClothKind,hoaClothPhase;
-uniform vec2 hoaWind;
-vec3 hoaCloth(vec3 p){float u=clamp(p.x/hoaClothWidth,0.,1.),strength=clamp(length(hoaWind)*2.5,0.,1.8);
- float travel=hoaWindTime*3.2-u*7.+hoaClothPhase;
- float wave=sin(travel+p.y*1.5)*.18+sin(travel*1.73-p.y*2.4)*.055;
- p.z+=wave*u*u*strength;p.y-=u*u*(.24/(.35+strength));
- if(hoaClothKind>.5){p.y+=sin(travel*.67)*u*u*strength*.08;p.z+=sin(travel*.71)*u*u*strength*.08;}
- return p;}`;
+export const CLOTH_DEFORMATION=WIND_FIELD_GLSL+`
+uniform float hoaClothWidth,hoaClothKind,hoaClothPhase;
+vec3 hoaCloth(vec3 p){
+ float u=clamp(p.x/hoaClothWidth,0.,1.);vec3 root=modelMatrix[3].xyz;
+ vec2 air=hoaWindResponseAt(root.xz,hoaClothKind>.5?5.25:6.25,hoaClothKind>.5?5.2:9.,.72);
+ float speed=length(air),pressure=.6125*speed*speed,taut=pressure/(pressure+12.);
+ // Flow-driven vortex shedding (Strouhal number 0.2), not an object clock.
+ float phase=hoaWindDistance*(1.256637/max(.1,hoaClothWidth))-u*6.2+hoaClothPhase;
+ float wave=(sin(phase+p.y*.9)+.23*sin(phase*2.-p.y*1.4))*.13*taut;
+ float lateral=dot(air,normalize(modelMatrix[2].xyz).xz)*speed*.012;
+ p.z+=clamp(lateral+wave,-.62,.62)*u*u;
+ p.y-=u*u*mix(hoaClothKind>.5?.72:.92,.09,taut);
+ p.x-=u*u*.06*(1.-taut);
+ return p;
+}`;
 
 export function createLivingAirfield({scene,baseUniforms={},onChange=()=>{}}){
  const group=new T.Group;group.name='living-airfield';scene.add(group);const trees=new T.Group;trees.name='additional-wind-trees';group.add(trees);
  const structures=new T.Group;structures.name='base-specific-support-buildings';group.add(structures);const flags=new T.Group;flags.name='wind-driven-flags-and-windsocks';group.add(flags);
  const treePlacements=[];let treeReplacement=false;
  const geometries=new Set,materials=new Set,textures=new Set,instances=[],pendulums=[],cloth=[],colliders=[],lights=[],originalFlags=[],originalTrees=[],treeMaterials=new Map;
- const U={time:{value:0},wind:{value:new T.Vector2},width:{value:2.8},kind:{value:0},phase:{value:0}};
+ const sharedWind=createWindUniforms(),U={time:sharedWind.hoaWindTime,wind:{value:new T.Vector2},sharedWind,width:{value:2.8},kind:{value:0},phase:{value:0}};
  const stats={active:false,trees:0,structures:0,flags:0,windsocks:0,pendulums:0,colliders:0,draws:0,triangles:0,placements:[],windBufferUploads:0,profile:'',lighting:'day',buildMilliseconds:0};
  let currentBase=null,currentName='',sampler=null,surfaceAt=null,profile=null,active=false,visible=true,disposed=false,epoch=0,dirty=true,night=0,windEnabled=true;
- const matrix=new T.Matrix4,position=new T.Vector3,rotation=new T.Quaternion,scale=new T.Vector3;
+ const matrix=new T.Matrix4,position=new T.Vector3,rotation=new T.Quaternion,scale=new T.Vector3,localAir=new T.Vector2;
  const keep=g=>(geometries.add(g),g),mat=m=>(materials.add(m),m),boxGeometry=keep(new T.BoxGeometry(1,1,1)),cylinderGeometry=keep(new T.CylinderGeometry(1,1,1,16));
  const steel=mat(new T.MeshStandardMaterial({color:'#667773',roughness:.58,metalness:.65})),concrete=mat(new T.MeshStandardMaterial({color:'#8b8b7c',roughness:.93})),dark=mat(new T.MeshStandardMaterial({color:'#263636',roughness:.67,metalness:.25})),white=mat(new T.MeshStandardMaterial({color:'#d7d4bc',roughness:.7})),orange=mat(new T.MeshStandardMaterial({color:'#bb743c',roughness:.7})),glass=mat(new T.MeshStandardMaterial({color:'#4f7880',roughness:.25,metalness:.4}));
  function mesh(parent,g,m,p=[0,0,0],s=[1,1,1]){const q=new T.Mesh(g,m);q.position.set(...p);q.scale.set(...s);q.castShadow=q.receiveShadow=true;q.raycast=()=>{};parent.add(q);return q;}
@@ -57,10 +64,10 @@ export function createLivingAirfield({scene,baseUniforms={},onChange=()=>{}}){
   pivot.userData.windAttachment={kind:type,weight,mass,length:sign?.31:.48,hinge:sign?'x':'z'};pendulums.push({pivot,angle:0,velocity:0,mass,length:sign?.31:.48,damping:sign?(mass>1?2.2:1.7):(mass>1?2.8:2.0),phase:pendulums.length*1.73,kind:type,weight});return pivot;
  }
  function keepOwned(g){g.userData.livingOwned=true;return keep(g);}
- function clothMaterial(base,kind,phase,width){const m=mat(base);m.userData.livingOwned=true;m.userData.windKind=kind;m.side=T.DoubleSide;const local={hoaWindTime:U.time,hoaWind:U.wind,hoaClothWidth:{value:width},hoaClothKind:{value:kind==='windsock'?1:0},hoaClothPhase:{value:phase}};
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,local);s.vertexShader=CLOTH_DEFORMATION+'\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(hoaClothKind<.5){vec3 h0=hoaCloth(position),hx=hoaCloth(position+vec3(.003,0.,0.)),hy=hoaCloth(position+vec3(0.,.003,0.));objectNormal=normalize(cross(hx-h0,hy-h0));}');s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaCloth(transformed);');};m.customProgramCacheKey=()=> 'hoa-cloth-solid-v2-'+kind;m.userData.windUniforms=local;return m;
+ function clothMaterial(base,kind,phase,width){const m=mat(base);m.userData.livingOwned=true;m.userData.windKind=kind;m.side=T.DoubleSide;const local={...sharedWind,hoaClothWidth:{value:width},hoaClothKind:{value:kind==='windsock'?1:0},hoaClothPhase:{value:phase}};
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,local);s.vertexShader=CLOTH_DEFORMATION+'\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 ht=normalize(cross(normal,abs(normal.y)<.9?vec3(0.,1.,0.):vec3(1.,0.,0.))),hb=cross(normal,ht),h0=hoaCloth(position),hx=hoaCloth(position+ht*.003),hy=hoaCloth(position+hb*.003);objectNormal=normalize(cross(hx-h0,hy-h0));');s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaCloth(transformed);');};m.customProgramCacheKey=()=> 'hoa-cloth-solid-v3-'+kind;m.userData.windUniforms=local;return m;
  }
- function addClothDepth(object){const material=mat(new T.MeshDepthMaterial({depthPacking:3201,side:T.DoubleSide}));material.userData.livingOwned=true;material.onBeforeCompile=s=>{Object.assign(s.uniforms,object.material.userData.windUniforms);s.vertexShader=CLOTH_DEFORMATION+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaCloth(transformed);');};material.customProgramCacheKey=()=> 'hoa-cloth-depth-v2';object.customDepthMaterial=material;object.castShadow=true;object.userData.livingKind='cloth';}
+ function addClothDepth(object){const material=mat(new T.MeshDepthMaterial({depthPacking:3201,side:T.DoubleSide}));material.userData.livingOwned=true;material.onBeforeCompile=s=>{Object.assign(s.uniforms,object.material.userData.windUniforms);s.vertexShader=CLOTH_DEFORMATION+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=hoaCloth(transformed);');};material.customProgramCacheKey=()=> 'hoa-cloth-depth-v3';object.customDepthMaterial=material;object.castShadow=true;object.userData.livingKind='cloth';}
  function addFlag(p,flagURL){const pole=new T.Group;pole.position.set(p.x,p.y,p.z);flags.add(pole);rod(pole,[0,-.25,0],[0,7.2,0],.055);mesh(pole,keepOwned(new T.SphereGeometry(.10,12,8)),white,[0,7.22,0]);box(pole,[0,-.02,0],[.68,.36,.68],concrete);const pivot=new T.Group;pivot.position.set(.07,6.25,0);pole.add(pivot);const geom=keepOwned(new T.PlaneGeometry(2.8,1.65,28,16).translate(1.4,0,0)),material=clothMaterial(new T.MeshStandardMaterial({color:'#b9b9a3',roughness:.88}),'flag',p.x*.03,2.8),q=mesh(pivot,geom,material);addClothDepth(q);q.geometry.computeBoundingSphere();q.geometry.boundingSphere.radius+=1;cloth.push({pivot,mesh:q,yaw:0,velocity:0,kind:'flag'});stats.flags++;collider([p.x,p.y+3.6,p.z],[.3,7.5,.3],'flagpole');
   if(typeof document!=='undefined'&&flagURL){const request=epoch;new T.TextureLoader().load(new URL(flagURL,document.baseURI).href,t=>{if(disposed||request!==epoch){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;textures.add(t);material.map=t;material.color.set('#fff');material.needsUpdate=true;dirty=true;onChange();},undefined,()=>{});}stats.placements.push({kind:'flag',position:[p.x,p.y,p.z]});
  }
@@ -73,7 +80,8 @@ export function createLivingAirfield({scene,baseUniforms={},onChange=()=>{}}){
   batch(g);const beam=rod(g,[-1.3,3.2,2.1],[1.3,3.2,2.1],.03);addSuspended(g,[.0,3.15,2.13],'sign',index?'heavy':'light');addSuspended(g,[2.8,3.1,2.2],'lamp',index?'light':'heavy');
   collider([p.x,p.y+1.65,p.z],[6.5,3.3,4.6],profile.role);collider([p.x+3.7,p.y+.65,p.z-.9],[1.0,1.4,1.5],'service-generator');collider([p.x-3.8,p.y+.5,p.z-.4],[1.0,1.0,1.5],'utility-bin');stats.structures++;stats.placements.push({kind:profile.role,position:[p.x,p.y,p.z],footprint:[10,7]});
  }
- function windTreeMaterial(source){let material=treeMaterials.get(source.material);if(material)return material;const authored=source.material;material=new T.ShaderMaterial({uniforms:{...authored.uniforms,hoaTreeTime:U.time,hoaTreeWind:U.wind},vertexShader:authored.vertexShader,fragmentShader:authored.fragmentShader,defines:{...authored.defines},side:authored.side,transparent:authored.transparent,depthTest:authored.depthTest,depthWrite:authored.depthWrite,toneMapped:authored.toneMapped,alphaTest:authored.alphaTest,glslVersion:authored.glslVersion,lights:authored.lights,fog:authored.fog,clipping:authored.clipping});material.vertexShader='uniform float hoaTreeTime;uniform vec2 hoaTreeWind;\n'+material.vertexShader.replace('p=modelMatrix*p;',`vec3 hoaRoot=instanceMatrix[3].xyz;float hoaH=max(0.,p.y-hoaRoot.y);float hoaT=clamp((hoaH-.45)/9.,0.,1.);float hoaW=hoaT*hoaT;float hoaG=.75+.25*sin(hoaTreeTime*1.35-dot(hoaRoot.xz,vec2(.091,.063)));vec2 hoaBend=hoaTreeWind*(.8+sin(hoaTreeTime*2.+p.y*.7)*.12)*hoaG;p.xz+=hoaBend*hoaW;n=normalize(vec3(n.x,n.y-dot(n.xz,hoaBend)*2.*hoaT/9.,n.z));p=modelMatrix*p;`);material.userData.livingOwned=true;mat(material);treeMaterials.set(source.material,material);return material;}
+ function windTreeMaterial(source){let material=treeMaterials.get(source.material);if(material)return material;const authored=source.material;material=new T.ShaderMaterial({uniforms:{...authored.uniforms,...sharedWind},vertexShader:authored.vertexShader,fragmentShader:authored.fragmentShader,defines:{...authored.defines},side:authored.side,transparent:authored.transparent,depthTest:authored.depthTest,depthWrite:authored.depthWrite,toneMapped:authored.toneMapped,alphaTest:authored.alphaTest,glslVersion:authored.glslVersion,lights:authored.lights,fog:authored.fog,clipping:authored.clipping});material.vertexShader=WIND_FIELD_GLSL+'\n'+material.vertexShader.replace('p=modelMatrix*p;',`vec3 hoaRoot=instanceMatrix[3].xyz;vec3 hoaWorldRoot=(modelMatrix*vec4(hoaRoot,1.)).xyz;float hoaH=max(0.,p.y-hoaRoot.y);float hoaT=clamp((hoaH-.45)/9.,0.,1.);float hoaW=hoaT*hoaT;vec2 hoaAir=hoaWindResponseAt(hoaWorldRoot.xz,6.,1.8,.82);vec2 hoaBend=hoaAir*length(hoaAir)*.009;hoaBend*=min(1.,1.1/max(.001,length(hoaBend)));vec3 hoaOffset=vec3(hoaBend.x,0.,hoaBend.y);vec2 hoaLocal=vec2(dot(hoaOffset,modelMatrix[0].xyz)/max(1e-8,dot(modelMatrix[0].xyz,modelMatrix[0].xyz)),dot(hoaOffset,modelMatrix[2].xyz)/max(1e-8,dot(modelMatrix[2].xyz,modelMatrix[2].xyz)));p.xz+=hoaLocal*hoaW;n=normalize(vec3(n.x,n.y-dot(n.xz,hoaLocal)*2.*hoaT/9.,n.z));p=modelMatrix*p;`);material.userData.livingOwned=true;mat(material);treeMaterials.set(source.material,material);return material;}
+
  function plantTrees(){const originals=(currentBase.solids||[]).filter(o=>o.isInstancedMesh&&/^(fir|fir2|round|round2|birch|birch2|maple)$/.test(o.userData.basePart||'')),sources=[...new Map(originals.map(o=>[o.geometry.uuid,o])).values()];if(!sources.length)return;const desired=[],runway=runwayKeepout(),sample=new T.Matrix4;
   for(let i=0;i<480&&desired.length<96;i++){const angle=i*2.399963,r=155+(i%13)*24,x=Math.cos(angle)*r,z=Math.sin(angle)*r;if(runway(x,z))continue;const p=footprint(x,z,4,4);if(!p||desired.some(q=>Math.hypot(q.x-x,q.z-z)<7))continue;desired.push({...p,y:groundAt(x,z).y-.035,k:.65+hash(x,z)*.45});}
   treePlacements.push(...desired.map(p=>({...p,height:9*p.k})));
@@ -90,9 +98,9 @@ export function createLivingAirfield({scene,baseUniforms={},onChange=()=>{}}){
   plantTrees();stats.pendulums=pendulums.length;stats.colliders=colliders.length;stats.draws=0;stats.triangles=0;group.traverse(o=>{if(!o.isMesh)return;stats.draws++;stats.triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.count??1);});stats.buildMilliseconds=performance.now()-start;dirty=true;
  }
  function setLighting({night:value=0}={}){night=clamp(Number(value)||0,0,1);stats.lighting=night>.1?'night':'day';dirty=true;}
- function update({dt=.016,camera,quality=0,calm=false,weatherEnabled=true,wind=null}={}){if(disposed||!active||!visible)return {animated:false,dirty:false,shadowDirty:false};const step=Math.min(.05,Math.max(0,dt)),enabled=weatherEnabled&&!calm&&(wind?.enabled??true);windEnabled=enabled;if(wind&&enabled){U.time.value=wind.time?.value??U.time.value;U.wind.value.copy(wind.vector?.value||wind.vector||baseUniforms.weatherWind?.value||new T.Vector2(.2,.1));}else if(enabled){U.time.value+=step;U.wind.value.copy(baseUniforms.weatherWind?.value||new T.Vector2(.3,.1)).multiplyScalar(.35);}let moved=false;
-  if(enabled){const heading=-Math.atan2(U.wind.value.y,U.wind.value.x),strength=U.wind.value.length();for(const item of cloth){let d=heading-item.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));item.velocity+=(d*(item.kind==='flag'?7:4)-item.velocity*(item.kind==='flag'?4:2.9))*step;item.yaw+=item.velocity*step;item.pivot.rotation.y=item.yaw;}
-   for(const p of pendulums){const gust=.72+.23*Math.sin(U.time.value*1.35+p.phase)+.11*Math.sin(U.time.value*2.1-p.phase),target=clamp((p.kind==='sign'?-U.wind.value.y:(U.wind.value.x*.8+U.wind.value.y*.4))*gust*(p.kind==='sign'?.50:.28)/p.mass,-.32,.32),spring=9.81/p.length;p.velocity+=(spring*(target-p.angle)-p.damping*p.velocity)*step;p.angle+=p.velocity*step;p.pivot.rotation[p.kind==='sign'?'x':'z']=p.angle;moved=moved||Math.abs(p.velocity)>.0003;}
+ function update({dt=.016,camera,quality=0,calm=false,weatherEnabled=true,wind=null}={}){if(disposed||!active||!visible)return {animated:false,dirty:false,shadowDirty:false};const step=Math.min(.05,Math.max(0,dt)),enabled=!calm&&!!wind&&(wind.enabled??true);windEnabled=enabled;if(wind&&enabled){copyWindUniforms(sharedWind,wind);U.wind.value.copy(sharedWind.hoaWindBase.value).multiplyScalar(.065);}let moved=false;
+  if(enabled){for(const item of cloth){item.pivot.getWorldPosition(position);sampleWindUniforms(sharedWind,position.x,position.z,item.kind==='flag'?6.25:5.25,0,.75,localAir);const speed=localAir.length(),heading=-Math.atan2(localAir.y,localAir.x),delta=Math.atan2(Math.sin(heading-item.yaw),Math.cos(heading-item.yaw)),state=item.response||(item.response={value:item.yaw,velocity:item.velocity}),sock=item.kind==='windsock';stepWindSpring(state,item.yaw+delta,step,{mass:sock?1.3:.7,stiffness:(sock?4:7)*Math.min(1.5,.35+speed*.18),damping:sock?4.1:4.4});item.yaw=state.value;item.velocity=state.velocity;item.pivot.rotation.y=item.yaw;}
+   for(const p of pendulums){p.pivot.getWorldPosition(position);sampleWindUniforms(sharedWind,position.x,position.z,3.1,0,.75,localAir);const air=p.kind==='sign'?-localAir.y:localAir.x,area=p.kind==='sign'?.55:.08,drag=.6125*1.15*area*air*Math.abs(air),target=Math.atan2(drag,p.mass*9.81),inertia=p.mass*p.length*p.length,state=p.response||(p.response={value:p.angle,velocity:p.velocity});stepWindSpring(state,target,step,{mass:inertia,stiffness:p.mass*9.81*p.length,damping:p.damping*inertia,limit:.32});p.angle=state.value;p.velocity=state.velocity;p.pivot.rotation[p.kind==='sign'?'x':'z']=p.angle;moved=moved||Math.abs(p.velocity)>.0003;}
   }
   const level=clamp(quality|0,0,3),lampLimit=[4,3,2,1][level];if(camera)lights.sort((a,b)=>a.getWorldPosition(position).distanceToSquared(camera.position)-b.getWorldPosition(position).distanceToSquared(camera.position));for(let i=0;i<lights.length;i++){const light=lights[i],on=i<lampLimit&&night>.01,value=on?light.userData.baseIntensity*night:0;if(light.intensity!==value)dirty=true;light.intensity=value;}for(const item of cloth){const d=camera?item.pivot.getWorldPosition(position).distanceTo(camera.position):0,on=level<2&&d<180;if(item.mesh.castShadow!==on)dirty=true;item.mesh.castShadow=on;}
   for(const q of instances){const d=camera?Math.max(0,q.boundingSphere.center.distanceTo(camera.position)-q.boundingSphere.radius):0,on=d<[1100,850,650,450][level];if(q.visible!==on)dirty=true;q.visible=on;}

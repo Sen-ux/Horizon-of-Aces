@@ -1,10 +1,12 @@
 /* Terrain enrichment for the existing airfield layouts.
    The base's real floor triangles decide where earth and vegetation can exist.
    Roads, aprons, water, parking clearance and building footprints stay clear.
-   Grass uses GPU vertex bending with one shared damped wind state: this is a
-   lightweight wind simulation, not a per-blade CPU physics solver. */
+   The supplied textured grass cards share the automatic scene wind field.
+   Anchored leaf bending and its shadow deformation run on the GPU. */
 import * as T from './vendor/three.min.js';
 import {ENV_SURFACE_GLSL} from './environment-materials.js?v=20261228-terrain';
+import {createWindField} from './wind-field.js?v=20261228-grass';
+import {createRealtimeGrass} from './grass-layer.js?v=20261228-grass';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
@@ -12,9 +14,7 @@ const fract=v=>v-Math.floor(v);
 const hash=(x,z)=>fract(Math.sin(x*127.1+z*311.7)*43758.5453123);
 const noise=(x,z)=>{const X=Math.floor(x),Z=Math.floor(z),u=smooth(0,1,fract(x)),v=smooth(0,1,fract(z));return (hash(X,Z)*(1-u)+hash(X+1,Z)*u)*(1-v)+(hash(X,Z+1)*(1-u)+hash(X+1,Z+1)*u)*v;};
 const natural=l=>l===11||l===12||l===13;
-const RADIUS=224,STEP=4,WIDTH=RADIUS*2/STEP+1,CHUNK=112,GRASS_TILE=16;
-const MAX_CHUNKS=24,MAX_BLADES=24000,BLADES_PER_CHUNK=1000;
-const QUALITY=[{blades:24000,chunks:24,distance:180},{blades:14000,chunks:18,distance:145},{blades:4800,chunks:8,distance:100},{blades:0,chunks:0,distance:0}];
+const RADIUS=224,STEP=4,WIDTH=RADIUS*2/STEP+1,CHUNK=112;
 
 const NOISE=`float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){return ns(p)*.5+ns(p*2.1+3.)*.27+ns(p*4.3+7.)*.15+ns(p*9.1)*.08;}`;
 const LIGHT=`uniform sampler2D sky,sh;uniform sampler2DArray ta;uniform mat4 shm;uniform vec3 sund,sunc;uniform vec2 weatherWind;uniform float ambk,fogk,shs,hasShadow,probe,weatherTime,cloudCover,cloudShadow;
@@ -40,30 +40,6 @@ void main(){vec3 p=worldPoint,N=normalize(worldNormal);float scale=layer==11.?2.
  else if(layer==12.)a*=.84+.22*fine;else a*=.7+.6*n;
  float rock=rockiness*smoothstep(.05,.31,1.-N.y)*smoothstep(.42,.70,fb(p.xz*.35));a=mix(a,a*vec3(.93,.92,.89)+vec3(.045),rock);float detail=1.-smoothstep(15.,80.,distance(cameraPosition,p));vec3 perturb=scanned?vec3(B.b*2.-1.,0.,1.-B.g*2.):vec3(fine-.5,0.,ns(p.xz*1.7+9.)-.5)*.08;N=normalize(N+perturb*detail*.32);
  float s=shade(p)*cloudLight(p),ao=scanned?mix(.55,1.,B.a):.88;vec3 c=a*(ambient(N)*ao+sunc*max(0.,dot(N,sund))*s);gl_FragColor=finish(c,p);}`;
-const GRASS_VERTEX=`uniform float windTime;uniform vec2 wind;varying vec3 worldPoint,worldNormal,rootPoint,surfaceTint;varying float bladeHeight,seed;
-void main(){mat4 m=modelMatrix*instanceMatrix;vec4 p=m*vec4(position,1.);vec3 root=m[3].xyz;float t=clamp(position.y,0.,1.),height=length(m[1].xyz);seed=fract(sin(dot(root.xz,vec2(12.9898,78.233)))*43758.5453);
- float gust=.76+.24*sin(dot(root.xz,vec2(.091,.063))-windTime*1.35)+.12*sin(dot(root.xz,vec2(-.051,.11))-windTime*.83);
- float flutter=sin(windTime*3.1+seed*6.283+root.x*.23)*.065;vec2 bending=wind*gust+vec2(-wind.y,wind.x)*flutter;vec2 bend=bending*height*t*t;
- p.xz+=bend;p.y-=height*min(.22,dot(bending,bending)*.16)*t*t;vec3 tangent=normalize(m[1].xyz/height+vec3(2.*bending.x*t,-min(.44,dot(bending,bending)*.32)*t,2.*bending.y*t));vec3 metric=vec3(dot(m[0].xyz,m[0].xyz),dot(m[1].xyz,m[1].xyz),dot(m[2].xyz,m[2].xyz));vec3 nn=normalize(mat3(m)*(normal/max(metric,vec3(1e-8))));worldNormal=normalize(vec3(nn.x,nn.y-2.*t*dot(nn.xz,bending),nn.z));worldPoint=p.xyz;rootPoint=root;bladeHeight=t;surfaceTint=instanceColor;gl_Position=projectionMatrix*viewMatrix*p;}`;
-const GRASS_FRAGMENT=`precision highp sampler2DArray;varying vec3 worldPoint,worldNormal,rootPoint,surfaceTint;varying float bladeHeight,seed;uniform float dryGrass;
-${NOISE}${LIGHT}${ENV_SURFACE_GLSL}
-void main(){vec3 p=worldPoint,N=normalize(worldNormal);if(!gl_FrontFacing)N=-N;vec4 A=texture(ta,vec3(rootPoint.xz/2.6,11.)),B=vec4(.9,.5,.5,1.);suppliedSurface(11.,rootPoint.xz,A,B);vec3 albedo=pow(A.rgb,vec3(2.2))*surfaceTint;float n=fb(rootPoint.xz*.13);albedo*=.85+.45*n;albedo=mix(albedo,albedo*vec3(1.52,1.17,.68),clamp(dryGrass+seed*.23,0.,.8));albedo*=mix(.60,1.22,bladeHeight);
- float s=shade(rootPoint)*cloudLight(p),diffuse=max(0.,dot(N,sund))*.62+.23;float back=pow(max(dot(normalize(cameraPosition-p),-sund),0.),3.)*.30*bladeHeight;vec3 light=ambient(vec3(0.,1.,0.))*.77+sunc*s*(diffuse+back);gl_FragColor=finish(albedo*light,p);}`;
-const ASSET_GRASS_BEND=`
-mat4 hoaGrassMatrix=modelMatrix*instanceMatrix;
-vec3 hoaRoot=hoaGrassMatrix[3].xyz;
-float hoaWeight=clamp(_wind.r,0.,1.);
-float hoaHeight=length(hoaGrassMatrix[1].xyz)*hoaGrassSpan;
-float hoaGust=.78+.22*sin(dot(hoaRoot.xz,vec2(.091,.063))-hoaGrassTime*1.35);
-float hoaFlutter=sin(hoaGrassTime*3.2+_wind.g*6.2831853)*_wind.b*.05;
-vec2 hoaBend=hoaGrassWind*hoaGust+vec2(-hoaGrassWind.y,hoaGrassWind.x)*hoaFlutter;
-vec3 hoaOffset=vec3(hoaBend.x,-dot(hoaBend,hoaBend)*.14,hoaBend.y)*hoaHeight*hoaWeight*hoaWeight*.36;
-/* Convert a world-space bend back through orthogonal instance axes. A clump's
-   random heading never changes the prevailing wind direction. Root weights
-   supplied by the source asset stay exactly anchored. */
-transformed+=vec3(dot(hoaOffset,hoaGrassMatrix[0].xyz)/max(1e-8,dot(hoaGrassMatrix[0].xyz,hoaGrassMatrix[0].xyz)),dot(hoaOffset,hoaGrassMatrix[1].xyz)/max(1e-8,dot(hoaGrassMatrix[1].xyz,hoaGrassMatrix[1].xyz)),dot(hoaOffset,hoaGrassMatrix[2].xyz)/max(1e-8,dot(hoaGrassMatrix[2].xyz,hoaGrassMatrix[2].xyz)));
-`;
-
 /* Fixed-size spatial indices are discarded after a location rebuild. Large
    source triangles are clipped to this viewer's working radius when indexed. */
 function spatialIndex(radius,cell=16){
@@ -112,39 +88,27 @@ export function createBaseSurfaceSampler(base,{radius=1600}={}){
   if(floor.some(x,z,x+size,z+size,t=>!natural(t[10])&&t[10]!==50&&triangleOverlapsSquare(t,x,z,size)))return false;
   return !block.some(x,z,x+size,z+size,o=>{if(o.box){const b=o.box;return b[2]>=x&&b[0]<=x+size&&b[3]>=z&&b[1]<=z+size;}return Math.max(o.triangle[6],o.triangle[7],o.triangle[8])>=minY-.03&&triangleOverlapsSquare(o.triangle,x,z,size);});
  }
- return {at,floorAt,clearCell,sourceTriangles,obstructions,colliders,radius,get checks(){return checks}};
+ function clearGrassCell(x,z,size,minY){return !floor.some(x,z,x+size,z+size,t=>t[10]!==11&&triangleOverlapsSquare(t,x,z,size))&&clearCell(x,z,size,minY);}
+ return {at,floorAt,clearCell,clearGrassCell,sourceTriangles,obstructions,colliders,radius,get checks(){return checks}};
 }
 
-function terrainProfile(name){return {name,snow:name==='severograd',coastal:name==='shiosaki'||name==='ravenswick',height:name==='highland'?.28:name==='range'?1.25:name==='severograd'?.58:name==='shiosaki'?.46:.74,rockiness:name==='highland'?.85:name==='range'?.7:.25,dry:name==='range'?.31:name==='highland'?.21:name==='fort-halden-mobilised'?.16:.045,blade:name==='highland'?.027:name==='range'?.32:.27};}
+function terrainProfile(name){return {name,snow:name==='severograd',coastal:name==='shiosaki'||name==='ravenswick',height:name==='highland'?.28:name==='range'?1.25:name==='severograd'?.58:name==='shiosaki'?.46:.74,rockiness:name==='highland'?.85:name==='range'?.7:.25,dry:name==='range'?.31:name==='highland'?.21:name==='fort-halden-mobilised'?.16:.045};}
 
-export function bladeGeometry(detailed=true){
- if(!detailed){const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute([-.5,0,0,.5,0,0,-.34,.35,.025,.34,.35,.025,-.17,.72,.10,.17,.72,.10,0,1,.21],3));g.setIndex([0,1,2,1,3,2,2,3,4,3,5,4,4,5,6]);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;}
- // Three separate curved leaves. Diamond cross sections have a real raised
- // midrib and a back face; close leaves retain volume when viewed edge-on.
- const positions=[],indices=[];
- for(let leaf=0;leaf<3;leaf++){const angle=leaf*2.399963,cs=Math.cos(angle),sn=Math.sin(angle),offset=positions.length/3,scale=leaf===0?1:.68+leaf*.10;
-  for(const t of[0,.35,.72]){const w=(t===0?.56:t<.5?1:.48)*scale,curve=.25*t*t,thickness=.07*w;
-   for(const [x,z]of[[-w*.5,0],[0,-thickness],[w*.5,0],[0,thickness]])positions.push(x*cs+(z+curve)*sn,t*scale,-x*sn+(z+curve)*cs);}
-  positions.push(.25*sn,scale,.25*cs);
-  for(let ring=0;ring<2;ring++)for(let k=0;k<4;k++){const a=offset+ring*4+k,b=offset+ring*4+(k+1)%4,c=a+4,d=b+4;indices.push(a,b,c,b,d,c);}
-  for(let k=0;k<4;k++)indices.push(offset+8+k,offset+8+(k+1)%4,offset+12);
-  indices.push(offset,offset+2,offset+1,offset,offset+3,offset+2);
- }
- const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();g.userData.dimensionalLeaves=3;return g;
-}
-
-export function createTerrain({scene,baseUniforms={},onChange=()=>{}}){
- const group=new T.Group;group.name='terrain-and-wind-grass';scene.add(group);const ground=new T.Group;ground.name='natural-terrain-relief';group.add(ground);const grass=new T.Group;grass.name='gpu-wind-grass';group.add(grass);const rocks=new T.Group;rocks.name='cc0-natural-boulder-outcrops';group.add(rocks);
+export function createTerrain({scene,baseUniforms={},onChange=()=>{},windField=null,loadGLTF=null}){
+ const group=new T.Group;group.name='terrain-and-wind-grass';scene.add(group);const ground=new T.Group;ground.name='natural-terrain-relief';group.add(ground);const grass=new T.Group;grass.name='authored-realtime-grass';group.add(grass);const rocks=new T.Group;rocks.name='cc0-natural-boulder-outcrops';group.add(rocks);
  const uniforms={...baseUniforms,surfaceColour:baseUniforms.surfaceColour||{value:null},surfaceData:baseUniforms.surfaceData||{value:null},surfaceReady:baseUniforms.surfaceReady||{value:0},naturalMeters:baseUniforms.naturalMeters||{value:2},ta:baseUniforms.ta||{value:null},sky:baseUniforms.sky||{value:null},sh:baseUniforms.sh||{value:null},shm:baseUniforms.shm||{value:new T.Matrix4},sund:baseUniforms.sund||{value:new T.Vector3(0,1,0)},sunc:baseUniforms.sunc||{value:new T.Color('#eee4d2')},ambk:baseUniforms.ambk||{value:1},fogk:baseUniforms.fogk||{value:.002},shs:baseUniforms.shs||{value:2048},probe:baseUniforms.probe||{value:0},weatherTime:baseUniforms.weatherTime||{value:0},weatherWind:baseUniforms.weatherWind||{value:new T.Vector2(.75,.27)},cloudCover:baseUniforms.cloudCover||{value:.4},cloudShadow:baseUniforms.cloudShadow||{value:0},hasShadow:{value:0},windTime:{value:0},wind:{value:new T.Vector2},dryGrass:{value:0},rockiness:{value:0}};
  const earthMaterial=new T.ShaderMaterial({uniforms,vertexShader:GROUND_VERTEX,fragmentShader:GROUND_FRAGMENT});
- const grassMaterial=new T.ShaderMaterial({uniforms,vertexShader:GRASS_VERTEX,fragmentShader:GRASS_FRAGMENT,side:T.DoubleSide});
- const blade=bladeGeometry(),bladeLow=bladeGeometry(false),meshes=[],rockMeshes=[],accentMeshes=[],earthGeometries=new Set,windVelocity=new T.Vector2,windTarget=new T.Vector2,grassAnchor=new T.Vector2,grassQueue=[],horizonGeometries=new Set;const horizon=new T.Group;horizon.name='continuous-ground-to-horizon';group.add(horizon);let windSpeed=5,lastCalm=false,grassBytes=0,horizonField=null;
- let sampler=null,field=null,profile=terrainProfile('studio'),currentBase=null,active=false,visible=true,weatherEnabled=true,disposed=false,elapsed=0,dirty=true,boulderAsset=null,grassAsset=null,assetPromise=null,rockInstanceBytes=0,accentInstanceBytes=0;
- const stats={terrainChunks:0,terrainVertices:0,terrainTriangles:0,grassChunks:0,grassInstances:0,grassTriangles:0,gpuBytes:0,visibleGrassInstances:0,visibleTriangles:0,visibleDrawCalls:0,quality:0,bounds:[-RADIUS,RADIUS,-RADIUS,RADIUS],windSimulation:'GPU root-anchored bending; one shared damped wind state',sourceTriangles:0,obstructions:0,surfaceChecks:0,buildMilliseconds:0,rockInstances:0,rockTriangles:0,rockPlacements:[],boulderAsset:'not loaded',assetGeometryBytes:0,assetTextureBytes:0,accentClumps:0,accentTriangles:0,visibleAccentClumps:0,grassAsset:'not loaded',grassAssetGeometryBytes:0,grassAssetTextureBytes:0};
-
+ const wind=windField||createWindField({name:'studio'});uniforms.windTime=wind.time;uniforms.wind=wind.vector;
+ const rockMeshes=[],earthGeometries=new Set,horizonGeometries=new Set;const horizon=new T.Group;horizon.name='continuous-ground-to-horizon';group.add(horizon);
+ let sampler=null,field=null,horizonField=null,profile=terrainProfile('studio'),currentBase=null,active=false,visible=true,weatherEnabled=true,disposed=false,dirty=true,boulderAsset=null,rockInstanceBytes=0,grassBytes=0;
+ let rockRequest=0,grassRequest=0,pendingRock=null,pendingGrass=null,rockURLLoaded=null,grassURLLoaded=null;
+ const readGLTF=loadGLTF||(url=>new T.GLTFLoader().loadAsync(url));
+ const stats={terrainChunks:0,terrainVertices:0,terrainTriangles:0,gpuBytes:0,visibleTriangles:0,visibleDrawCalls:0,quality:0,bounds:[-RADIUS,RADIUS,-RADIUS,RADIUS],windSimulation:'Shared advected wind; rooted textured cards with damped leaf response',sourceTriangles:0,obstructions:0,surfaceChecks:0,buildMilliseconds:0,rockInstances:0,rockTriangles:0,rockPlacements:[],boulderAsset:'not loaded',assetGeometryBytes:0,assetTextureBytes:0};
+ const foliage=createRealtimeGrass({group:grass,uniforms,wind,surfaceAt:grassSurfaceAt,clearFootprint:grassFootprintClear,lightingGLSL:LIGHT,noiseGLSL:NOISE,onChange:()=>{syncGrassStats();dirty=true;onChange();}});
+ function syncGrassStats(){const next=foliage.stats.grassInstanceBytes;stats.gpuBytes=Math.max(0,stats.gpuBytes-grassBytes)+next;grassBytes=next;Object.assign(stats,foliage.stats);}
+ syncGrassStats();
  function clearRocks(){stats.gpuBytes=Math.max(0,stats.gpuBytes-rockInstanceBytes);rockInstanceBytes=0;for(const q of rockMeshes)q.dispose?.();rockMeshes.length=0;rocks.clear();stats.rockInstances=stats.rockTriangles=0;stats.rockPlacements=[];}
- function clearAccents(){stats.gpuBytes=Math.max(0,stats.gpuBytes-accentInstanceBytes);accentInstanceBytes=0;for(const q of accentMeshes){q.removeFromParent();q.dispose?.();}accentMeshes.length=0;stats.accentClumps=stats.accentTriangles=stats.visibleAccentClumps=0;}
- function clear(){grassQueue.length=0;grassAnchor.set(0,0);grassBytes=0;horizonField=null;horizon.clear();for(const g of horizonGeometries)g.dispose();horizonGeometries.clear();for(const q of meshes)q.dispose?.();meshes.length=0;ground.clear();grass.clear();clearRocks();clearAccents();for(const g of earthGeometries)g.dispose();earthGeometries.clear();sampler=null;field=null;for(const k of ['terrainChunks','terrainVertices','terrainTriangles','grassChunks','grassInstances','grassTriangles','gpuBytes','visibleGrassInstances','visibleTriangles','visibleDrawCalls','sourceTriangles','obstructions','surfaceChecks','buildMilliseconds','horizonTriangles','horizonRadius','grassPending'])stats[k]=0;}
+ function clear(){foliage.setEnvironment({profile,active:false});syncGrassStats();horizonField=null;horizon.clear();for(const g of horizonGeometries)g.dispose();horizonGeometries.clear();ground.clear();clearRocks();for(const g of earthGeometries)g.dispose();earthGeometries.clear();sampler=null;field=null;for(const k of ['terrainChunks','terrainVertices','terrainTriangles','gpuBytes','visibleTriangles','visibleDrawCalls','sourceTriangles','obstructions','surfaceChecks','buildMilliseconds','horizonTriangles','horizonRadius'])stats[k]=0;grassBytes=0;}
  function buildField(){
   const size=WIDTH*WIDTH,baseY=new Float32Array(size),height=new Float32Array(size),layer=new Uint8Array(size),tint=new Float32Array(size*3),valid=new Uint8Array(size),edge=new Uint8Array(size),cells=new Uint8Array((WIDTH-1)*(WIDTH-1));
   for(let z=0;z<WIDTH;z++)for(let x=0;x<WIDTH;x++){const i=z*WIDTH+x,X=x*STEP-RADIUS,Z=z*STEP-RADIUS,s=sampler.at(X,Z);if(!s)continue;baseY[i]=s.y;layer[i]=s.layer;tint.set(s.tint,i*3);valid[i]=1;edge[i]=255;}
@@ -171,21 +135,6 @@ export function createTerrain({scene,baseUniforms={},onChange=()=>{}}){
    if(!ix.length)continue;const G=new T.BufferGeometry;G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('tint',new T.Float32BufferAttribute(t,3));G.setAttribute('surface',new T.Float32BufferAttribute(l,1));G.setAttribute('normal',new T.Float32BufferAttribute(normal,3));G.setIndex(ix);G.computeBoundingBox();G.computeBoundingSphere();earthGeometries.add(G);const mesh=new T.Mesh(G,earthMaterial);mesh.name=`terrain-${cx}-${cz}`;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.raycast=()=>{};ground.add(mesh);stats.terrainVertices+=p.length/3;stats.terrainTriangles+=ix.length/3;stats.gpuBytes+=(p.length+t.length+l.length+p.length)*4+G.index.array.byteLength;
   }stats.terrainChunks=ground.children.length;
  }
- function grassCandidates(cx=0,cz=0){const candidates=[],X0=Math.floor(cx/GRASS_TILE),Z0=Math.floor(cz/GRASS_TILE);
-  for(let z=Z0-8;z<=Z0+8;z++)for(let x=X0-8;x<=X0+8;x++){const X=(x+.5)*GRASS_TILE,Z=(z+.5)*GRASS_TILE;let count=0;for(let i=0;i<16;i++){const s=surfaceAt(x*GRASS_TILE+(i%4+.5)*GRASS_TILE/4,z*GRASS_TILE+(Math.floor(i/4)+.5)*GRASS_TILE/4);if(s&&s.layer===11)count++;}if(count>1)candidates.push({x,z,X,Z,key:x+':'+z,score:Math.hypot(X-cx,Z-cz)+Math.max(0,8-count)*2});}
-  candidates.sort((a,b)=>a.score-b.score||a.z-b.z||a.x-b.x);return candidates.slice(0,MAX_CHUNKS);
- }
- function addGrassTile(tile){const roots=[],matrix=new T.Matrix4,rotation=new T.Quaternion,up=new T.Vector3(0,1,0),position=new T.Vector3,scale=new T.Vector3,colour=new T.Color;
-  for(let k=0;k<3200&&roots.length<BLADES_PER_CHUNK;k++){const u=fract(k*.754877666+hash(tile.x,tile.z)),v=fract(k*.569840296+hash(tile.z+91,tile.x-53)),x=(tile.x+u)*GRASS_TILE,z=(tile.z+v)*GRASS_TILE,s=surfaceAt(x,z);if(!s||s.layer!==11)continue;let safe=true;for(const [dx,dz]of[[.18,0],[-.18,0],[0,.18],[0,-.18]])if(!surfaceAt(x+dx,z+dz)){safe=false;break;}if(!safe)continue;roots.push({x,z,y:s.height+.003,tint:s.tint,seed:hash(k+13,tile.x*31+tile.z)});}
-  if(roots.length<100)return;const mesh=new T.InstancedMesh(blade,grassMaterial,roots.length);mesh.name='dimensional-grass-'+tile.key;mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=true;mesh.raycast=()=>{};
-  roots.forEach((s,i)=>{const h=profile.blade*(.75+s.seed*1.5);matrix.compose(position.set(s.x,s.y,s.z),rotation.setFromAxisAngle(up,hash(i+tile.x,tile.z+19)*Math.PI*2),scale.set(.033+s.seed*.025,h,.033+s.seed*.025));mesh.setMatrixAt(i,matrix);mesh.setColorAt(i,colour.setRGB(...s.tint));});mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.boundingBox.expandByScalar(.8);mesh.boundingSphere.radius+=.8;mesh.userData.capacity=roots.length;mesh.userData.center=new T.Vector3(tile.X,0,tile.Z);mesh.userData.distance=0;mesh.userData.tile=tile.key;mesh.userData.terrainKind='grass';grass.add(mesh);meshes.push(mesh);const bytes=roots.length*76;grassBytes+=bytes;stats.gpuBytes+=bytes;
- }
- function syncGrassStats(){stats.grassChunks=meshes.length;stats.grassInstances=meshes.reduce((n,q)=>n+q.userData.capacity,0);stats.grassTriangles=stats.grassInstances*(blade.index.count/3);stats.dimensionalBladeTriangles=blade.index.count/3;stats.grassPending=grassQueue.length;stats.grassAnchor=grassAnchor.toArray();}
- function buildGrass(){if(profile.snow)return;for(const tile of grassCandidates())addGrassTile(tile);syncGrassStats();}
- function followGrass(camera){if(profile.snow||!sampler)return;const x=Math.floor(camera.position.x/GRASS_TILE)*GRASS_TILE,z=Math.floor(camera.position.z/GRASS_TILE)*GRASS_TILE;if(x===grassAnchor.x&&z===grassAnchor.y)return;grassAnchor.set(x,z);const desired=grassCandidates(x,z),keys=new Set(desired.map(t=>t.key));
-  for(let i=meshes.length-1;i>=0;i--)if(!keys.has(meshes[i].userData.tile)){const q=meshes[i],bytes=q.userData.capacity*76;q.removeFromParent();q.dispose?.();meshes.splice(i,1);stats.gpuBytes-=bytes;grassBytes-=bytes;}
-  const existing=new Set(meshes.map(q=>q.userData.tile));grassQueue.length=0;grassQueue.push(...desired.filter(t=>!existing.has(t.key)));syncGrassStats();dirty=true;
- }
  // A square annulus overlaps the authored field edge and extends to 3.8km.
  // Coastal sectors remain sea; no land is generated across Shiosaki's harbour.
  function horizonHeight(x,z){if(profile.name==='shiosaki'&&x>-36)return null;if(profile.name==='ravenswick'&&z<-399)return null;const r=Math.max(Math.abs(x),Math.abs(z));if(r<700||r>3800)return null;const sx=clamp(x,-895,895),sz=clamp(z,profile.name==='ravenswick'?-398:-895,895),sample=sampler.floorAt(sx,sz);if(!sample||sample.layer===50)return null;const t=smooth(sample.layer===9?1250:880,sample.layer===9?2100:1500,r),ridge=22+noise(x*.0016+9,z*.0019)*90+noise(x*.004,z*.003)*22;return {y:sample.y-.035+t*ridge,layer:profile.snow?12:11,tint:natural(sample.layer)?sample.tint:profile.snow?[.95,.97,1]:[.78,.84,.65]};}
@@ -194,66 +143,77 @@ export function createTerrain({scene,baseUniforms={},onChange=()=>{}}){
   for(let z=0;z<zs.length-1;z++)for(let x=0;x<xs.length-1;x++){const a=z*xs.length+x,b=a+1,c=a+xs.length,d=c+1;if([a,b,c,d].some(k=>surfaces[k]<0))continue;indices.push(a,c,b,b,c,d);cells.add(z*(xs.length-1)+x);}
   const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setAttribute('tint',new T.Float32BufferAttribute(colours,3));g.setAttribute('surface',new T.Float32BufferAttribute(surfaces,1));g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();horizonGeometries.add(g);const mesh=new T.Mesh(g,earthMaterial);mesh.name='continuous-outer-terrain';mesh.frustumCulled=true;mesh.raycast=()=>{};horizon.add(mesh);horizonField={xs,zs,positions,surfaces,cells};stats.horizonTriangles=indices.length/3;stats.horizonRadius=3800;stats.gpuBytes+=positions.length*8+colours.length*4+surfaces.length*4+g.index.array.byteLength;
  }
- function horizonSurface(x,z){if(!horizonField)return null;const {xs,zs,positions:p,surfaces,cells}=horizonField,X=xs.findIndex((v,i)=>i<xs.length-1&&x>=v&&x<=xs[i+1]),Z=zs.findIndex((v,i)=>i<zs.length-1&&z>=v&&z<=zs[i+1]);if(X<0||Z<0||!cells.has(Z*(xs.length-1)+X))return null;const a=Z*xs.length+X,b=a+1,c=a+xs.length,d=c+1,u=(x-xs[X])/(xs[X+1]-xs[X]),v=(z-zs[Z])/(zs[Z+1]-zs[Z]),h=i=>p[i*3+1],y=u+v<=1?h(a)+u*(h(b)-h(a))+v*(h(c)-h(a)):h(d)+(1-u)*(h(c)-h(d))+(1-v)*(h(b)-h(d));return {y,layer:surfaces[a],tint:[.78,.84,.65]};}
+ function horizonSurface(x,z){const radius=Math.max(Math.abs(x),Math.abs(z));if(!horizonField||radius<700||radius>3800)return null;const {xs,zs,positions:p,surfaces,cells}=horizonField,X=xs.findIndex((v,i)=>i<xs.length-1&&x>=v&&x<=xs[i+1]),Z=zs.findIndex((v,i)=>i<zs.length-1&&z>=v&&z<=zs[i+1]);if(X<0||Z<0||!cells.has(Z*(xs.length-1)+X))return null;const a=Z*xs.length+X,b=a+1,c=a+xs.length,d=c+1,u=(x-xs[X])/(xs[X+1]-xs[X]),v=(z-zs[Z])/(zs[Z+1]-zs[Z]),h=i=>p[i*3+1],y=u+v<=1?h(a)+u*(h(b)-h(a))+v*(h(c)-h(a)):h(d)+(1-u)*(h(c)-h(d))+(1-v)*(h(b)-h(d));return {y,layer:surfaces[a],tint:[.78,.84,.65]};}
  function buildRocks(){
   clearRocks();if(!boulderAsset||!sampler||!field||!active||profile.snow)return;const count=['range','highland'].includes(profile.name)?14:profile.coastal?8:5,S=profile.name==='highland'?.1:1,placements=[],matrix=new T.Matrix4,rotation=new T.Quaternion,up=new T.Vector3(0,1,0),point=new T.Vector3,size=new T.Vector3;
   for(let i=0;i<220&&placements.length<count;i++){const angle=i*2.39996323,r=82+(i%7)*15,x=Math.cos(angle)*r,z=Math.sin(angle)*r,s=sampler.at(x,z);if(!s||![11,13].includes(s.layer))continue;const k=(.70+hash(i,31)*.65)*S,margin=2.1*k;let safe=true,min=Infinity,max=-Infinity;for(const [dx,dz]of [[0,0],[-margin,-margin],[margin,-margin],[-margin,margin],[margin,margin]]){const n=sampler.at(x+dx,z+dz);if(!n||![11,13].includes(n.layer)){safe=false;break;}const h=reliefAt(x+dx,z+dz,n);min=Math.min(min,h);max=Math.max(max,h);}if(!safe||max-min>.32*k||placements.some(p=>Math.hypot(p.x-x,p.z-z)<7))continue;const y=reliefAt(x,z,s)-boulderAsset.bounds.min.y*k-boulderAsset.height*k*.14;matrix.compose(point.set(x,y,z),rotation.setFromAxisAngle(up,hash(i,73)*Math.PI*2),size.setScalar(k));placements.push({x,y,z,k,matrix:matrix.clone()});}
   boulderAsset.scene.traverse(o=>{if(!o.isMesh||!placements.length)return;const mesh=new T.InstancedMesh(o.geometry,o.material,placements.length);mesh.name='licensed-boulder-'+(o.name||rockMeshes.length);placements.forEach((p,i)=>mesh.setMatrixAt(i,new T.Matrix4().multiplyMatrices(p.matrix,o.matrixWorld)));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.frustumCulled=true;mesh.castShadow=false;mesh.receiveShadow=true;mesh.raycast=()=>{};mesh.userData.capacity=placements.length;mesh.userData.triangles=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;rocks.add(mesh);rockMeshes.push(mesh);stats.rockTriangles+=mesh.userData.triangles*placements.length;stats.gpuBytes+=placements.length*64;rockInstanceBytes+=placements.length*64;});stats.rockInstances=placements.length;stats.rockPlacements=placements.map(({x,y,z,k})=>({x,y,z,scale:k}));dirty=true;
  }
- function buildAccents(){
-  clearAccents();if(!grassAsset||!sampler||!field||!active||profile.snow)return;const S=profile.name==='highland'?.1:1,rootMatrix=new T.Matrix4,pose=new T.Matrix4,rotation=new T.Quaternion,up=new T.Vector3(0,1,0),point=new T.Vector3,scale=new T.Vector3,placements=[];
-  const radius=Math.max(Math.hypot(grassAsset.bounds.min.x,grassAsset.bounds.min.z),Math.hypot(grassAsset.bounds.max.x,grassAsset.bounds.max.z));
-  for(const chunk of meshes)for(let i=0;i<16;i++){const fraction=(i+.37)/16;chunk.getMatrixAt(Math.floor((chunk.userData.capacity-1)*fraction),rootMatrix);const x=rootMatrix.elements[12],z=rootMatrix.elements[14],s=sampler.at(x,z),k=(.74+hash(x,z)*.36)*S,margin=Math.max(.2,radius)*k;if(!s||s.layer!==11)continue;let safe=true;const y=reliefAt(x,z,s);for(const [dx,dz]of [[-margin,-margin],[margin,-margin],[-margin,margin],[margin,margin]]){const n=sampler.at(x+dx,z+dz);if(!n||n.layer!==11||Math.abs(reliefAt(x+dx,z+dz,n)-y)>.12*S){safe=false;break;}}if(!safe)continue;pose.compose(point.set(x,y-grassAsset.bounds.min.y*k-.008*S,z),rotation.setFromAxisAngle(up,hash(x+11,z)*Math.PI*2),scale.setScalar(k));placements.push(pose.clone());}
-  /* At most 384 uploaded clumps share one instanced draw per source material.
-     Matrices change only when the local grass tiles move or an asset loads. */
-  grassAsset.scene.traverse(o=>{if(!o.isMesh||!placements.length)return;const mesh=new T.InstancedMesh(o.geometry,o.material,placements.length);mesh.name='licensed-wind-grass-clumps';placements.forEach((m,i)=>mesh.setMatrixAt(i,new T.Matrix4().multiplyMatrices(m,o.matrixWorld)));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();mesh.boundingSphere.radius+=.35*S;mesh.castShadow=false;mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.raycast=()=>{};mesh.userData.capacity=placements.length;mesh.userData.center=mesh.boundingSphere.center.clone();mesh.userData.triangles=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;mesh.userData.terrainKind='licensed-grass';grass.add(mesh);accentMeshes.push(mesh);stats.accentTriangles+=placements.length*mesh.userData.triangles;stats.gpuBytes+=placements.length*64;accentInstanceBytes+=placements.length*64;});stats.accentClumps=placements.length;dirty=true;
- }
  function freeAsset(asset){const geometries=new Set,materials=new Set,textures=new Set;asset?.traverse(o=>{if(!o.isMesh)return;geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material])){materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}
  function useBoulderAsset(asset){if(disposed){freeAsset(asset);return false;}if(boulderAsset?.scene===asset)return true;clearRocks();freeAsset(boulderAsset?.scene);asset.updateMatrixWorld(true);const bounds=new T.Box3().setFromObject(asset);boulderAsset={scene:asset,bounds,height:bounds.max.y-bounds.min.y};const textures=new Set,geometries=new Set;asset.traverse(o=>{if(!o.isMesh)return;geometries.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))for(const v of Object.values(m))if(v?.isTexture)textures.add(v);});stats.assetGeometryBytes=[...geometries].reduce((n,g)=>n+Object.values(g.attributes).reduce((k,a)=>k+a.array.byteLength,0)+(g.index?.array.byteLength||0),0);stats.assetTextureBytes=[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4*4/3,0);stats.boulderAsset='CC0 tevy broken-granite-boulder';buildRocks();onChange();return true;}
- function useGrassAsset(asset,{label='Supplied grass clump with GPU wind'}={}){
-  if(disposed){freeAsset(asset);return false;}if(grassAsset?.scene===asset)return true;clearAccents();freeAsset(grassAsset?.scene);asset.updateMatrixWorld(true);
-  const bounds=new T.Box3().setFromObject(asset),textures=new Set,geometries=new Set;grassAsset={scene:asset,bounds};
-  asset.traverse(o=>{if(!o.isMesh)return;const geometry=o.geometry;geometries.add(geometry);if(!geometry.boundingBox)geometry.computeBoundingBox();const span=Math.max(.001,geometry.boundingBox.max.y-geometry.boundingBox.min.y);
-   if(!geometry.attributes._wind){const positions=geometry.attributes.position,weights=new Float32Array(positions.count*3);for(let i=0;i<positions.count;i++){weights[i*3]=clamp((positions.getY(i)-geometry.boundingBox.min.y)/span,0,1);weights[i*3+1]=hash(positions.getX(i),positions.getZ(i));weights[i*3+2]=.7;}geometry.setAttribute('_wind',new T.Float32BufferAttribute(weights,3));}
-   for(const material of(Array.isArray(o.material)?o.material:[o.material])){for(const v of Object.values(material))if(v?.isTexture)textures.add(v);material.onBeforeCompile=shader=>{shader.uniforms.hoaGrassTime=uniforms.windTime;shader.uniforms.hoaGrassWind=uniforms.wind;shader.uniforms.hoaGrassSpan={value:span};shader.vertexShader='attribute vec3 _wind;uniform float hoaGrassTime,hoaGrassSpan;uniform vec2 hoaGrassWind;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+ASSET_GRASS_BEND);};material.customProgramCacheKey=()=> 'hoa-supplied-grass-wind-v2';material.needsUpdate=true;}
-  });
-  stats.grassAssetGeometryBytes=[...geometries].reduce((n,g)=>n+Object.values(g.attributes).reduce((k,a)=>k+a.array.byteLength,0)+(g.index?.array.byteLength||0),0);stats.grassAssetTextureBytes=[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4*4/3,0);stats.grassAsset=label;buildAccents();onChange();return true;
- }
+ function useGrassAsset(asset,options){const accepted=foliage.useAsset(asset,options);syncGrassStats();return accepted;}
  function loadAssets({boulderURL,grassURL}={}){
-  if(assetPromise)return assetPromise;if(disposed)return Promise.resolve(false);
-  const assetURL=path=>typeof document!=='undefined'?new URL('assets/vendor/'+path,document.baseURI).href:null,tasks=[],rock=boulderURL||assetURL('tevy-environment/broken-granite-boulder.glb'),clump=grassURL||assetURL('hoa-woodland/grass-clump.glb');
-  if(rock)tasks.push(new T.GLTFLoader().loadAsync(rock).then(result=>useBoulderAsset(result.scene)));
-  if(clump)tasks.push(new T.GLTFLoader().loadAsync(clump).then(result=>useGrassAsset(result.scene,{label:'Nicholas-3D supplied grass clump (CC Attribution), GPU wind'})).catch(error=>{if(grassURL||disposed)throw error;const fallback=assetURL('tevy-environment/grass-clump.glb');if(!fallback)throw error;return new T.GLTFLoader().loadAsync(fallback).then(result=>useGrassAsset(result.scene,{label:'CC0 tevy fallback grass clump, GPU wind'}));}));
-  assetPromise=Promise.allSettled(tasks).then(results=>results.some(r=>r.status==='fulfilled'&&r.value));return assetPromise;
+  if(disposed)return Promise.resolve(false);
+  const assetURL=path=>typeof document!=='undefined'?new URL('assets/vendor/'+path,document.baseURI).href:null;
+  const rock=boulderURL||assetURL('tevy-environment/broken-granite-boulder.glb'),clump=grassURL||assetURL('hoa-realtime-grass/realtime-grass.glb'),tasks=[];
+  if(rock&&(!boulderAsset||(boulderURL&&rockURLLoaded!==rock))){
+   if(pendingRock?.url===rock)tasks.push(pendingRock.promise);else{
+    const request=++rockRequest,promise=Promise.resolve().then(()=>readGLTF(rock)).then(result=>{if(disposed||request!==rockRequest){freeAsset(result.scene);return false;}const ok=useBoulderAsset(result.scene);if(ok)rockURLLoaded=rock;return ok;}).finally(()=>{if(pendingRock?.request===request)pendingRock=null;});pendingRock={url:rock,request,promise};tasks.push(promise);
+   }
+  }
+  if(clump&&(!foliage.source||(grassURL&&grassURLLoaded!==clump))){
+   if(pendingGrass?.url===clump)tasks.push(pendingGrass.promise);else{
+    const request=++grassRequest;foliage.loading();syncGrassStats();
+    const promise=Promise.resolve().then(()=>readGLTF(clump)).then(result=>{if(disposed||request!==grassRequest){freeAsset(result.scene);return false;}const ok=useGrassAsset(result.scene);if(ok)grassURLLoaded=clump;return ok;}).catch(error=>{if(!disposed&&request===grassRequest){foliage.failure(error);syncGrassStats();}throw error;}).finally(()=>{if(pendingGrass?.request===request)pendingGrass=null;});pendingGrass={url:clump,request,promise};tasks.push(promise);
+   }
+  }
+  // The textured ground remains usable if this download fails. Never replace
+  // the requested source with the old procedural green-spike vegetation.
+  return Promise.allSettled(tasks).then(results=>results.length?results.some(r=>r.status==='fulfilled'&&r.value):!!(foliage.source||boulderAsset));
  }
  function setEnvironment({name='studio',base=null}={}){
-  if(disposed)return profile;if(base===currentBase&&name===profile.name)return profile;const start=performance.now();clear();currentBase=base;profile=terrainProfile(name);active=!!base&&!['studio','space','sea','sky'].includes(name);group.visible=visible&&active;elapsed=0;uniforms.windTime.value=0;uniforms.wind.value.set(0,0);windVelocity.set(0,0);uniforms.dryGrass.value=profile.dry;uniforms.rockiness.value=profile.rockiness;uniforms.hasShadow.value=baseUniforms.sh?.value?1:0;
-  if(active&&(base.floors||[]).length){sampler=createBaseSurfaceSampler(base);buildField();buildEarth();buildHorizon();buildGrass();buildRocks();buildAccents();stats.sourceTriangles=sampler.sourceTriangles;stats.obstructions=sampler.obstructions;stats.surfaceChecks=sampler.checks;}stats.buildMilliseconds=performance.now()-start;dirty=true;return profile;
+  if(disposed)return profile;if(base===currentBase&&name===profile.name)return profile;const start=performance.now();clear();currentBase=base;profile=terrainProfile(name);active=!!base&&!['studio','space','sea','sky'].includes(name);group.visible=visible&&active;
+  wind.setEnvironment({name,direction:uniforms.weatherWind.value});uniforms.dryGrass.value=profile.dry;uniforms.rockiness.value=profile.rockiness;uniforms.hasShadow.value=baseUniforms.sh?.value?1:0;
+  if(active&&(base.floors||[]).length){sampler=createBaseSurfaceSampler(base);buildField();buildEarth();buildHorizon();buildRocks();stats.sourceTriangles=sampler.sourceTriangles;stats.obstructions=sampler.obstructions;stats.surfaceChecks=sampler.checks;}
+  foliage.setEnvironment({profile,active:active&&!!field});foliage.setVisible(visible);syncGrassStats();stats.buildMilliseconds=performance.now()-start;dirty=true;return profile;
  }
  /* Sphere/frustum intersection without allocating vectors or relying on a
     vendor export. It uses the camera's standard world-to-clip matrix. */
  const clip=new T.Matrix4;
  function inView(sphere){const e=clip.elements,x=sphere.center.x,y=sphere.center.y,z=sphere.center.z,r=sphere.radius;for(let axis=0;axis<3;axis++)for(let sign=-1;sign<=1;sign+=2){const a=e[3]+sign*e[axis],b=e[7]+sign*e[axis+4],c=e[11]+sign*e[axis+8],d=e[15]+sign*e[axis+12];if(a*x+b*y+c*z+d<-r*Math.hypot(a,b,c))return false;}return true;}
  function update({dt=.016,camera,quality=0,calm=false,walking=false,weatherEnabled:weather}={}){
-  if(disposed||!visible||!active||!group.visible)return {animated:false,shadowDirty:false,dirty:false};if(typeof weather==='boolean')setWeatherVisible(weather);
-  const level=clamp(quality|0,0,3),budget=QUALITY[level];lastCalm=calm;if(walking&&camera)followGrass(camera);if(grassQueue.length){for(let i=0;i<2&&grassQueue.length;i++)addGrassTile(grassQueue.shift());syncGrassStats();dirty=true;if(!grassQueue.length)buildAccents();}stats.quality=level;uniforms.hasShadow.value=baseUniforms.sh?.value?1:0;
-  if(camera){camera.updateMatrixWorld();clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);for(const q of meshes)q.userData.distance=Math.hypot(q.userData.center.x-camera.position.x,q.userData.center.z-camera.position.z);meshes.sort((a,b)=>a.userData.distance-b.userData.distance);}
-  let left=budget.blades,chunks=0,instances=0,drawCalls=0,triangles=0,changed=dirty;dirty=false;
-  for(const q of meshes){const old=q.visible,previous=q.count,d=q.userData.distance;const density=(.20+.80*(1-smooth(35,budget.distance,d)))*(level===2?.64:1);const count=Math.min(left,Math.floor(q.userData.capacity*density));q.visible=chunks<budget.chunks&&count>16&&d<budget.distance&&(!camera||inView(q.boundingSphere));q.count=q.visible?count:0;const detailed=d<[44,34,20,0][level],geometry=detailed?blade:bladeLow;if(q.geometry!==geometry){q.geometry=geometry;changed=true;}if(q.visible){left-=q.count;instances+=q.count;chunks++;drawCalls++;triangles+=q.count*geometry.index.count/3;}if(old!==q.visible||previous!==q.count)changed=true;}
+  if(typeof weather==='boolean')setWeatherVisible(weather);
+  const running=!disposed&&visible&&active&&group.visible;wind.update({dt,calm,active:running});
+  if(!running)return {animated:false,shadowDirty:false,dirty:false};
+  const level=clamp(quality|0,0,3);stats.quality=level;uniforms.hasShadow.value=baseUniforms.sh?.value?1:0;
+  const vegetation=foliage.update({camera,quality:level,walking,calm});syncGrassStats();
+  if(camera){camera.updateMatrixWorld();clip.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);}
+  let drawCalls=stats.visibleGrassDrawCalls,triangles=stats.visibleGrassTriangles,changed=dirty||vegetation.dirty;dirty=false;
   for(const q of ground.children){const on=!camera||inView(q.geometry.boundingSphere);if(q.visible!==on)changed=true;q.visible=on;if(on){drawCalls++;triangles+=q.geometry.index.count/3;}}
   for(const q of rockMeshes){const count=Math.min(q.userData.capacity,[14,10,4,0][level]),on=count>0&&(!camera||inView(q.boundingSphere));if(q.visible!==on||q.count!==count)changed=true;q.visible=on;q.count=count;if(on){drawCalls++;triangles+=count*q.userData.triangles;}}
-  let accents=0,accentBudget=[384,192,64,0][level];for(const q of accentMeshes){const distance=camera?Math.hypot(q.userData.center.x-camera.position.x,q.userData.center.z-camera.position.z):0,count=Math.min(q.userData.capacity,accentBudget),on=count>0&&distance<[115,90,65,0][level]&&(!camera||inView(q.boundingSphere));if(q.visible!==on||q.count!==(on?count:0))changed=true;q.visible=on;q.count=on?count:0;if(on){accentBudget-=count;accents+=count;drawCalls++;triangles+=count*q.userData.triangles;}}
   for(const q of horizon.children)if(!camera||inView(q.geometry.boundingSphere)){drawCalls++;triangles+=q.geometry.index.count/3;}
-  stats.visibleGrassInstances=instances;stats.visibleAccentClumps=accents;stats.visibleDrawCalls=drawCalls;stats.visibleTriangles=triangles;
-  if(weatherEnabled&&!calm){const step=Math.min(.05,Math.max(0,dt));elapsed+=step;uniforms.windTime.value=elapsed;const weatherWind=uniforms.weatherWind.value,strength=.30+.11*Math.sin(elapsed*.63)+.06*Math.sin(elapsed*1.37);const speedScale=windSpeed/5,headingLength=Math.max(.001,weatherWind.length());windTarget.set(weatherWind.x/headingLength*strength*speedScale,weatherWind.y/headingLength*strength*speedScale);/* one damped spring for the whole field; blade roots and coherent gusts are GPU work */const w=uniforms.wind.value;windVelocity.x+=(windTarget.x-w.x)*15*step;windVelocity.y+=(windTarget.y-w.y)*15*step;windVelocity.multiplyScalar(Math.exp(-5.6*step));w.addScaledVector(windVelocity,step);}
-  return {animated:(instances>0||accents>0)&&weatherEnabled&&!calm,shadowDirty:false,dirty:changed,stats};
+  stats.visibleDrawCalls=drawCalls;stats.visibleTriangles=triangles;stats.surfaceChecks=sampler?.checks||0;
+  return {animated:vegetation.animated,shadowDirty:vegetation.shadowDirty,dirty:changed,stats};
  }
- function setVisible(on){const next=!!on;if(next!==visible)dirty=true;visible=next;group.visible=visible&&active;if(!visible){stats.visibleGrassInstances=stats.visibleAccentClumps=stats.visibleDrawCalls=stats.visibleTriangles=0;}}
- function setWeatherVisible(on){if(weatherEnabled!==!!on)dirty=true;weatherEnabled=!!on;/* Hold the last pose; preference changes never snap thousands of blades. */}
+ function setVisible(on){const next=!!on;if(next!==visible)dirty=true;visible=next;group.visible=visible&&active;foliage.setVisible(visible);if(!visible){wind.update({dt:0,active:false});stats.visibleDrawCalls=stats.visibleTriangles=0;}syncGrassStats();}
+ function setWeatherVisible(on){if(weatherEnabled!==!!on)dirty=true;weatherEnabled=!!on;/* Visual weather never pauses the physical scene wind. */}
  function surfaceAt(x,z){if(!sampler||!field)return null;const s=sampler.at(x,z),outer=horizonSurface(x,z);if(s)return {...s,height:Math.max(reliefAt(x,z,s),outer?.y??-Infinity)};return outer&&Math.max(Math.abs(x),Math.abs(z))>900?{...outer,height:outer.y,extended:true}:null;}
+ // Raised relief cells were already checked against every source floor and
+ // obstruction triangle. Reuse their exact rendered plane for grass placement;
+ // this avoids repeating the broad-phase floor query at every leaf root.
+ function grassSurfaceAt(x,z){
+  if(field){const fx=(x+RADIUS)/STEP,fz=(z+RADIUS)/STEP,X=Math.floor(fx),Z=Math.floor(fz);
+   if(X>=0&&Z>=0&&X<WIDTH-1&&Z<WIDTH-1&&field.cells[Z*(WIDTH-1)+X]){const i=Z*WIDTH+X,ids=[i,i+1,i+WIDTH,i+WIDTH+1];
+    if(field.layer[i]===11&&ids.every(k=>field.height[k]>field.baseY[k]+.09)){const u=fx-X,v=fz-Z,h=field.height,height=u+v<=1?h[i]+u*(h[i+1]-h[i])+v*(h[i+WIDTH]-h[i]):h[i+WIDTH+1]+(1-u)*(h[i+WIDTH]-h[i+WIDTH+1])+(1-v)*(h[i+1]-h[i+WIDTH+1]);return {layer:11,height,y:height};}
+   }
+  }return surfaceAt(x,z);
+ }
+ function grassFootprintClear(x,z,r,minY){
+  if(!sampler||!field)return false;const x0=Math.floor((x-r+RADIUS)/STEP),x1=Math.floor((x+r+RADIUS)/STEP),z0=Math.floor((z-r+RADIUS)/STEP),z1=Math.floor((z+r+RADIUS)/STEP);let clear=x0>=0&&z0>=0&&x1<WIDTH-1&&z1<WIDTH-1;
+  if(clear)for(let Z=z0;Z<=z1&&clear;Z++)for(let X=x0;X<=x1;X++)if(!field.cells[Z*(WIDTH-1)+X]||field.layer[Z*WIDTH+X]!==11){clear=false;break;}
+  return clear||sampler.clearGrassCell(x-r,z-r,r*2,minY);
+ }
  function sampleFloor(x,z){if(!sampler)return null;const s=sampler.floorAt(x,z),outer=horizonSurface(x,z);if(s){const naturalSurface=natural(s.layer)?surfaceAt(x,z):null,height=naturalSurface?.height??s.y;if(outer&&outer.y>height+.001)return {...outer,height:outer.y,extended:true};return {...s,height};}return outer?{...outer,height:outer.y,extended:true}:null;}
- function setWind({direction,speed}={}){if(direction){const x=Array.isArray(direction)?direction[0]:direction.x,z=Array.isArray(direction)?direction[1]:direction.y??direction.z;if(Number.isFinite(x)&&Number.isFinite(z)&&Math.hypot(x,z)>.001)uniforms.weatherWind.value.set(x,z).normalize();}if(Number.isFinite(speed))windSpeed=clamp(speed,0,12);dirty=true;}
- const wind={time:uniforms.windTime,direction:uniforms.weatherWind,vector:uniforms.wind,get speed(){return windSpeed},get enabled(){return weatherEnabled&&!lastCalm}};
- function dispose(){if(disposed)return;disposed=true;clear();freeAsset(boulderAsset?.scene);freeAsset(grassAsset?.scene);boulderAsset=grassAsset=null;group.removeFromParent();blade.dispose();bladeLow.dispose();earthMaterial.dispose();grassMaterial.dispose();currentBase=null;}
- return {group,ground,grass,rocks,horizon,uniforms,wind,stats,setWind,sampleFloor,getColliders:()=>sampler?.colliders||[],setEnvironment,update,setVisible,setWeatherVisible,surfaceAt,loadAssets,useBoulderAsset,useGrassAsset,dispose,get profile(){return profile}};
+ function dispose(){if(disposed)return;disposed=true;clear();foliage.dispose();syncGrassStats();freeAsset(boulderAsset?.scene);boulderAsset=null;group.removeFromParent();earthMaterial.dispose();currentBase=null;rockRequest++;grassRequest++;if(!windField)wind.dispose();}
+ return {group,ground,grass,rocks,horizon,uniforms,wind,foliage,stats,sampleFloor,getColliders:()=>sampler?.colliders||[],setEnvironment,update,setVisible,setWeatherVisible,surfaceAt,loadAssets,useBoulderAsset,useGrassAsset,dispose,get profile(){return profile}};
 }

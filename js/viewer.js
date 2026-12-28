@@ -12,14 +12,14 @@ import * as X from './xray.js?v=20261228-2k';
 import {HorizonEngine} from './horizon-engine.js?v=20261228-field-audio';
 import {createEnvironmentMaterials} from './environment-materials.js?v=20261228-terrain';
 import {createAirfieldDressing} from './airfield-dressing.js?v=20261228-terrain';
-import {createTerrain} from './terrain.js?v=20261228-field-audio';
+import {createTerrain} from './terrain.js?v=20261228-grass';
 import {createBasePerimeter} from './base-perimeter.js?v=20261228-field-audio';
 import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20261228-terrain';
-import {createLivingAirfield} from './living-airfield.js?v=20261228-field-audio';
+import {createLivingAirfield} from './living-airfield.js?v=20261228-grass';
 import {createHorizonVolume} from './horizon-volume.js?v=20261228-exhaust';
 import {createEngineExhaust} from './exhaust-effects.js?v=20261228-exhaust';
-import {createLandscapeAssets} from './landscape-assets.js?v=20261228-landscape';
-import {createBaseExplorer} from './base-explorer.js?v=20261228-field-audio';
+import {createLandscapeAssets} from './landscape-assets.js?v=20261228-grass';
+import {createBaseExplorer} from './base-explorer.js?v=20261228-grass';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const H_=window.HOA;
 /* solid parts need no picture to cast a shadow; without this the shadow pass kept the last vehicle's picture in memory */
 Object.getPrototypeOf(T.Mesh.prototype).onBeforeShadow=function(r,o,c,s,g,m){if(m&&!(m.alphaTest>0))m.map=null};
@@ -423,7 +423,7 @@ function tick(now=performance.now()){if(!alive)return;cancelAnimationFrame(raf);
  const buildingState=baseRefinement?.update?.({camera:cam,quality:Q3.step,viewportHeight:H*R.getPixelRatio()});if(buildingState?.dirty||buildingState?.shadowDirty){live=true;reflectionDirty=true;if(buildingState.shadowDirty)pose=1;}
  const dressingState=dressing?.update?.({camera:cam,quality:Q3.step});if(dressingState?.dirty||dressingState?.shadowDirty){live=true;reflectionDirty=true;if(dressingState.shadowDirty)pose=1;}
  const perimeterState=perimeter?.update?.({camera:cam,quality:Q3.step});if(perimeterState?.dirty||perimeterState?.shadowDirty){live=true;reflectionDirty=true;if(perimeterState.shadowDirty)pose=1;}
- const terrainState=terrain?.update({dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,walking:!!explorer?.walking,viewportHeight:H*R.getPixelRatio()});if(terrainState)live=live||terrainState.animated||terrainState.dirty;
+ const terrainState=terrain?.update({dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,walking:!!explorer?.walking,viewportHeight:H*R.getPixelRatio()});if(terrainState){live=live||terrainState.animated||terrainState.dirty;if(terrainState.shadowDirty){pose=1;reflectionDirty=true;}}
  const livingState=living?.update({dt,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,wind:terrain?.wind});if(livingState){live=live||livingState.animated||livingState.dirty;if(livingState.shadowDirty){pose=1;reflectionDirty=true;}}
  const landscapeState=landscape?.update({camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,wind:terrain?.wind});if(landscapeState){live=live||landscapeState.animated||landscapeState.dirty;if(landscapeState.shadowDirty){pose=1;reflectionDirty=true;}}
  const weather=atmosphere?.update({wind:base?terrain?.wind:null,dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),enginesRunning:!!(gOn||jets?.some(n=>n.t>.01||n.v>.01)),turntable:auto||S.tsp!==null,gearMoving:!!gear?.v||!!groups.gear?.some(n=>n.v>.01||n.t>.01)});if(weather){live=live||weather.animated;if(weather.shadowDirty){pose=1;reflectionDirty=true;live=true}lights.key.intensity=(env.keyIntensity||2)*(weather.sunlight||1);}

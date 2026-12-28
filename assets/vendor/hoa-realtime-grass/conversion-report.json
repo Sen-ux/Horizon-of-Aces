@@ -1,0 +1,300 @@
+{
+  "source": {
+    "title": "Realtime grass",
+    "creator": "mfhscoobydoo",
+    "url": "https://sketchfab.com/3d-models/realtime-grass-07d38555cae844f7abdeace9d19c4777",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "archiveSHA256": "4806db8899cc22c6af9d9e010d8a763b345cb9109c0ccf8c095b1fa519d17056",
+    "fbxSHA256": "7e52afc3525caa6c865dfbc414e8e152c439e82227d611aa834ccfad5edc450b",
+    "meshObjects": 2013,
+    "triangles": 14120
+  },
+  "conversion": {
+    "blender": "4.3.2",
+    "metresPerSourceUnit": 0.45,
+    "sourceNormalsPreserved": true,
+    "sourceUVsPreserved": true,
+    "textureChanges": "None: original PNG bytes embedded without recompression or resizing",
+    "geometryChanges": "Selected six standalone upright/bent cards; recentered roots; uniform scale and orientation conversion; triangulated authored quads; split corners to preserve normals",
+    "excluded": "2,000 demonstration card copies, six sideways display duplicates, and the 2,048-triangle display ground plane/TopSeamless texture"
+  },
+  "runtime": {
+    "url": "assets/vendor/hoa-realtime-grass/realtime-grass.glb",
+    "upAxis": "+Y",
+    "units": "metres",
+    "alphaMode": "MASK",
+    "alphaCutoff": 0.45,
+    "doubleSided": true,
+    "nodeTransforms": "Identity; geometry is already rooted and in final coordinate system",
+    "attributes": [
+      "POSITION",
+      "NORMAL",
+      "TEXCOORD_0",
+      "_WIND",
+      "_ROOT"
+    ]
+  },
+  "output": {
+    "file": "realtime-grass.glb",
+    "bytes": 870992,
+    "sha256": "4a0de4ecf054d36e352536715e3b1f7a427ee352b76e4d84c0df83dbdc149f7c",
+    "triangles": 36
+  },
+  "textures": [
+    {
+      "file": "Plate1.png",
+      "size": [
+        960,
+        374
+      ],
+      "bytes": 302483,
+      "sha256": "737f79ec43d7cb80cb616afb97af042c139dee9a3792354dabba916815b38a66",
+      "embeddedUnchanged": true
+    },
+    {
+      "file": "Plate2.png",
+      "size": [
+        960,
+        374
+      ],
+      "bytes": 254841,
+      "sha256": "aed647be5e3168f96595863a625d06f636d31dec8b64ae2da78d86066757dfa7",
+      "embeddedUnchanged": true
+    },
+    {
+      "file": "Plate3.png",
+      "size": [
+        960,
+        374
+      ],
+      "bytes": 297091,
+      "sha256": "b6bee49cf8accd79004304554cefd97f98a95d48a66fc4adef116ad357c6196a",
+      "embeddedUnchanged": true
+    }
+  ],
+  "variants": [
+    {
+      "name": "GrassPlate1_Upright",
+      "sourceObject": "Plate1",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          -1.467620611190796,
+          -1.283422589302063,
+          -0.0255326796323061
+        ],
+        [
+          -1.1635141372680664,
+          1.2834224700927734,
+          0.9744674563407898
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5775400996208191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5775401592254639,
+          0.44999998807907104,
+          0.13684791326522827
+        ]
+      ],
+      "sourceRootCentre": [
+        -1.467620611190796,
+        -1.1920928955078125e-07,
+        -0.02553260326385498
+      ],
+      "material": "RealtimeGrass_Plate1"
+    },
+    {
+      "name": "GrassPlate2_Upright",
+      "sourceObject": "Plate2",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          -1.4676207304000854,
+          1.3834223747253418,
+          -0.027315514162182808
+        ],
+        [
+          -1.16420578956604,
+          3.9502673149108887,
+          0.9726846218109131
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5775400996208191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5775400996208191,
+          0.44999998807907104,
+          0.13653667271137238
+        ]
+      ],
+      "sourceRootCentre": [
+        -1.467620611190796,
+        2.6668448448181152,
+        -0.02731543779373169
+      ],
+      "material": "RealtimeGrass_Plate2"
+    },
+    {
+      "name": "GrassPlate3_Upright",
+      "sourceObject": "Plate3",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          -1.4676209688186646,
+          4.050267219543457,
+          -0.03444730117917061
+        ],
+        [
+          -1.1697133779525757,
+          6.617112159729004,
+          0.9655528664588928
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5775400996208191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5775400996208191,
+          0.4500000476837158,
+          0.13405835628509521
+        ]
+      ],
+      "sourceRootCentre": [
+        -1.467620849609375,
+        5.3336896896362305,
+        -0.03444722294807434
+      ],
+      "material": "RealtimeGrass_Plate3"
+    },
+    {
+      "name": "GrassPlate1_Bent",
+      "sourceObject": "Plate1.001",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          0.8972910642623901,
+          -1.283422589302063,
+          -0.03054828941822052
+        ],
+        [
+          1.705889344215393,
+          1.2834224700927734,
+          0.5841245651245117
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5775401592254639,
+          0.0,
+          0.0
+        ],
+        [
+          0.5775400996208191,
+          0.27660277485847473,
+          0.36386916041374207
+        ]
+      ],
+      "sourceRootCentre": [
+        0.8972911834716797,
+        0.0,
+        -0.030548259615898132
+      ],
+      "material": "RealtimeGrass_Plate1"
+    },
+    {
+      "name": "GrassPlate2_Bent",
+      "sourceObject": "Plate2.001",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          0.897533655166626,
+          1.393395185470581,
+          -0.0403551422059536
+        ],
+        [
+          1.729349970817566,
+          3.9693057537078857,
+          0.5964697003364563
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5775400996208191,
+          0.0,
+          0.0
+        ],
+        [
+          0.5816196203231812,
+          0.2865711450576782,
+          0.3743172883987427
+        ]
+      ],
+      "sourceRootCentre": [
+        0.8975337743759155,
+        2.6768176555633545,
+        -0.04035511240363121
+      ],
+      "material": "RealtimeGrass_Plate2"
+    },
+    {
+      "name": "GrassPlate3_Bent",
+      "sourceObject": "Plate3.001",
+      "sourceVertices": 8,
+      "exportedVertices": 12,
+      "triangles": 6,
+      "sourceWorldBounds": [
+        [
+          0.8944777250289917,
+          4.016234397888184,
+          -0.03717643767595291
+        ],
+        [
+          1.7457032203674316,
+          6.607304573059082,
+          0.5496650338172913
+        ]
+      ],
+      "gltfBoundsMetres": [
+        [
+          -0.5884414315223694,
+          0.0,
+          0.0
+        ],
+        [
+          0.5775400996208191,
+          0.26407864689826965,
+          0.38305139541625977
+        ]
+      ],
+      "sourceRootCentre": [
+        0.8944778442382812,
+        5.323882102966309,
+        -0.037176407873630524
+      ],
+      "material": "RealtimeGrass_Plate3"
+    }
+  ]
+}
