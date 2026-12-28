@@ -1,6 +1,12 @@
-# For your approval
+# Canon and design decisions
 
-Nothing here changes established canon. These are choices the design needed, kept separate so you can accept or replace them.
+Current owner-approved corrections appear first. Earlier design rounds are retained below as historical notes; the dated corrections supersede conflicting earlier choices.
+
+## Owner-approved corrections — 28 December 2026
+
+The owner explicitly approved aligning gun specifications, displayed barrel counts and audio with real weapon counterparts. This supersedes the earlier variety-based calibre choices in Round seven and the designed-gun-audio notes in Rounds eight and ten. Fictional aircraft names and installations remain part of the setting; selecting a real gun family does not establish that the fictional aircraft is an exact copy of a real airframe. See `GUN_AUDIO_SOURCES.md` and `tools/gun-audio-catalog.json` for the current mapping and recording availability.
+
+The same request replaces aircraft flyby/running-only engine previews with recorded startup sequences and stationary loops. The owner also requested cockpit boarding steps on the appropriate access side with full-animation clearance, visible fixed exhaust exits without thrust vectoring on SB-2 Nightveil, and visible deployed landing gear on AT-46. These are approved corrections, not pending proposals.
 
 ## Map
 - Coastlines, mountains, rivers and climate were generated from your original country layout. All 15 established points keep their coordinates and fall in the right country.

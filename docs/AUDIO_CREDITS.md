@@ -1,54 +1,24 @@
 # Audio sources and credits
 
-Updated 28 December 2026.
+Updated 28 December 2026 for the startup, weapon-calibre and aircraft-access corrections.
 
 ## Aircraft engines
 
-All **47 aircraft** now use individually edited real aircraft recordings. The
-bank draws from **11 official DVIDS B-roll records**, each marked public domain
-on its source page. Every aircraft has its own idle and higher-power loop mix.
-The aircraft paths no longer use the old synthesized wail or generated tonal
-layers.
+The 47 aircraft profiles use real recorded startup excerpts followed by stationary running loops. A startup plays once at its original speed. Its final portion crossfades into the idle loop; the power control then blends stationary running excerpts. No aircraft path adds an oscillator, synthetic howl, flyby or Doppler pitch ramp. Changing the power control does not restart the startup recording.
 
-These are authored interpretations for fictional aircraft. Several profiles
-share a real recording as an ingredient, with different source pairings, edit
-windows, tonal balance, rates and proportions. They are not 47 independently
-recorded exact real-world engines. File and decoded-audio checks confirm that
-no two delivered aircraft files are identical; listening is still needed to
-judge perceptual distinctness.
+The source bank covers aircraft engine families. Several fictional aircraft share a real source family, with individual excerpt positions and modest microphone-style tonal edits. These are not 47 independently recorded exact engines. The attack-helicopter profile, in particular, uses a documented T700-family helicopter source rather than claiming to be an Apache recording. The source report states each limitation.
 
-[ENGINE_AUDIO_UPDATE.md](ENGINE_AUDIO_UPDATE.md) lists every source page,
-creator, recording identity, licence notice and aircraft mapping. The
-[machine-readable manifest](../assets/audio/engines/manifest.json) records edit
-intervals, processing, file and decoded-PCM hashes, levels and loop checks. The
-builder and its profile recipes are under `tools/`.
+[ENGINE_AUDIO_UPDATE.md](ENGINE_AUDIO_UPDATE.md) lists the source pages, contributors, licences, selected startup windows and full profile mapping. The [engine manifest](../assets/audio/engines/manifest.json) pins the inputs and outputs, timestamps, original playback speed, measured loop seams and decoded PCM hashes. Segment offsets are supplied by each profile; the former fixed 19.48-second loop-only layout no longer applies to aircraft.
 
-Aircraft files are stereo 44.1 kHz MP3s, 19.48 seconds long. The player crossfades
-these loop regions as engine speed changes:
+Startup cancellation, navigation and aircraft switching stop both the one-shot source and any loops scheduled to start later. Hidden tabs suspend the audio clock. Aircraft audio is loaded on demand, and the decoded cache has a 64 MiB retention budget and six-entry ceiling; an active voice can retain its own buffer outside that cache. Revisioned URLs prevent the old running-only clips being reused from cache.
 
-| Region | Start | Length |
-| --- | ---: | ---: |
-| Idle | 0.12 seconds | 8 seconds |
-| Higher power | 8.36 seconds | 11 seconds |
+## Guns and cannons
 
-Each region has a 0.12-second cyclic guard. Aircraft fetch URLs carry the new
-recorded-bank revision so cached old files are not reused. The player also
-explicitly prevents recorded profiles from constructing the legacy third voice.
+The owner approved aligning the fictional gun specifications and displayed barrel counts with real weapon families. Gun previews now use contiguous recorded shots or bursts at their original speed. The bank contains seven playable recording families: M61-type 20 mm rotary, GAU-22 25 mm rotary, GAU-8 30 mm rotary, M230 30 mm chain, M2 12.7 mm machine gun, M256-family 120 mm tank gun and M777 155 mm howitzer.
 
-## Aircraft guns
+Seventeen of 38 mapped records have a supported recording. Twenty-one records remain explicitly unavailable because a usable recording of their correct calibre and mechanism has not been verified. Their visual inspection and firing previews remain available. The site does not turn an Apache report into a revolver or a single-barrel aircraft cannon by repeating or retiming it, does not pitch-shift a 20 mm recording into a different calibre, and does not silently play a generic motor effect for an unmapped gun.
 
-Eleven local PCM previews cover **30 aircraft gun records and two aircraft
-armament records**. They use four official public-domain B-roll recordings.
-One catalogue entry is a direct type/family match; the other 31 are documented
-adaptations for fictional calibres or mechanisms. This includes sample-based
-single, revolver and twin rhythms, rather than unsupported claims of exact
-recordings of those real mechanisms.
-
-[GUN_AUDIO_SOURCES.md](GUN_AUDIO_SOURCES.md) gives the complete mapping, source
-credits, edit details and the distinction between recorded source and fictional
-interpretation. The [gun manifest](../assets/audio/guns/manifest.json) records
-the same provenance with PCM measurements and hashes. Aircraft previews never
-fall back to the old procedural gun howl when a recording fails to load.
+[GUN_AUDIO_SOURCES.md](GUN_AUDIO_SOURCES.md) gives the complete source and availability table. The [gun manifest](../assets/audio/guns/manifest.json) and [catalogue](../tools/gun-audio-catalog.json) provide the per-record mapping, source timestamps, file hashes and reasons for missing audio. Recorded previews retain their field acoustics and bypass the artificial reverb used for unrelated fictional effects.
 
 ## Retained ground-vehicle sound bank
 
@@ -96,12 +66,8 @@ relabel the collection as freely commercially redistributable.
 
 ## Other previews and verification
 
-Ground guns and non-gun effects retain the existing procedural sound design.
-Engines and effects have independent volume controls under the shared master
-mute. Navigation and explicit stops invalidate pending requests; hidden tabs suspend
-playback. Late asynchronous completions cannot take over a newer viewer session.
+Missile, explosion, electronic and fictional-energy effect previews retain the archive's prior sound design. Explicit gun and cannon records use the recorded-or-unavailable path described above. Unrelated sealed parts without an assigned sound have silent visual previews.
 
-The source reports distinguish decode, level, loop, waveform and runtime checks
-from subjective listening. A native browser listening review was unavailable
-in the development environment, so an inaudible join or an exact perceived
-match to a real engine or weapon is not claimed.
+Engine and effects volume controls share the master mute. Fetch/decode failures can be retried, stale requests cannot replace a later selection, and stopping or hiding a preview cancels pending playback. Source-file checksums, PCM decoding, finite sample levels, loop bounds, lifecycle tests and the production model geometry are checked separately.
+
+The development model cannot hear the Video Tool's audio stream. Its source review uses original publication descriptions, visible events, waveform/PCM measurements and exact timestamps; this is not a claim of subjective listening acceptance. The local Chromium wrapper has no browser executable, so a native browser audio test could not run in this environment. These limits are retained in the source-specific reports.

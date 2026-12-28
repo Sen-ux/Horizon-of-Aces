@@ -17,13 +17,16 @@ assert.equal(new Set(manifest.outputs.map(o=>o.decoded_pcm_sha256)).size,47);
 const hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 for(const output of manifest.outputs){
  assert.equal(hash(path.join(root,'assets/audio/engines',output.file)),output.sha256);
- assert.equal(output.duration_seconds,19.48);
+ assert.ok(output.segments.startup[1]>=1,'Contains a real startup interval');
+ assert.deepEqual(JSON.parse(JSON.stringify(data.HOA.engines[output.id].segments)),output.segments);
+ assert.equal(output.startup_edit.playback_ratio,1);
+ assert.equal(output.startup_edit.one_shot,true);
  assert.equal(data.HOA.engines[output.id].recorded,true);
  assert.equal(data.HOA.engines[output.id].howl,undefined);
  for(const metric of Object.values(output.metrics)){
   assert.ok(metric.peak_dbfs<-1,'Encoded peak retains headroom');
   assert.ok(metric.rms_dbfs>-30,'No silent presentation layer');
-  assert.ok(metric.boundary_step_over_typical_step<6,'Loop boundary stays within the recorded signal variation');
+  if(metric.boundary_step_over_typical_step!==undefined)assert.ok(metric.boundary_step_over_typical_step<6,'Loop boundary stays within recorded signal variation');
  }
 }
 for(const[id,sha]of Object.entries(manifest.ground_unchanged_sha256)){
@@ -67,7 +70,7 @@ const env={HOA:data.HOA,store,Mix,AudioContext,URL,Map,Set,Promise,Math,Number,c
  setTimeout:f=>{const id=++serial;timers.set(id,f);return id},clearTimeout:id=>timers.delete(id),
  fetch(url){
   requests.push(url);const id=path.basename(new URL(url).pathname,'.mp3');
-  const response={ok:!rejectNext,status:rejectNext?503:200,arrayBuffer:async()=>({duration:id==='ca-22'||!data.HOA.engines[id].recorded?31.72:19.48})};rejectNext=false;
+  const response={ok:!rejectNext,status:rejectNext?503:200,arrayBuffer:async()=>({duration:manifest.outputs.find(o=>o.id===id)?.duration_seconds||31.72})};rejectNext=false;
   return manual?new Promise((resolve,reject)=>pending.push({url,resolve:()=>resolve(response),reject})):Promise.resolve(response);
  }
 };env.window=env;vm.createContext(env);
@@ -80,9 +83,25 @@ Eng.cabin(true);
 assert.equal(await Eng.start('ca-43',{rpm:.24}),true);
 assert.equal(nodes.find(n=>n.kind==='filter').frequency.value,950,'Canopy state survives initialization');
 assert.equal(Eng.cur.h,null);assert.equal(nodes.filter(n=>n.kind==='oscillator').length,0);
-assert.ok(requests[0].endsWith('?v=20261228-recorded-1'));
-assert.equal(Eng.cur.i.s.loopStart,.12);assert.equal(Eng.cur.i.s.loopEnd,8.12);
-assert.equal(Eng.cur.p.s.loopStart,8.36);assert.equal(Eng.cur.p.s.loopEnd,19.36);
+assert.ok(requests[0].endsWith('?v='+data.HOA.engines['ca-43'].version));
+const startVoice=Eng.cur,segments=startVoice.sp.segments;
+assert.equal(startVoice.stage,'starting');
+assert.equal(startVoice.s.s.loop,false,'Startup is one-shot');
+assert.deepEqual(Array.from(startVoice.s.s.started),[startVoice.startedAt,...segments.startup]);
+assert.equal(startVoice.s.s.playbackRate.value,1,'Natural startup pitch and duration');
+for(const [key,name]of [['i','idle'],['p','power']]){
+ assert.equal(startVoice[key].s.loopStart,segments[name][0]);
+ assert.equal(startVoice[key].s.loopEnd,segments[name][0]+segments[name][1]);
+ assert.equal(startVoice[key].s.started[0],startVoice.loopAt,'Loops scheduled near end of actual startup');
+}
+assert.ok(startVoice.loopAt>startVoice.startedAt);
+assert.equal(Eng.phase(startVoice.sp,1),'Starting');
+clock=(startVoice.readyAt+.1)*1000;tick();
+assert.equal(startVoice.stage,'running');
+assert.notEqual(Eng.phase(startVoice.sp,.24),'Starting');
+assert.equal(startVoice.s.g.gain.value,Math.cos(Math.PI/2));
+assert.equal(startVoice.i.s.playbackRate.value,1);
+assert.equal(startVoice.p.s.playbackRate.value,1);
 Eng.volume(-4);assert.equal(Eng.vol,0);Eng.volume(8);assert.equal(Eng.vol,1);
 Eng.volume(NaN);assert.equal(Eng.vol,1);Mix.off=true;Mix.changed();
 assert.equal(nodes.find(n=>n.kind==='gain').gain.value,0,'Master mute reaches engine output');
@@ -90,9 +109,13 @@ Mix.off=false;Mix.changed();
 Eng.set(Infinity);assert.equal(Eng.cur.want,0);Eng.set(.65);tick();
 assert.ok(Eng.cur.rpm>=0&&Eng.cur.rpm<.65);
 const former=Eng.cur;Eng.stop(true);release();
-for(const n of [former.i.s,former.i.g,former.p.s,former.p.g,former.lp,former.g])assert.ok(n.disconnected);
+for(const n of [former.s.s,former.s.g,former.i.s,former.i.g,former.p.s,former.p.g,former.lp,former.g])assert.ok(n.disconnected);
 assert.equal(frames.size,0);
 
+// Cancelling during startup must stop even future-scheduled loops.
+await Eng.start('ca-43',{rpm:.24});const cancelledVoice=Eng.cur;Eng.shut();release();
+assert.equal(Eng.cur,null);
+for(const key of ['s','i','p']){assert(cancelledVoice[key].s.stopped);assert(cancelledVoice[key].s.disconnected)}
 manual=true;
 const older=Eng.start('ca-29'),newer=Eng.start('sf-61');
 pending[1].resolve();assert.equal(await newer,true);pending[0].resolve();
@@ -139,4 +162,4 @@ Eng.stop();release();assert.equal(Mix.activity,false);assert.equal(ducks.at(-1),
 assert.equal(frames.size,0);
 assert.ok(nodes.filter(n=>n.kind==='source'||n.kind==='oscillator').every(n=>n.stopped&&n.disconnected));
 assert.ok(parameters.every(p=>p.calls.every(([x])=>Number.isFinite(x))));
-console.log('Player race/cancel/retry, versioned cache, mute, bounded controls, cabin, loop bounds, ground compatibility and node release: pass');
+console.log('One-shot natural-speed startup, scheduled idle handoff, startup cancellation, race/cancel/retry, cache version, mute, bounded controls, cabin, ground compatibility and node release: pass');

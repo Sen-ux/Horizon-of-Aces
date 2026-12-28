@@ -1,0 +1,344 @@
+{
+  "reviewed": "2026-12-28",
+  "sources": {
+    "bench20": {
+      "input": "test-20mm.mp4",
+      "title": "20-mm A-10 Test Fire",
+      "url": "https://www.dvidshub.net/video/593484/20-mm-10-test-fire",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1804/DOD_105490434/DOD_105490434-1024x576-1769k.mp4",
+      "creator": "Airman 1st Class Cole Benjamin, 2D Audiovisual Squadron",
+      "date": "2016-05-11",
+      "virin": "180409-F-IS508-001",
+      "sha256": "035d98f6f52cca7d993cec8561fdf38f09340efece15616f305fc7d3893c3535",
+      "identity": "20 mm six-barrel rotary cannon on a test stand. Calibre and mechanism match the M61 family; the source title incorrectly mentions A-10 and does not establish a particular M61 variant.",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "bench30": {
+      "input": "test-30mm.mp4",
+      "title": "A-10 30-mm Test Fire",
+      "url": "https://www.dvidshub.net/video/593485/10-30-mm-test-fire",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1804/DOD_105490450/DOD_105490450-1024x576-1769k.mp4",
+      "creator": "Airman 1st Class Cole Benjamin, 2D Audiovisual Squadron",
+      "date": "2016-05-04",
+      "virin": "180409-F-IS508-002",
+      "sha256": "3b9a3e80f47b8301e17d2de4b09758d29e49829870543ed359703d7c098ba353",
+      "identity": "A-10 GAU-8/A 30 mm seven-barrel rotary cannon firing on a test stand.",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "f35": {
+      "input": "f35.mp4",
+      "title": "F-35A perform strafe run (B-Roll)",
+      "url": "https://www.dvidshub.net/video/621072/f-35a-perform-strafe-run-b-roll",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1808/DOD_105955080/DOD_105955080-1024x576-1769k.mp4",
+      "creator": "Jon Zanone, 2D Audiovisual Squadron",
+      "date": "2018-08-13",
+      "virin": "180813-F-PO690-1602",
+      "sha256": "970d7b6b4a6122aa51145e6a69430353daa2a6585cdca70f6a91ef8e4c7524e8",
+      "identity": "F-35A GAU-22/A 25 mm four-barrel rotary cannon, a ground recording of a strafe with real aircraft and outdoor sound.",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "apache": {
+      "input": "apache-japan.mp4",
+      "title": "Rising Thunder 21 Japanese Gunnery Table B-Roll",
+      "url": "https://www.dvidshub.net/video/823876/rising-thunder-21-japanese-gunnery-table-b-roll",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/2112/DOD_108712625/DOD_108712625.mp4",
+      "creator": "Capt. Kyle Abraham, 16th Combat Aviation Brigade",
+      "date": "2021-12-03",
+      "virin": "211203-A-OE827-562",
+      "sha256": "6e3af5362ce87c03c47218c06095e5668b35cfd4f4719087b6a5b18be4150290",
+      "identity": "AH-64 M230 30 mm chain gun firing, with its natural sequence of shots.",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "tank120": {
+      "input": "ground-tank120-658203.mp4",
+      "title": "2nd Tank Battalion conducts marksmanship qualification training",
+      "url": "https://www.dvidshub.net/video/658203/2nd-tank-battalion-conducts-marksmanship-qualification-training",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1902/DOD_106426593/DOD_106426593-1024x576-1769k.mp4",
+      "creator": "Cpl. Kenny Gomez, II MEF Information Group",
+      "date": "2019-01-30",
+      "virin": "190130-M-CO238-662",
+      "sha256": "2fe2584a2dd8eff3ac2bc8f5468597e90a563c94a57751d3ac64eaa1c8a53d3a",
+      "identity": "M1A1 Abrams 120 mm smoothbore tank gun",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll",
+      "review": "Source metadata and sampled frames verified. Main-gun smoke begins near 85.3 s; native audio RMS peak confirms transient. No listening acceptance performed."
+    },
+    "m2": {
+      "input": "ground-m2-914247.mp4",
+      "title": "4/2CR at a M2 .50-caliber machine gun live-fire range",
+      "url": "https://www.dvidshub.net/video/914247/4-2cr-m2-50-caliber-machine-gun-live-fire-range",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/2403/DOD_110153064/DOD_110153064.mp4",
+      "creator": "Markus Rauchenberger, Training Support Activity Europe",
+      "date": "2024-02-29",
+      "virin": "240229-A-BS310-2000",
+      "sha256": "b4726779d7077b054bc591482c900865f6ffe28e5a9bb15237cbf883eebfc238",
+      "identity": "M2 .50-calibre machine gun",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll",
+      "review": "Source metadata and sampled frames verified: M2 firing from tripod at 30\u201338 s. Native audio transient near 31.5 s. No listening acceptance performed."
+    },
+    "howitzer155": {
+      "input": "ground-howitzer155-960878.mp4",
+      "title": "2CR Soldiers conduct Table VI qualification on an M777A2 medium towed Howitzer",
+      "url": "https://www.dvidshub.net/video/960878/2cr-soldiers-conduct-table-vi-qualification-m777a2-medium-towed-howitzer",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/2505/DOD_110965903/DOD_110965903.mp4",
+      "creator": "Spc. Sar Paw, 5th Mobile Public Affairs Detachment",
+      "date": "2025-05-02",
+      "virin": "250502-A-GV482-1006",
+      "sha256": "f42a6a1a1e9a9300bf673ba3bc5161ff0d8bc54956da3fb68c02db8a2bb6b06d",
+      "identity": "M777A2 155 mm towed howitzer",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll",
+      "review": "Source metadata and sampled frames verified. M777A2 firing/recoil/smoke between 28.4\u201329.4 s; native audio RMS peak near 28.9 s. No listening acceptance performed."
+    }
+  },
+  "profiles": {
+    "m61-20": {
+      "weapon": "M61 Vulcan",
+      "calibreMm": 20,
+      "mechanism": "rotary",
+      "barrels": 6,
+      "source": "bench20",
+      "segment": [
+        4.385,
+        6.785
+      ],
+      "filterHz": [
+        100,
+        14000
+      ],
+      "fadeSeconds": [
+        0.004,
+        0.46
+      ],
+      "sourceMatch": "calibre-and-mechanism",
+      "limitation": "The test stand recording confirms 20 mm and six barrels; the source does not identify an exact M61 variant."
+    },
+    "gau22-25": {
+      "weapon": "GAU-22/A",
+      "calibreMm": 25,
+      "mechanism": "rotary",
+      "barrels": 4,
+      "source": "f35",
+      "segment": [
+        17.74,
+        20.14
+      ],
+      "filterHz": [
+        180,
+        13000
+      ],
+      "fadeSeconds": [
+        0.006,
+        0.55
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Field recording includes the aircraft flyby and outdoor ambience."
+    },
+    "gau8-30": {
+      "weapon": "GAU-8/A Avenger",
+      "calibreMm": 30,
+      "mechanism": "rotary",
+      "barrels": 7,
+      "source": "bench30",
+      "segment": [
+        9.545,
+        11.945
+      ],
+      "filterHz": [
+        100,
+        14000
+      ],
+      "fadeSeconds": [
+        0.004,
+        0.38
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Test stand acoustics differ from an installed aircraft gun."
+    },
+    "m230-30": {
+      "weapon": "M230",
+      "calibreMm": 30,
+      "mechanism": "chain",
+      "barrels": 1,
+      "source": "apache",
+      "segment": [
+        2.686,
+        4.95
+      ],
+      "filterHz": [
+        180,
+        13000
+      ],
+      "fadeSeconds": [
+        0.002,
+        0.23
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Outdoor AH-64 range recording; the microphone captures delayed reports and environmental sound."
+    },
+    "bk27-27": {
+      "weapon": "BK 27",
+      "calibreMm": 27,
+      "mechanism": "revolver",
+      "barrels": 1,
+      "source": null,
+      "reason": "A reusable, verified BK 27 firing recording is not yet available."
+    },
+    "gsh301-30": {
+      "weapon": "GSh-30-1",
+      "calibreMm": 30,
+      "mechanism": "single-barrel",
+      "barrels": 1,
+      "source": null,
+      "reason": "A reusable, verified GSh-30-1 firing recording is not yet available."
+    },
+    "m791-30": {
+      "weapon": "30M791",
+      "calibreMm": 30,
+      "mechanism": "revolver",
+      "barrels": 1,
+      "source": null,
+      "reason": "A reusable, verified 30 mm aircraft revolver-cannon recording is not yet available."
+    },
+    "gsh623-23": {
+      "weapon": "GSh-6-23M",
+      "calibreMm": 23,
+      "mechanism": "rotary",
+      "barrels": 6,
+      "source": null,
+      "reason": "A reusable, verified GSh-6-23 firing recording is not yet available."
+    },
+    "gsh23l-23": {
+      "weapon": "GSh-23L",
+      "calibreMm": 23,
+      "mechanism": "twin-barrel",
+      "barrels": 2,
+      "source": null,
+      "reason": "A reusable, verified GSh-23L firing recording is not yet available."
+    },
+    "m256-120": {
+      "weapon": "M256",
+      "calibreMm": 120,
+      "mechanism": "smoothbore",
+      "barrels": 1,
+      "source": "tank120",
+      "segment": [
+        85.15,
+        88.35
+      ],
+      "filterHz": [
+        50,
+        14000
+      ],
+      "fadeSeconds": [
+        0.002,
+        0.42
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Distant outdoor M1A1 recording includes engine and range ambience."
+    },
+    "m2-127": {
+      "weapon": "M2 Browning",
+      "calibreMm": 12.7,
+      "mechanism": "recoil-operated",
+      "barrels": 1,
+      "source": "m2",
+      "segment": [
+        31.2,
+        33.6
+      ],
+      "filterHz": [
+        80,
+        14000
+      ],
+      "fadeSeconds": [
+        0.002,
+        0.25
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Outdoor range recording includes ambient sound and may contain other range reports."
+    },
+    "m777-155": {
+      "weapon": "M777A2",
+      "calibreMm": 155,
+      "mechanism": "howitzer",
+      "barrels": 1,
+      "source": "howitzer155",
+      "segment": [
+        28.75,
+        31.15
+      ],
+      "filterHz": [
+        50,
+        14000
+      ],
+      "fadeSeconds": [
+        0.002,
+        0.42
+      ],
+      "sourceMatch": "weapon-family",
+      "limitation": "Crew and range ambience remain around the native artillery report."
+    },
+    "kda35-single": {
+      "weapon": "Oerlikon KDA",
+      "calibreMm": 35,
+      "mechanism": "gas-operated",
+      "barrels": 1,
+      "source": null,
+      "reason": "An isolated single KDA 35 mm cannon recording is not yet available; paired Gepard fire is not substituted."
+    },
+    "kda35-paired": {
+      "weapon": "Paired Oerlikon KDA",
+      "calibreMm": 35,
+      "mechanism": "gas-operated",
+      "barrels": 2,
+      "source": null,
+      "reason": "A verified paired KDA 35 mm cannon preview is not yet available."
+    }
+  },
+  "equipment": {
+    "sf-25": "m61-20",
+    "sf-25k": "m61-20",
+    "ca-22": "m61-20",
+    "ca-24": "m61-20",
+    "ea-24": "m61-20",
+    "sa-15": "m61-20",
+    "gp-27": "m61-20",
+    "acg-30": "m61-20",
+    "ca-29": "gau22-25",
+    "ca-29n": "gau22-25",
+    "ca-29d": "gau22-25",
+    "ga-10": "gau8-30",
+    "ca-18": "bk27-27",
+    "ca-18m": "bk27-27",
+    "ca-17": "bk27-27",
+    "ca-36": "m791-30",
+    "ea-ca-36": "m791-30",
+    "sf-61": "m791-30",
+    "sf-61m": "m791-30",
+    "xsf-61": "m791-30",
+    "sf-52": "m791-30",
+    "xsf-90": "m791-30",
+    "ca-43": "gsh301-30",
+    "ca-43m": "gsh301-30",
+    "ca-43r": "gsh301-30",
+    "ca-43m-voss": "gsh301-30",
+    "ca-47": "gsh301-30",
+    "sa-34": "gsh301-30",
+    "xsf-92": "gsh301-30",
+    "if-31": "gsh623-23",
+    "ah-64": "m230-30",
+    "tr-9": "gsh23l-23",
+    "tc-120": "m256-120",
+    "mg-12": "m2-127",
+    "art-155": "m777-155",
+    "ciws-20": "m61-20",
+    "ac-35": "kda35-single",
+    "spa-35": "kda35-paired"
+  }
+}

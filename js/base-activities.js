@@ -1,7 +1,7 @@
 /* Parked aircraft inspection and ground transport share the walking scene.
    This bridge owns its UI/listeners; model managers own their GPU resources. */
 import * as T from './vendor/three.min.js';
-import {createBaseVehicles} from './base-vehicles.js?v=20261228-base-life';
+import {createBaseVehicles} from './base-vehicles.js?v=20261228-startup-access';
 import {createBaseShuttle} from './base-shuttle.js?v=20261228-base-life';
 import {createBaseClutter} from './base-clutter.js?v=20261228-base-life';
 import {createBaseSupportAssets} from './base-support-assets.js?v=20261228-supplied-assets';

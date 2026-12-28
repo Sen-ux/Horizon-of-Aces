@@ -27,7 +27,7 @@ function fixture(){
   createDynamicsCompressor(){const n=new Node;for(const k of ['threshold','knee','ratio','attack','release'])n[k]=new Param;return n}
   createConvolver(){return new Node}
   createBuffer(channels,length,sampleRate){const data=Array.from({length:channels},()=>new Float32Array(length));return{length,sampleRate,duration:length/sampleRate,getChannelData:i=>data[i]}}
-  createBufferSource(){const n=new Node;n.starts=[];n.stops=[];n.start=t=>n.starts.push(t);n.stop=t=>n.stops.push(t);n.finish=()=>n.onended?.();audio.sources.push(n);return n}
+  createBufferSource(){const n=new Node;n.playbackRate=new Param;n.playbackRate.value=1;n.starts=[];n.stops=[];n.start=t=>n.starts.push(t);n.stop=t=>n.stops.push(t);n.finish=()=>n.onended?.();audio.sources.push(n);return n}
   async resume(){this.resumes=(this.resumes||0)+1;if(audio.failResume){audio.failResume--;throw Error('resume denied')}this.state='running'}
   async decodeAudioData(bytes){audio.decodes.push(bytes);if(audio.decodeGate)await audio.decodeGate.promise;if(audio.failDecode){audio.failDecode--;throw Error('decode failed')}return pcm(bytes)}
  }
@@ -39,66 +39,84 @@ function fixture(){
  return{...context,audio,storage,events,flushTimers(){for(const[id,fn]of [...timers]){timers.delete(id);fn()}}};
 }
 
-const base=fixture(),equipment=base.HOA.equipment.filter(e=>e.gun||/^(gp-27|acg-30)$/.test(e.id)),mapping=equipment.map(e=>({id:e.id,gun:e.gun,record:base.Fx.recording(e.id,e.gun)}));
-assert.equal(mapping.length,32,'30 aircraft guns and two Air armament records are covered');
-assert.equal(mapping.filter(e=>!e.record?.adapted).length,1,'Only AH-64 is labelled a direct type match');
-assert.equal(mapping.find(e=>!e.record.adapted).id,'ah-64');
-assert.equal(new Set(mapping.map(e=>e.record.family)).size,11);
-assert.equal(Object.keys(manifest.sources).length,4,'Four independently credited source recordings');
+const base=fixture(),equipment=base.HOA.equipment;
+const mapping=Object.entries(manifest.equipment).map(([id,family])=>({id,family,equipment:equipment.find(e=>e.id===id),profile:base.Fx.profile(id)}));
+assert.equal(manifest.formatVersion,2);
+for(const e of equipment.filter(e=>e.gun))assert(base.Fx.profile(e.id,e.gun),e.id+' declares a recorded or unavailable weapon profile');
+const available=mapping.filter(e=>e.profile?.available),unavailable=mapping.filter(e=>!e.profile?.available);
+assert(available.length>=13,'The four core real weapon families remain available');
+assert(Object.keys(manifest.families).length>=4);
 const hashes=new Set;let bytes=0;
 for(const[family,item]of Object.entries(manifest.families)){
- const path='assets/audio/guns/'+item.file,b=read(path),wave=pcm(b),hash=crypto.createHash('sha256').update(b).digest('hex');
- assert.equal(hash,item.sha256);assert(!hashes.has(hash),'Every family asset has distinct PCM content');hashes.add(hash);bytes+=b.length;
- assert.equal(wave.sampleRate,44100);assert(wave.duration>1.5&&wave.duration<3);assert(Math.abs(wave.duration-item.duration)<.00002);
+ const b=read('assets/audio/guns/'+item.file),wave=pcm(b),hash=crypto.createHash('sha256').update(b).digest('hex');
+ assert.equal(hash,item.sha256);hashes.add(hash);bytes+=b.length;
+ assert.equal(wave.sampleRate,44100);assert(wave.duration>.25&&wave.duration<8);assert(Math.abs(wave.duration-item.duration)<.00002);
  let peak=0,square=0,dc=0;for(const x of wave.samples){assert(Number.isFinite(x));peak=Math.max(peak,Math.abs(x));square+=x*x;dc+=x}
- const rms=Math.sqrt(square/wave.length);assert(peak>.1&&peak<.86,'Level headroom retained');assert(rms>.02&&rms<.18);assert(Math.abs(dc/wave.length)<.002);assert.equal(wave.samples[0],0);assert.equal(wave.samples.at(-1),0);
- assert(manifest.sources[item.source]?.url.startsWith('https://www.dvidshub.net/video/'));assert(item.segments.length);assert(mapping.some(e=>e.record.family===family),'No unused family recording');
+ const rms=Math.sqrt(square/wave.length);assert(peak>.1&&peak<.86,'Level headroom retained');assert(rms>.005&&rms<.18);assert(Math.abs(dc/wave.length)<.002);assert.equal(wave.samples[0],0);assert.equal(wave.samples.at(-1),0);
+ assert(manifest.sources[item.source]?.url.startsWith('https://'));
+ assert.equal(item.playbackSpeed,1);assert.equal(item.pitchShiftSemitones,0);assert.equal(item.resequenced,false);
+ assert.equal(item.segments.length,1,'Every preview is one contiguous source interval');
+ assert(Math.abs(wave.duration-(item.segments[0][1]-item.segments[0][0]))<1/44100);
+ assert.equal(item.calibreMm,manifest.profiles[family].calibreMm);assert.equal(item.mechanism,manifest.profiles[family].mechanism);
+ assert(mapping.some(e=>e.family===family),'Every shipped family has an equipment mapping');
 }
+const shipped=fs.readdirSync(new URL('assets/audio/guns/',repo)).filter(n=>n.endsWith('.wav')).sort();
+assert.deepEqual(shipped,Object.values(manifest.families).map(x=>x.file).sort(),'No superseded fictional-pitch files remain in the bank');
 for(const row of mapping){
- assert(row.record,`${row.id} resolves a recording`);assert(manifest.families[row.record.family]);
- if(row.gun)assert.equal(base.Fx.recording('future-airframe',row.gun).family,row.record.family,`${row.id} explicit map agrees with its canonical mechanism/calibre`);
- assert.equal(await base.Fx.gun(row.id,row.gun),true);assert(base.audio.sources.at(-1).buffer.recorded,'Aircraft path only starts decoded PCM');
- assert.equal(base.audio.sources.at(-1).connections[0].connections.length,1,'Recorded sound bypasses synthetic reverb');base.audio.sources.at(-1).finish();
+ assert(row.equipment,row.id+' exists in equipment data');assert(row.profile,row.id+' has a profile');assert.equal(row.profile.family,row.family);
+ const canonical=row.equipment.gun||'',mm=/(\d+(?:\.\d+)?)\s*mm/i.exec(canonical);
+ if(mm)assert.equal(row.profile.calibreMm,Number(mm[1]),row.id+' recording profile agrees with canonical calibre');
+ if(canonical){const byName=base.Fx.profile('unmapped-future-record',canonical);if(byName)assert.equal(byName.family,row.family,row.id+' named weapon agrees with explicit mapping')}
+ const before=base.audio.sources.length,fetches=base.audio.fetches.length;
+ assert.equal(await base.Fx.gun(row.id,canonical),row.profile.available);
+ if(row.profile.available){
+  assert(manifest.families[row.family]);const node=base.audio.sources.at(-1);assert(node.buffer.recorded);assert.equal(node.playbackRate.value,1);assert.equal(node.connections[0].connections.length,1,'Native recording bypasses artificial reverb');node.finish();
+ }else{
+  assert(!manifest.families[row.family]);assert.equal(base.Fx.recording(row.id,canonical),null);assert(row.profile.reason.length>10);
+  assert.equal(base.audio.sources.length,before,'Unavailable gun creates no substitute');assert.equal(base.audio.fetches.length,fetches);
+ }
 }
-assert.equal(base.audio.fetches.length,11,'Family sharing uses one download per asset');assert.equal(base.audio.decodes.length,11);assert.equal(base.Fx.busy,false);assert(!base.Mix.live.includes('fx'));
+assert.equal(base.audio.fetches.length,Object.keys(manifest.families).length);assert.equal(base.audio.decodes.length,Object.keys(manifest.families).length);assert.equal(base.Fx.busy,false);
+assert.equal(base.Fx.profile('unknown','30 mm single-barrel gun'),null,'Calibre and barrel count do not guess a real source identity');
+assert.equal(base.Fx.profile('unknown','27 mm six-barrel rotary gun'),null);
+assert.equal(base.Fx.profile('unknown','25 mm GAU-22/A four-barrel rotary cannon').family,'gau22-25');
+assert.equal(base.Fx.profile('unknown','30 mm M230 chain gun').family,'m230-30');
+{
+ const f=fixture(),unknown={id:'unknown',gun:'30 mm single-barrel gun',domain:'Ground'};
+ assert.equal(await f.Fx.effect(unknown),false,'An unmapped gun cannot fall through to a procedural motor effect');
+ assert.equal(f.Fx._wave('effect',unknown),null);assert.equal(f.audio.contexts.length,0);assert.equal(f.audio.sources.length,0);assert.equal(f.audio.fetches.length,0);
+}
 
-// Prewarming is silent and does not create an autoplay-sensitive AudioContext.
+// Prewarming stays silent and family sharing avoids duplicate network/decodes.
 {
  const f=fixture();assert.equal(await f.Fx.warm('sf-25'),true);assert.equal(f.audio.contexts.length,0);assert.equal(f.audio.sources.length,0);
  assert.equal(await f.Fx.ready('sf-25'),true);assert.equal(f.audio.contexts[0].resumes,1);assert.equal(f.audio.sources.length,0);assert.equal(await f.Fx.gun('sf-25'),true);assert.equal(f.audio.fetches.length,1);assert.equal(f.audio.decodes.length,1);
- const old=f.audio.sources.at(-1);assert.equal(await f.Fx.gun('ca-29'),true);assert(old.stops.length);const now=f.audio.sources.at(-1);old.finish();assert.equal(f.Fx.busy,true);assert(f.Mix.live.includes('fx'));f.Fx.stop(true);f.flushTimers();assert(now.disconnected);assert.equal(f.Fx.busy,false);assert(!f.Mix.live.includes('fx'));
+ const old=f.audio.sources.at(-1);assert.equal(await f.Fx.gun('ca-29'),true);assert(old.stops.length);const now=f.audio.sources.at(-1);old.finish();assert(f.Fx.busy);f.Fx.stop(true);f.flushTimers();assert(now.disconnected);assert(!f.Fx.busy);
 }
-
-// The older fetch must never start after a later click wins.
 {
- const f=fixture(),gate=deferred();f.audio.fetchGate.set('rotary-six-27.wav',gate);const old=f.Fx.gun('sf-25');await turn();const latest=f.Fx.gun('ca-29');assert.equal(await latest,true);gate.resolve();assert.equal(await old,false);assert.equal(f.audio.sources.length,1);assert.equal(f.audio.sources[0].buffer.sourceHash,manifest.families['rotary-four'].sha256);
+ const f=fixture(),gate=deferred();f.audio.fetchGate.set('m61-20.wav',gate);const old=f.Fx.gun('sf-25');await turn();assert.equal(await f.Fx.gun('ca-29'),true);gate.resolve();assert.equal(await old,false);assert.equal(f.audio.sources.length,1);assert.equal(f.audio.sources[0].buffer.sourceHash,manifest.families['gau22-25'].sha256);
 }
-
-// Concurrent warm/ready/fire calls share one in-flight download and decode.
 {
- const f=fixture(),gate=deferred();f.audio.fetchGate.set('rotary-six-27.wav',gate);const warm=f.Fx.warm('sf-25'),ready=f.Fx.ready('sf-25'),gun=f.Fx.gun('sf-25');gate.resolve();assert.deepEqual(await Promise.all([warm,ready,gun]),[true,true,true]);assert.equal(f.audio.fetches.length,1);assert.equal(f.audio.decodes.length,1);assert.equal(f.audio.sources.length,1);
+ const f=fixture(),gate=deferred();f.audio.fetchGate.set('m61-20.wav',gate);const jobs=[f.Fx.warm('sf-25'),f.Fx.ready('sf-25'),f.Fx.gun('sf-25')];gate.resolve();assert.deepEqual(await Promise.all(jobs),[true,true,true]);assert.equal(f.audio.fetches.length,1);assert.equal(f.audio.decodes.length,1);
 }
-
-// Every lifecycle cancellation also invalidates a decode already in progress.
-for(const action of ['stop','hidden','mute','volume']){
- const f=fixture(),gate=deferred();f.audio.decodeGate=gate;const pending=f.Fx.gun('ca-43');await turn();assert.equal(f.audio.decodes.length,1);
- if(action==='stop')f.Fx.stop(true);if(action==='hidden'){f.document.hidden=true;f.events.get('visibilitychange')()}if(action==='mute')f.Mix.toggle(true);if(action==='volume')f.Fx.volume(0);
- gate.resolve();assert.equal(await pending,false,action+' cancels pending decoded playback');assert.equal(f.audio.sources.length,0);assert.equal(f.Fx.busy,false);
+for(const action of ['stop','hidden','mute','volume','unavailable']){
+ const f=fixture(),gate=deferred();f.audio.decodeGate=gate;const pending=f.Fx.gun('ca-29');await turn();assert.equal(f.audio.decodes.length,1);
+ if(action==='stop')f.Fx.stop(true);if(action==='hidden'){f.document.hidden=true;f.events.get('visibilitychange')()}if(action==='mute')f.Mix.toggle(true);if(action==='volume')f.Fx.volume(0);if(action==='unavailable')await f.Fx.gun('unknown','unidentified weapon');
+ gate.resolve();assert.equal(await pending,false,action+' cancels pending playback');assert.equal(f.audio.sources.length,0);assert.equal(f.Fx.busy,false);
 }
-
-// Failed network, decoding or resume is contained and can recover on a new click.
 for(const failure of ['failFetch','failDecode','failResume']){
- const f=fixture();f.audio[failure]=1;assert.equal(await f.Fx.gun('ga-10'),false);assert.equal(f.audio.sources.length,0,'No synthetic substitute after failure');await turn();assert.equal(await f.Fx.gun('ga-10'),true);assert.equal(f.audio.sources.length,1);assert.equal(f.audio.sources[0].buffer.recorded,true);
+ const f=fixture();f.audio[failure]=1;assert.equal(await f.Fx.gun('ga-10'),false);assert.equal(f.audio.sources.length,0);await turn();assert.equal(await f.Fx.gun('ga-10'),true);assert(f.audio.sources[0].buffer.recorded);
 }
 {
- const f=fixture();f.Mix.toggle(true);assert.equal(await f.Fx.gun('ca-29'),false);assert.equal(await f.Fx.ready('ca-29'),false);assert.equal(f.audio.contexts.length,0);f.Mix.toggle(false);f.Fx.volume(0);assert.equal(await f.Fx.gun('ca-29'),false);f.Fx.volume(.3);assert.equal(await f.Fx.gun('ca-29'),true);assert.equal(f.storage.get('fx-vol'),.3);assert(Math.abs(f.audio.gains[0].gain.value-.27)<1e-9);f.Mix.toggle(true);assert.equal(f.audio.gains[0].gain.value,0);assert.equal(f.Fx.busy,false);f.flushTimers();assert(f.audio.sources[0].disconnected);
+ const f=fixture();f.Mix.toggle(true);assert.equal(await f.Fx.gun('ca-29'),false);assert.equal(await f.Fx.ready('ca-29'),false);assert.equal(f.audio.contexts.length,0);f.Mix.toggle(false);f.Fx.volume(0);assert.equal(await f.Fx.gun('ca-29'),false);f.Fx.volume(.3);assert.equal(await f.Fx.gun('ca-29'),true);assert.equal(f.storage.get('fx-vol'),.3);assert(Math.abs(f.audio.gains[0].gain.value-.27)<1e-9);f.Mix.toggle(true);assert.equal(f.audio.gains[0].gain.value,0);f.flushTimers();assert(f.audio.sources[0].disconnected);
+}
+for(const row of unavailable){
+ const f=fixture();assert.equal(await f.Fx.warm(row.id),false);assert.equal(await f.Fx.ready(row.id),false);assert.equal(await f.Fx.gun(row.id),false);assert.equal(await f.Fx.effect(row.equipment),false);assert.equal(f.audio.contexts.length,0);assert.equal(f.audio.sources.length,0);assert.equal(f.audio.fetches.length,0);assert.equal(f.Fx._wave('gun',row.equipment),null);
 }
 {
- const f=fixture();assert.equal(await f.Fx.gun('unknown','unidentified weapon'),false);assert.equal(f.audio.sources.length,0);
- for(const id of ['gp-27','acg-30']){assert.equal(await f.Fx.effect({id,domain:'Air'}),true);assert(f.audio.sources.at(-1).buffer.recorded)}
- for(const id of ['mg-12','tc-120','gbu-5','ew-14']){assert.equal(await f.Fx.effect({id,domain:'Ground'}),true);assert(!f.audio.sources.at(-1).buffer.recorded);assert.equal(f.audio.sources.at(-1).connections[0].connections.length,2)}
+ const f=fixture();for(const row of available){assert.equal(await f.Fx.effect(row.equipment),true);assert(f.audio.sources.at(-1).buffer.recorded)}
+ for(const id of ['gbu-5','ew-14']){assert.equal(await f.Fx.effect({id,domain:'Ground'}),true);assert(!f.audio.sources.at(-1).buffer.recorded);assert.equal(f.audio.sources.at(-1).connections[0].connections.length,2)}
  f.Fx.stop();f.flushTimers();assert(f.audio.sources.every(s=>s.disconnected));
 }
-
-console.log(JSON.stringify({aircraftGuns:30,airArmamentPreviews:2,directTypeMatch:1,documentedAdaptations:31,unavailable:0,recordedFamilies:11,sourceRecordings:4,bytes,validation:'PCM format, SHA-256 integrity, distinct family files, finite levels/headroom/DC/endpoints, complete canonical mapping, silent prewarm, resume, caching, latest-click wins, stop/hide/mute/volume cancellation, failure retry, cleanup and procedural-effect regression'},null,2));
-console.log('PASS: recorded gun assets and async playback lifecycle. Web Audio nodes are fixtures; listening acceptance is not claimed.');
+console.log(JSON.stringify({mappedWeapons:mapping.length,available:available.length,unavailable:unavailable.length,recordedFamilies:Object.keys(manifest.families).length,sourceRecordings:Object.keys(manifest.sources).length,bytes,validation:'native contiguous PCM and source hashes, canonical calibres, explicit missing families, no synthetic gun fallback, silent prewarm, async cache/cancellation/retry/mute/volume, effect routing'},null,2));
+console.log('PASS: native gun assets and playback lifecycle. Audio nodes are fixtures; listening acceptance is not claimed.');

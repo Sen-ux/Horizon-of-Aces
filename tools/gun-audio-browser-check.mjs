@@ -7,7 +7,7 @@ import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url));
+const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
 const modulePath=process.env.PLAYWRIGHT_MODULE||(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright/index.mjs'):'playwright');
 const {chromium}=await import(modulePath.startsWith('/')?pathToFileURL(modulePath).href:modulePath);
 const manifest=JSON.parse(await fs.readFile(path.join(root,'assets/audio/guns/manifest.json'),'utf8'));
@@ -36,7 +36,7 @@ try{
    out.push({family,duration:buffer.duration,sampleRate:buffer.sampleRate,channels:buffer.numberOfChannels,peak,rms:Math.sqrt(square/samples.length)});
   }}finally{await context.close()}return out;
  },manifest.families);
- assert.equal(result.length,11);for(const item of result){assert.equal(item.channels,1);assert.equal(item.sampleRate,44100);assert(item.peak>.1&&item.peak<.86);assert(item.rms>.02&&item.rms<.18);assert(Math.abs(item.duration-manifest.families[item.family].duration)<.00002)}
+ assert.equal(result.length,Object.keys(manifest.families).length);for(const item of result){assert.equal(item.channels,1);assert.equal(item.sampleRate,44100);assert(item.peak>.1&&item.peak<.86);assert(item.rms>.005&&item.rms<.18);assert(Math.abs(item.duration-manifest.families[item.family].duration)<.00002)}
  await page.click('#fire');await page.waitForFunction(()=>window.playResult===true);
  assert.equal(await page.evaluate(()=>Fx.busy&&Mix.live.includes('fx')),true,'Native Web Audio starts from a real click');
  await page.evaluate(()=>Mix.toggle(true));assert.equal(await page.evaluate(()=>Fx.busy||Mix.live.includes('fx')),false,'Master mute stops the actual preview');

@@ -3,6 +3,7 @@
    supplement the existing baked base light, PMREM probes and planar reflections;
    this module does not claim to trace light paths through the scene. */
 import * as T from './vendor/three.min.js';
+import {planCockpitAccess} from './cockpit-access.js?v=20261228-startup-access';
 import {roundedBoxGeometry,tyreProfileGeometry} from './model-refinement.js?v=20261228-base-life';
 
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
@@ -101,15 +102,17 @@ export function createAtmosphere({scene,baseUniforms={}}){
   rod(g,[-.30,.23,1.04],[0,.23,2.35],.034,steel);rod(g,[.30,.23,1.04],[0,.23,2.35],.034,steel);
   const coil=primitive('coiled-gpu-lead',()=>new T.TorusGeometry(.28,.022,6,32));for(let i=0;i<3;i++){const q=mesh(g,coil,rubber,[0,1.19+i*.018,-.12+i*.09]);q.rotation.x=Math.PI/2;}rod(g,[.24,1.19,.14],[.48,1.02,.90],.023,rubber);batch(g);return g;
  }
- function ladder(height){
+ function ladder(height,reach=.40){
   const h=clamp(height,.8,4.8),g=new T.Group;g.name='rolling-cockpit-access-steps';const run=clamp(h*.62,.7,2.9),steps=Math.max(4,Math.ceil(h/.24)),width=.60;
   for(const z of[-width/2,width/2])rod(g,[0,h,z],[-run,.15,z],.035,steel);
   for(let i=1;i<=steps;i++){const f=i/steps;box([-run*(1-f),h*f-.025,0],[.24,.055,width],silver,g);box([-run*(1-f)-.105,h*f+.005,0],[.018,.012,width],black,g);}
-  box([.16,h,0],[.48,.07,.69],silver,g);box([.36,h+.05,0],[.065,.12,.69],rubber,g);
+  box([(reach-.08)/2,h,0],[reach+.08,.07,.69],silver,g);box([reach-.04,h+.05,0],[.065,.12,.69],rubber,g);
+  if(reach>.45)for(const z of[-.37,.37]){rod(g,[0,h+.76,z],[reach-.10,h+.76,z],.026,paint);rod(g,[reach-.10,h+.08,z],[reach-.10,h+.76,z],.026,paint);}
   for(const z of[-.37,.37]){rod(g,[-run,.72,z],[0,h+.76,z],.026,paint);rod(g,[0,h+.08,z],[0,h+.76,z],.026,paint);rod(g,[-run,.14,z],[-run,.72,z],.026,paint);rod(g,[0,h+.08,z],[0,.16,z],.032,steel);}
   rod(g,[-run,.15,-.44],[-run,.15,.44],.035,steel);rod(g,[0,.15,-.44],[0,.15,.44],.035,steel);
   for(const x of[-run,0])for(const z of[-.41,.41]){const q=cylinder(g,.09,.055,rubber,[x,.09,z],'z',10);q.castShadow=true;}
   rod(g,[0,.2,-.34],[-run,h*.55,.34],.021,steel);rod(g,[0,.2,.34],[-run,h*.55,-.34],.021,steel);
+  g.userData.clearanceParts=[new T.Box3(new T.Vector3(-run-.10,0,-.47),new T.Vector3(.12,h+.80,.47)),new T.Box3(new T.Vector3(-.12,h-.055,-.40),new T.Vector3(reach,h+.80,.40))];
   batch(g);return g;
  }
  function chockPair(parent,center,width,radius){
@@ -154,11 +157,11 @@ export function createAtmosphere({scene,baseUniforms={}}){
   if(tugX>worldBox.max.x+2.5&&tugX>=centre.x+radius+2.6&&tugX<apron[1]-1){const tug=towTractor();tug.position.set(tugX,0,tugZ);tug.rotation.y=-.28;distantEquipment.add(tug);const gpu=gpuCart();gpu.position.set(tugX,0,tugZ-5.2);gpu.rotation.y=.30;distantEquipment.add(gpu);cone(distantEquipment,tugX-1.6,tugZ+2.8);cone(distantEquipment,tugX-1.6,tugZ-2.8);}
   const canopy=nodes.find(n=>/canopy/i.test(n.grp||'')||/canopy/i.test(n.label||'')||/canopy/i.test(n.o?.name||''));
   if(canopy&&sz.z<43&&!/helicopter|rotor|drone|unmanned/i.test(item.role||'')){
-   const cb=vehicle.canopyBounds??=boundsInFrame(canopy.o,model),c=cb.getCenter(new T.Vector3),height=clamp(cb.min.y-.11,.8,4.8);
-   const from=new T.Vector3(bounds.min.x-3,height,c.z),dir=new T.Vector3(1,0,0),worldFrom=model.localToWorld(from.clone()),worldDir=dir.transformDirection(model.matrixWorld),ray=new T.Raycaster(worldFrom,worldDir);
-   const hits=ray.intersectObject(model,true).filter(h=>h.object.userData.k!=='plume'&&h.object.visible);let port=cb.min.x;
-   if(hits.length)port=model.worldToLocal(hits[0].point.clone()).x;
-   const stair=ladder(height);stair.position.set(port-.62,0,c.z);nearEquipment.add(stair);stair.userData.platformHeight=height;stair.userData.canopy=canopy.o.name;
+   const access=vehicle.accessPlan??=planCockpitAccess(model,nodes);
+   if(access){
+    const stair=ladder(access.height,access.platformReach);stair.position.set(access.x,0,access.z);stair.rotation.y=access.rotation;nearEquipment.add(stair);
+    stair.userData.platformHeight=access.height;stair.userData.canopy=access.canopies.join(',');stair.userData.boardingSide=access.side<0?'port':'starboard';stair.userData.clearance=access.clearance;
+   }
   }
   const wheels=nodes.filter(n=>['wheel','gear'].includes(n.kind)&&n.o).slice(0,18),wheelPositions=[];
   for(const n of wheels){const wb=wheelFootprint(n.o,model);if(wb.isEmpty())continue;const c=wb.getCenter(new T.Vector3),s=wb.getSize(new T.Vector3);if(wb.min.y>.18||s.y<.12||wheelPositions.some(v=>v.distanceTo(c)<.35))continue;wheelPositions.push(c);chockPair(nearEquipment,c,s.x,Math.max(s.z,s.y)*.50);}

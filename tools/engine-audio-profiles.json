@@ -1,880 +1,808 @@
 {
-  "schema": 1,
-  "version": "20261228-recorded-1",
-  "description": "Each fictional aircraft has its own edit of actual non-musical aircraft recordings. These are sound interpretations, not recordings of the fictional engines. Low/high layers are presentation states, not calibrated RPM measurements.",
+  "schema": 2,
+  "version": "20261228-startup-2",
+  "description": "47 individual edits from5 real aircraft source types. Each bank plays one original-speed start/preflight excerpt once, then stationary running loops. Fictional aircraft often share a credited family source; 47 distinct files do not imply47 distinct real engine recordings. No engine types are blended and no pitch or Doppler processing is applied.",
   "sources": [
     {
-      "id": "f15-test",
-      "source": "https://www.dvidshub.net/video/738043/f-15-test-cell-b-roll",
+      "id": "f16-start",
+      "file": "f16-start.mp4",
+      "source": "https://www.dvidshub.net/video/943037/b-roll-all-star-day-f-16-start-up-and-pre-checks",
       "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107651476/DOD_107651476-1024x576-1769k.mp4"
+        "https://d34w7g4gy10iej.cloudfront.net/video/2411/DOD_110671959/DOD_110671959.mp4"
       ],
-      "title": "F-15 Test Cell B-Roll",
-      "creator": "SrA Anthony Clingerman",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "title": "B-Roll All Star Day F-16 Start Up and Pre-checks",
+      "creator": "MSgt Jeffrey Grossi, 171st Air Refueling Wing",
+      "license": "Public domain — U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
       "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "59f500bad96e66aa3278509c0c3ec9e0861af0922cb5c7cdc64b0e37ca8453fc",
+      "source_sha256": "b5a332317d4d40edd980a1bd8b4b05fed7264560ae20c2678d626a768908d150",
+      "aircraft": "F-16 Fighting Falcon, 20th Fighter Wing",
+      "engine_family": "low-bypass fighter turbofan",
       "regions": {
+        "startup": [
+          0.25,
+          34.5
+        ],
         "idle": [
-          11.0,
-          25.0
+          85,
+          145
         ],
         "power": [
-          22.0,
-          38.6
+          85,
+          145
         ]
-      }
+      },
+      "startup_evidence": "Source title explicitly identifies startup. Official shot notes identify under-aircraft jet streams at 15 and 30 seconds and departure at 185 seconds. The startup excerpt retains the opening start shot; loop frames at85,98,111,124,137 seconds show a chocked stationary F-16. Exact installed engine suffix was not verified.",
+      "verification": "description-and-frames",
+      "power_state": "Same stationary running interval as idle; no separate calibrated higher-power recording is claimed.",
+      "auditory_review": "Not auditioned: the active model cannot receive audio input. Source captions and video frames reviewed."
     },
     {
-      "id": "f16-test",
-      "source": "https://www.dvidshub.net/video/512154/177th-fighter-wing-gas-turbine-engine-testing",
+      "id": "a10-start",
+      "file": "a10-start.mp4",
+      "source": "https://www.dvidshub.net/video/51957/10-thunderbolt-ii-pilot",
       "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/1703/DOD_104123382/DOD_104123382-1024x576-1769k.mp4"
+        "https://d34w7g4gy10iej.cloudfront.net/video/0812/DOD_100033170/DOD_100033170-640x360-1200k.m3u8"
       ],
-      "title": "177th Fighter Wing gas turbine engine testing",
-      "creator": "Andrew Moseley",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "title": "A-10 Thunderbolt II Pilot",
+      "creator": "SSgt Micah Theurich, 455th Air Expeditionary Wing",
+      "license": "Public domain — U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
       "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "e5263b4a3ea131ad9c8ae86b37aefa1491b4b2f90c5c1de33a345ba4975b1e92",
+      "source_sha256": "f622195115ad57a33f995eee9949066b30598902dffdae941eb09d0f1517a921",
+      "aircraft": "A-10 Thunderbolt II",
+      "engine_family": "high-bypass non-afterburning turbofan",
       "regions": {
+        "startup": [
+          70.5,
+          124.0
+        ],
         "idle": [
-          252.0,
-          278.0
+          198,
+          236
         ],
         "power": [
-          283.0,
-          317.5
+          198,
+          236
         ]
-      }
+      },
+      "startup_evidence": "Official description explicitly includes starting the engines. The retained preflight sequence begins with the seated pilot preparing controls and extends through the chocked running-aircraft view. Source frames at76,92,96,100,112,120 seconds bracket the startup/preflight phase; later frames at170,195,200 seconds show the aircraft still chocked. Bounds retain a longer preflight/start excerpt because acoustic onset cannot be auditioned. They are not an audio-verified zero-RPM-to-idle cut.",
+      "verification": "caption-supported startup phase; exact acoustic boundaries unverified",
+      "power_state": "Same stationary running interval as idle; no separate calibrated higher-power recording is claimed.",
+      "auditory_review": "Not auditioned: the active model cannot receive audio input. Source captions and video frames reviewed."
     },
     {
-      "id": "f100-test",
-      "source": "https://www.dvidshub.net/video/975275/south-carolina-air-national-guard-engine-test",
+      "id": "hh60-start",
+      "file": "hh60-start.mp4",
+      "source": "https://www.dvidshub.net/video/922192/arac-start-up",
       "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2508/DOD_111260856/DOD_111260856.mp4"
+        "https://d34w7g4gy10iej.cloudfront.net/video/2405/DOD_110286636/DOD_110286636.mp4"
       ],
-      "title": "South Carolina Air National Guard engine test",
-      "creator": "SrA Alexis Goodman",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "title": "ARAC start-up",
+      "creator": "Capt. Jeffrey Windmueller, Army Reserve Aviation Command",
+      "license": "Public domain — U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
       "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "2b361da8d19f142d06b3be98cea948bb78660a94daad626b5c26b7d3b0406043",
+      "source_sha256": "b78c279eea0cae5aac4192f922632e9c09864c59235b85d61ba709b121e34499",
+      "aircraft": "HH-60 Black Hawk MEDEVAC",
+      "engine_family": "T700-series turboshaft and helicopter rotor",
       "regions": {
+        "startup": [
+          0.25,
+          42.5
+        ],
         "idle": [
-          119.0,
-          146.0
+          43.5,
+          58.5
         ],
         "power": [
-          150.0,
-          185.0
+          43.5,
+          58.5
         ]
-      }
+      },
+      "startup_evidence": "Official description explicitly documents a Black Hawk start-up. Cockpit frames0–40 seconds show start procedures and accelerating main-rotor motion. The subsequent43.5–58.5 second interval remains on the ground: side-door view at44/48 seconds and grounded exterior view52/56 seconds. The running interval includes an original camera cut near51 seconds; no flight segment is used.",
+      "verification": "description-and-frames",
+      "power_state": "Same stationary running interval as idle; no separate calibrated higher-power recording is claimed.",
+      "auditory_review": "Not auditioned: the active model cannot receive audio input. Source captions and video frames reviewed."
     },
     {
-      "id": "c17-taxi",
-      "source": "https://www.dvidshub.net/video/842153/b-roll-ten-pittsburgh-c-17-globemaster-iii-clips-aircraft-taxiing-apron-before-takeoff",
+      "id": "mq9-preflight",
+      "file": "mq9-preflight.mp4",
+      "source": "https://www.dvidshub.net/video/141870/mq-9-reaper",
       "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2205/DOD_108956433/DOD_108956433.mp4"
+        "https://d34w7g4gy10iej.cloudfront.net/video/1204/DOD_100368941/DOD_100368941-720x406-800k.mp4"
       ],
-      "title": "B-Roll Ten Pittsburgh C-17 Globemaster III Clips of Aircraft Taxiing on Apron Before Takeoff",
-      "creator": "Richard Kaulfers",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "title": "MQ-9 Reaper",
+      "creator": "TSgt Ricky Best, 174th Attack Wing",
+      "license": "Public domain — U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
       "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "7feefd91c1b6083ea4608e1254aa8479249cc42741430aac863920d89e492080",
+      "source_sha256": "1972f43d71004e05f8dd7641c757c003a33039b7f2286b50315d5c3b80b52317",
+      "aircraft": "MQ-9 Reaper, 174th Fighter Wing, Wheeler Sack Army Airfield",
+      "engine_family": "TPE331-series turboprop",
       "regions": {
+        "startup": [
+          318,
+          358
+        ],
         "idle": [
-          87.0,
-          107.5
+          360,
+          390
         ],
         "power": [
-          115.0,
-          134.0
+          360,
+          390
         ]
-      }
+      },
+      "startup_evidence": "Frame320.02 seconds shows the stationary propeller. Frames330.03 and340.01 show its acceleration;350/358 seconds show sustained rotation. Frames358,368,378,388 seconds show the aircraft stationary and chocked. The source was reviewed beyond its generic takeoff title; the start interval is well before taxi.",
+      "verification": "visually verified stopped-to-rotating sequence",
+      "power_state": "Same stationary running interval as idle; no separate calibrated higher-power recording is claimed.",
+      "auditory_review": "Not auditioned: the active model cannot receive audio input. Source captions and video frames reviewed."
     },
     {
-      "id": "apache-range",
-      "source": "https://www.dvidshub.net/video/966632/12th-cab-conducts-apache-live-fire-during-saber-guardian-25",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2506/DOD_111070457/DOD_111070457.mp4"
-      ],
-      "title": "12th CAB conducts Apache live fire during Saber Guardian 25",
-      "creator": "PFC Hunter Carpenter",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "82ed6b333df51f29c1bbd384a09f3dc6a5cc6c871c9d0ac8e7f6d1f0beac7b31",
-      "regions": {
-        "idle": [
-          89.0,
-          103.0
-        ],
-        "power": [
-          84.2,
-          97.6
-        ]
-      }
-    },
-    {
-      "id": "rq21-engine",
+      "id": "rq21-start",
+      "file": "rq21-start.mp4",
       "source": "https://www.dvidshub.net/video/761694/mrf-d-readies-rq-21a-flight",
       "mediaUrls": [
         "https://d34w7g4gy10iej.cloudfront.net/video/2007/DOD_107917975/DOD_107917975-1024x576-1769k.mp4"
       ],
       "title": "MRF-D readies RQ-21A for flight",
-      "creator": "Sgt Alexandria Nowell",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "creator": "LCpl Alexandria Nowell, Marine Rotational Force Darwin",
+      "license": "Public domain — U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
       "copyright_url": "https://www.dvidshub.net/about/copyright",
       "source_sha256": "9c6dc6addf68a0b872ff925e234caa6a655db28e57e32433498f2bed7887566c",
+      "aircraft": "RQ-21A Blackjack",
+      "engine_family": "small piston engine and pusher propeller",
       "regions": {
+        "startup": [
+          52.75,
+          61.0
+        ],
         "idle": [
-          30.0,
-          44.0
+          60.5,
+          74.0
         ],
         "power": [
-          56.0,
-          70.0
+          60.5,
+          74.0
         ]
-      }
-    },
-    {
-      "id": "wc130-engine",
-      "source": "https://www.dvidshub.net/video/737873/hurricane-hunters-wc-130j-engine-run",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107647781/DOD_107647781.mp4"
-      ],
-      "title": "Hurricane Hunters WC-130J engine run",
-      "creator": "Christopher Carranza",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "7c24cfac2a194912bf799f6d487f07a719d4a41c92b8ee810f96f76edf5e8b62",
-      "regions": {
-        "idle": [
-          1.0,
-          14.9
-        ],
-        "power": [
-          0.7,
-          15.3
-        ]
-      }
-    },
-    {
-      "id": "f22-takeoff",
-      "source": "https://www.dvidshub.net/video/529648/f-22-raptor-takeoff-b-roll-60fps",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/1706/DOD_104452003/DOD_104452003-1024x576-1769k.mp4"
-      ],
-      "title": "F-22 Raptor Takeoff B-Roll (60FPS)",
-      "creator": "Tybee Hurst",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "9b4793e04cfe32230eb6c14b98ca0038e9d644f94455f34726abf8e3c88bec3e",
-      "regions": {
-        "idle": [
-          51.0,
-          70.0
-        ],
-        "power": [
-          101.0,
-          120.8
-        ]
-      }
-    },
-    {
-      "id": "uh60-takeoff",
-      "source": "https://www.dvidshub.net/video/863502/b-roll-four-uh-60-black-hawks-taking-off",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2211/DOD_109311309/DOD_109311309.mp4"
-      ],
-      "title": "B-Roll of four UH-60 Black Hawks taking off",
-      "creator": "MSgt Becky Vanshur",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "a101872393f54841314a1856567437ec337b2093b7ceab3fd45eb0f9b5681f74",
-      "regions": {
-        "idle": [
-          14.0,
-          28.6
-        ],
-        "power": [
-          0.6,
-          14.0
-        ]
-      }
-    },
-    {
-      "id": "b52-takeoff",
-      "source": "https://www.dvidshub.net/video/926524/bomber-task-force-europe-24-3-b-52-pre-flight-checks-and-take-offs-b-roll",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2406/DOD_110363698/DOD_110363698.mp4"
-      ],
-      "title": "Bomber Task Force Europe 24-3: B-52 pre-flight checks and take offs B-Roll",
-      "creator": "SSgt Kyle Wilson",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "41b7e89e45557c9ccdbfbc135964caed2645ef4d53106d49ed4c08bbae72b553",
-      "regions": {
-        "idle": [
-          23.0,
-          37.0
-        ],
-        "power": [
-          88.0,
-          104.5
-        ]
-      }
-    },
-    {
-      "id": "f35-tinker",
-      "source": "https://www.dvidshub.net/video/819044/f-35s-stop-tinker",
-      "mediaUrls": [
-        "https://d34w7g4gy10iej.cloudfront.net/video/2110/DOD_108645917/DOD_108645917-1024x576-1769k.mp4"
-      ],
-      "title": "F-35s stop at Tinker",
-      "creator": "Chris Seaton",
-      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
-      "copyright_url": "https://www.dvidshub.net/about/copyright",
-      "source_sha256": "6eda5690ff54bd803b26e7bc4107206e632b51448e858fefd2da5240836a434d",
-      "regions": {
-        "idle": [
-          20.0,
-          35.5
-        ],
-        "power": [
-          36.0,
-          57.5
-        ]
-      }
-    }
-  ],
-  "profiles": [
-    {
-      "id": "ca-43",
-      "family": "fighter",
-      "primary": "f15-test",
-      "secondary": "f100-test",
-      "secondary_mix": 0.22,
-      "rate": 0.98,
-      "highpass_hz": 48,
-      "lowpass_hz": 7900,
-      "stereo_width": 0.82,
-      "excerpt_position": 0.0,
-      "note": "Deep exhaust body with a dry upper turbine texture."
-    },
-    {
-      "id": "sf-25",
-      "family": "fighter",
-      "primary": "f22-takeoff",
-      "secondary": "f16-test",
-      "secondary_mix": 0.19,
-      "rate": 1.02,
-      "highpass_hz": 62,
-      "lowpass_hz": 9000,
-      "stereo_width": 0.9,
-      "excerpt_position": 0.30435,
-      "note": "Open-air turbine rush with a crisp high-power edge."
-    },
-    {
-      "id": "ca-29",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.14,
-      "rate": 1.01,
-      "highpass_hz": 58,
-      "lowpass_hz": 7600,
-      "stereo_width": 0.66,
-      "excerpt_position": 0.6087,
-      "note": "A compact, focused turbine core and strong exhaust pressure."
-    },
-    {
-      "id": "sf-61",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f100-test",
-      "secondary_mix": 0.31,
-      "rate": 0.96,
-      "highpass_hz": 48,
-      "lowpass_hz": 7200,
-      "stereo_width": 0.85,
-      "excerpt_position": 0.91304,
-      "note": "Broad turbine airflow with a darker exhaust layer."
-    },
-    {
-      "id": "ca-18",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "f15-test",
-      "secondary_mix": 0.25,
-      "rate": 1.03,
-      "highpass_hz": 70,
-      "lowpass_hz": 8500,
-      "stereo_width": 0.78,
-      "excerpt_position": 0.21739,
-      "note": "A coarse low-bypass engine texture with a bright power transition."
-    },
-    {
-      "id": "ca-36",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f22-takeoff",
-      "secondary_mix": 0.24,
-      "rate": 1.06,
-      "highpass_hz": 90,
-      "lowpass_hz": 9400,
-      "stereo_width": 0.68,
-      "excerpt_position": 0.52174,
-      "note": "Compact, bright turbines with less low-frequency weight."
-    },
-    {
-      "id": "ca-17",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.11,
-      "rate": 1.08,
-      "highpass_hz": 110,
-      "lowpass_hz": 8800,
-      "stereo_width": 0.58,
-      "excerpt_position": 0.82609,
-      "note": "A light single-engine profile with a narrow exhaust note."
-    },
-    {
-      "id": "ca-22",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f16-test",
-      "secondary_mix": 0.2,
-      "rate": 1.04,
-      "highpass_hz": 83,
-      "lowpass_hz": 8100,
-      "stereo_width": 0.62,
-      "excerpt_position": 0.13043,
-      "note": "A firm midrange turbine sound with a restrained low end."
-    },
-    {
-      "id": "ca-47",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f15-test",
-      "secondary_mix": 0.27,
-      "rate": 0.95,
-      "highpass_hz": 42,
-      "lowpass_hz": 5700,
-      "stereo_width": 0.85,
-      "excerpt_position": 0.43478,
-      "note": "Sheltered intakes soften the upper turbine texture."
-    },
-    {
-      "id": "ca-24",
-      "family": "fighter",
-      "primary": "f15-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.38,
-      "rate": 1.01,
-      "highpass_hz": 62,
-      "lowpass_hz": 7300,
-      "stereo_width": 0.8,
-      "excerpt_position": 0.73913,
-      "note": "Heavy exhaust airflow with a rough naval-engine character."
-    },
-    {
-      "id": "sf-52",
-      "family": "fighter",
-      "primary": "f22-takeoff",
-      "secondary": "f15-test",
-      "secondary_mix": 0.34,
-      "rate": 0.96,
-      "highpass_hz": 44,
-      "lowpass_hz": 7800,
-      "stereo_width": 0.92,
-      "excerpt_position": 0.04348,
-      "note": "A broad, heavy turbine blend for sustained high-power flight."
-    },
-    {
-      "id": "if-31",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "f100-test",
-      "secondary_mix": 0.38,
-      "rate": 0.94,
-      "highpass_hz": 38,
-      "lowpass_hz": 8200,
-      "stereo_width": 0.83,
-      "excerpt_position": 0.34783,
-      "note": "A dense interceptor exhaust with a pronounced turbine core."
-    },
-    {
-      "id": "ga-10",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.05,
-      "highpass_hz": 68,
-      "lowpass_hz": 6700,
-      "stereo_width": 0.74,
-      "excerpt_position": 0.65217,
-      "note": "Fan-dominated airflow and a low, steady exhaust bed."
-    },
-    {
-      "id": "sa-34",
-      "family": "fighter",
-      "primary": "f15-test",
-      "secondary": "f16-test",
-      "secondary_mix": 0.32,
-      "rate": 0.94,
-      "highpass_hz": 38,
-      "lowpass_hz": 7000,
-      "stereo_width": 0.89,
-      "excerpt_position": 0.95652,
-      "note": "Low-pitched strike-engine pressure with a coarse exhaust edge."
-    },
-    {
-      "id": "sa-15",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f15-test",
-      "secondary_mix": 0.38,
-      "rate": 0.98,
-      "highpass_hz": 53,
-      "lowpass_hz": 8000,
-      "stereo_width": 0.76,
-      "excerpt_position": 0.26087,
-      "note": "A weighty turbine core that opens into a wide exhaust rush."
-    },
-    {
-      "id": "aew-12",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": "b52-takeoff",
-      "secondary_mix": 0.12,
-      "rate": 0.97,
-      "highpass_hz": 43,
-      "lowpass_hz": 6600,
-      "stereo_width": 0.92,
-      "excerpt_position": 0.56522,
-      "note": "Wide fan airflow with a steady low-frequency foundation."
-    },
-    {
-      "id": "aew-8",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.03,
-      "highpass_hz": 73,
-      "lowpass_hz": 7400,
-      "stereo_width": 0.67,
-      "excerpt_position": 0.86957,
-      "note": "Lighter transport fans with a clear, steady turbine texture."
-    },
-    {
-      "id": "ea-24",
-      "family": "transport",
-      "primary": "f35-tinker",
-      "secondary": "c17-taxi",
-      "secondary_mix": 0.34,
-      "rate": 0.99,
-      "highpass_hz": 72,
-      "lowpass_hz": 6800,
-      "stereo_width": 0.76,
-      "excerpt_position": 0.17391,
-      "note": "A dry turbine core softened by broad fan airflow."
-    },
-    {
-      "id": "sb-2",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": "b52-takeoff",
-      "secondary_mix": 0.27,
-      "rate": 0.93,
-      "highpass_hz": 32,
-      "lowpass_hz": 4100,
-      "stereo_width": 0.96,
-      "excerpt_position": 0.47826,
-      "note": "Buried engines give this profile a subdued upper spectrum."
-    },
-    {
-      "id": "sb-52",
-      "family": "bomber",
-      "primary": "b52-takeoff",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.0,
-      "highpass_hz": 40,
-      "lowpass_hz": 8600,
-      "stereo_width": 0.98,
-      "excerpt_position": 0.78261,
-      "note": "A dense bank of recorded turbine engines with broad exhaust noise."
-    },
-    {
-      "id": "sb-16",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "b52-takeoff",
-      "secondary_mix": 0.29,
-      "rate": 0.96,
-      "highpass_hz": 52,
-      "lowpass_hz": 7600,
-      "stereo_width": 0.86,
-      "excerpt_position": 0.08696,
-      "note": "Long-intake turbine texture and a deep high-power exhaust."
-    },
-    {
-      "id": "at-46",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": "b52-takeoff",
-      "secondary_mix": 0.08,
-      "rate": 1.0,
-      "highpass_hz": 52,
-      "lowpass_hz": 6100,
-      "stereo_width": 0.83,
-      "excerpt_position": 0.3913,
-      "note": "Full-bodied transport fan sound with a gentle upper roll-off."
-    },
-    {
-      "id": "ta-17",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 0.94,
-      "highpass_hz": 36,
-      "lowpass_hz": 7600,
-      "stereo_width": 0.98,
-      "excerpt_position": 0.69565,
-      "note": "Large transport fans with a powerful low-frequency bed."
-    },
-    {
-      "id": "tr-9",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f100-test",
-      "secondary_mix": 0.13,
-      "rate": 1.07,
-      "highpass_hz": 115,
-      "lowpass_hz": 8200,
-      "stereo_width": 0.62,
-      "excerpt_position": 0.0,
-      "note": "A light turbine profile with a small, clean exhaust body."
-    },
-    {
-      "id": "uca-47",
-      "family": "transport",
-      "primary": "f35-tinker",
-      "secondary": "c17-taxi",
-      "secondary_mix": 0.23,
-      "rate": 0.96,
-      "highpass_hz": 68,
-      "lowpass_hz": 4700,
-      "stereo_width": 0.57,
-      "excerpt_position": 0.30435,
-      "note": "A close, sheltered turbine sound for a buried-engine airframe."
-    },
-    {
-      "id": "uca-58",
-      "family": "transport",
-      "primary": "f100-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.29,
-      "rate": 1.06,
-      "highpass_hz": 135,
-      "lowpass_hz": 6200,
-      "stereo_width": 0.43,
-      "excerpt_position": 0.6087,
-      "note": "Small-engine airflow with a compact, dry turbine texture."
-    },
-    {
-      "id": "ura-4",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.11,
-      "rate": 1.07,
-      "highpass_hz": 92,
-      "lowpass_hz": 5100,
-      "stereo_width": 0.55,
-      "excerpt_position": 0.91304,
-      "note": "A restrained fan profile with a thin high-altitude turbine edge."
-    },
-    {
-      "id": "xuca-99",
-      "family": "fighter",
-      "primary": "f22-takeoff",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.36,
-      "rate": 0.99,
-      "highpass_hz": 64,
-      "lowpass_hz": 7000,
-      "stereo_width": 0.71,
-      "excerpt_position": 0.21739,
-      "note": "A recorded turbine composite proposed for the experimental engine."
-    },
-    {
-      "id": "acf-01",
-      "family": "transport",
-      "primary": "b52-takeoff",
-      "secondary": "c17-taxi",
-      "secondary_mix": 0.43,
-      "rate": 0.92,
-      "highpass_hz": 30,
-      "lowpass_hz": 5300,
-      "stereo_width": 1.0,
-      "excerpt_position": 0.52174,
-      "note": "A broad bank of recorded turbines for the lift-cruise concept."
-    },
-    {
-      "id": "acf-02",
-      "family": "transport",
-      "primary": "c17-taxi",
-      "secondary": "b52-takeoff",
-      "secondary_mix": 0.4,
-      "rate": 0.96,
-      "highpass_hz": 42,
-      "lowpass_hz": 6200,
-      "stereo_width": 0.94,
-      "excerpt_position": 0.82609,
-      "note": "Fan-heavy turbine banks with a rougher exhaust underlayer."
-    },
-    {
-      "id": "xsf-90",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "f15-test",
-      "secondary_mix": 0.43,
-      "rate": 0.97,
-      "highpass_hz": 45,
-      "lowpass_hz": 7900,
-      "stereo_width": 0.91,
-      "excerpt_position": 0.13043,
-      "note": "A turbulent recorded jet composite proposed for the experimental cycle."
-    },
-    {
-      "id": "xsb-07",
-      "family": "transport",
-      "primary": "b52-takeoff",
-      "secondary": "c17-taxi",
-      "secondary_mix": 0.31,
-      "rate": 0.95,
-      "highpass_hz": 40,
-      "lowpass_hz": 4300,
-      "stereo_width": 0.89,
-      "excerpt_position": 0.43478,
-      "note": "Distant turbine pressure filtered by the enclosed engine installation."
-    },
-    {
-      "id": "xsf-92",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f22-takeoff",
-      "secondary_mix": 0.35,
-      "rate": 0.98,
-      "highpass_hz": 54,
-      "lowpass_hz": 5100,
-      "stereo_width": 0.86,
-      "excerpt_position": 0.73913,
-      "note": "Shrouded turbine airflow with a broad low-power texture."
-    },
-    {
-      "id": "ca-43m",
-      "family": "fighter",
-      "primary": "f15-test",
-      "secondary": "f100-test",
-      "secondary_mix": 0.34,
-      "rate": 0.96,
-      "highpass_hz": 40,
-      "lowpass_hz": 8300,
-      "stereo_width": 0.88,
-      "excerpt_position": 0.04348,
-      "note": "A heavier exhaust balance for the uprated heavy-engine variant."
-    },
-    {
-      "id": "ca-43r",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f15-test",
-      "secondary_mix": 0.41,
-      "rate": 1.0,
-      "highpass_hz": 62,
-      "lowpass_hz": 7100,
-      "stereo_width": 0.76,
-      "excerpt_position": 0.34783,
-      "note": "A drier turbine balance for the research-engine variant."
-    },
-    {
-      "id": "ca-43m-voss",
-      "family": "fighter",
-      "primary": "f15-test",
-      "secondary": "f16-test",
-      "secondary_mix": 0.18,
-      "rate": 1.03,
-      "highpass_hz": 49,
-      "lowpass_hz": 9100,
-      "stereo_width": 0.91,
-      "excerpt_position": 0.65217,
-      "note": "A brighter exhaust mix for the privately tuned heavy-engine variant."
-    },
-    {
-      "id": "ca-29n",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.32,
-      "rate": 0.98,
-      "highpass_hz": 52,
-      "lowpass_hz": 7000,
-      "stereo_width": 0.72,
-      "excerpt_position": 0.95652,
-      "note": "A lower, rougher balance for the single-engine naval variant."
-    },
-    {
-      "id": "ca-29d",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f16-test",
-      "secondary_mix": 0.27,
-      "rate": 1.02,
-      "highpass_hz": 79,
-      "lowpass_hz": 7500,
-      "stereo_width": 0.6,
-      "excerpt_position": 0.26087,
-      "note": "A concentrated turbine core for the generator-equipped variant."
-    },
-    {
-      "id": "xsf-61",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f16-test",
-      "secondary_mix": 0.41,
-      "rate": 1.02,
-      "highpass_hz": 74,
-      "lowpass_hz": 7800,
-      "stereo_width": 0.79,
-      "excerpt_position": 0.56522,
-      "note": "An open turbine-test texture for the demonstrator engine."
-    },
-    {
-      "id": "sf-61m",
-      "family": "fighter",
-      "primary": "f35-tinker",
-      "secondary": "f22-takeoff",
-      "secondary_mix": 0.3,
-      "rate": 0.94,
-      "highpass_hz": 42,
-      "lowpass_hz": 6500,
-      "stereo_width": 0.91,
-      "excerpt_position": 0.86957,
-      "note": "A darker recorded turbine blend proposed for the integrated engine."
-    },
-    {
-      "id": "sf-25k",
-      "family": "fighter",
-      "primary": "f22-takeoff",
-      "secondary": "f100-test",
-      "secondary_mix": 0.29,
-      "rate": 0.99,
-      "highpass_hz": 54,
-      "lowpass_hz": 8500,
-      "stereo_width": 0.86,
-      "excerpt_position": 0.17391,
-      "note": "A fuller turbine core for the modified supercruise variant."
-    },
-    {
-      "id": "ca-18m",
-      "family": "fighter",
-      "primary": "f16-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.34,
-      "rate": 1.0,
-      "highpass_hz": 58,
-      "lowpass_hz": 7800,
-      "stereo_width": 0.82,
-      "excerpt_position": 0.47826,
-      "note": "A broader airflow balance for the modified medium-engine variant."
-    },
-    {
-      "id": "ea-ca-36",
-      "family": "fighter",
-      "primary": "f100-test",
-      "secondary": "f35-tinker",
-      "secondary_mix": 0.38,
-      "rate": 1.04,
-      "highpass_hz": 96,
-      "lowpass_hz": 8500,
-      "stereo_width": 0.72,
-      "excerpt_position": 0.78261,
-      "note": "A compact turbine texture with a stronger steady midrange."
-    },
-    {
-      "id": "ah-64",
-      "family": "rotor",
-      "primary": "apache-range",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.0,
-      "highpass_hz": 55,
-      "lowpass_hz": 3400,
-      "stereo_width": 0.85,
-      "excerpt_position": 0.08696,
-      "note": "Recorded attack-helicopter rotor pulses and turboshaft airflow."
-    },
-    {
-      "id": "uh-60",
-      "family": "rotor",
-      "primary": "uh60-takeoff",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.0,
-      "highpass_hz": 45,
-      "lowpass_hz": 3900,
-      "stereo_width": 0.95,
-      "excerpt_position": 0.3913,
-      "note": "Recorded utility-helicopter rotor beats with a broad turbine bed."
-    },
-    {
-      "id": "uca-9",
-      "family": "prop",
-      "primary": "wc130-engine",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.0,
-      "highpass_hz": 60,
-      "lowpass_hz": 5800,
-      "stereo_width": 0.65,
-      "excerpt_position": 0.69565,
-      "note": "Recorded turboprop blade pulses and turbine airflow."
-    },
-    {
-      "id": "uca-21",
-      "family": "piston",
-      "primary": "rq21-engine",
-      "secondary": null,
-      "secondary_mix": 0,
-      "rate": 1.0,
-      "highpass_hz": 75,
-      "lowpass_hz": 5600,
-      "stereo_width": 0.55,
-      "excerpt_position": 0.0,
-      "note": "Recorded small piston-engine pulses and pusher-propeller airflow."
+      },
+      "startup_evidence": "Frame53.01 seconds shows the propeller stopped while crew prepare the starter. Frame58.02 shows rotation. Frames63/73 show the aircraft still fixed to its support stand. The later source shots include camera cuts and a grass insert while the aircraft stays stationary.",
+      "verification": "visually verified stopped-to-rotating sequence",
+      "power_state": "Same stationary running interval as idle; no separate calibrated higher-power recording is claimed.",
+      "auditory_review": "Not auditioned: the active model cannot receive audio input. Source captions and video frames reviewed."
     }
   ],
   "processing": {
     "sample_rate": 44100,
+    "startup": "One-shot source excerpt at1.0 playback ratio; relative envelope retained apart from whole-excerpt gain, gentle bandpass, stereo-width edit and25ms endpoint fade.",
     "idle_seconds": 8,
     "power_seconds": 11,
     "guard_seconds": 0.12,
     "crossfade_seconds": 0.65,
     "mp3_bitrate": "160k",
     "synthesis": "none",
-    "normalization": "Slow bounded gain leveling, RMS targets, and peak headroom; no oscillator, artificial wail, or generated tonal layer."
+    "normalization": "Whole-excerpt RMS targets with peak headroom; no per-window levelling of startup.",
+    "power_limit": "Power is a louder presentation of the same stationary run source, not a calibrated throttle or high-RPM measurement.",
+    "variation": "Modest per-profile bandpass/stereo balance and different source positions within the same family recording; no duration or pitch manipulation."
   },
   "review": {
-    "source_pages": "Individual official DVIDS B-Roll pages marked PUBLIC DOMAIN; natural aircraft activity documented by source descriptions and inspected frames.",
-    "auditory_acceptance": "Not performed: the active review model cannot perceive audio tool blocks. A human listening pass is still required to confirm absence of incidental speech, music, gunfire, and subjective loop quality.",
+    "source_pages": "Every selected individual DVIDS B-roll page is marked PUBLIC DOMAIN. Source identity, captions, chronological startup/preflight context and stationary frames were inspected.",
+    "auditory_acceptance": "Not performed: Video Tool explicitly reports that the active model cannot receive audio input. Incidental speech, wind, original camera/audio cuts, music absence and subjective loop quality have not been certified by listening.",
+    "startup_limit": "F-16 is supported by explicit source title and timed jet-stream notes; MQ-9 and RQ-21 have visible stopped-to-rotating transitions; Black Hawk is supported by the explicit start-up caption and cockpit/rotor sequence. A-10 retains a longer caption-supported preflight/start phase whose acoustic onset and completeness are unverified.",
+    "exact_counterpart_limit": "No verified startup excerpt was established for F-15, F-22, F-35, C-17, KC-46, B-2, B-52 or Apache. F-15/F-22/F-35 candidate media were researched but not substituted without supported event timing. Many fictional turbine models therefore share F-16 or A-10 family interpretations.",
     "notices": [
-      "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement.",
       "No source agency or service endorses Horizon of Aces."
     ]
-  }
+  },
+  "profiles": [
+    {
+      "id": "ca-43",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 30.0,
+      "lowpass_hz": 11500,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.0,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sf-25",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 32.1,
+      "lowpass_hz": 11645,
+      "stereo_width": 0.87,
+      "excerpt_position": 0.369565,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-29",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 34.2,
+      "lowpass_hz": 11790,
+      "stereo_width": 0.88,
+      "excerpt_position": 0.73913,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sf-61",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 36.3,
+      "lowpass_hz": 11935,
+      "stereo_width": 0.89,
+      "excerpt_position": 0.086957,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-18",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 38.4,
+      "lowpass_hz": 12080,
+      "stereo_width": 0.9,
+      "excerpt_position": 0.456522,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-36",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 40.5,
+      "lowpass_hz": 12225,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.826087,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-17",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 42.6,
+      "lowpass_hz": 12370,
+      "stereo_width": 0.92,
+      "excerpt_position": 0.173913,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-22",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 44.7,
+      "lowpass_hz": 12515,
+      "stereo_width": 0.93,
+      "excerpt_position": 0.543478,
+      "note": "Recorded F-16 startup and stationary run used for the light-fighter interpretation. The fictional engine and exact installed source-engine suffix are not verified matches.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. Recorded F-16 startup and stationary run used for the light-fighter interpretation. The fictional engine and exact installed source-engine suffix are not verified matches."
+    },
+    {
+      "id": "ca-47",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 46.8,
+      "lowpass_hz": 12660,
+      "stereo_width": 0.94,
+      "excerpt_position": 0.913043,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-24",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 48.9,
+      "lowpass_hz": 12805,
+      "stereo_width": 0.95,
+      "excerpt_position": 0.26087,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sf-52",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 51.0,
+      "lowpass_hz": 12950,
+      "stereo_width": 0.96,
+      "excerpt_position": 0.630435,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "if-31",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 53.1,
+      "lowpass_hz": 13095,
+      "stereo_width": 0.97,
+      "excerpt_position": 1.0,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ga-10",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 55.2,
+      "lowpass_hz": 13240,
+      "stereo_width": 0.98,
+      "excerpt_position": 0.347826,
+      "note": "Recorded A-10 startup/preflight and stationary run. Startup boundaries are caption-supported and have not been aligned by listening.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. Recorded A-10 startup/preflight and stationary run. Startup boundaries are caption-supported and have not been aligned by listening."
+    },
+    {
+      "id": "sa-34",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 30.0,
+      "lowpass_hz": 13385,
+      "stereo_width": 0.99,
+      "excerpt_position": 0.717391,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sa-15",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 32.1,
+      "lowpass_hz": 13530,
+      "stereo_width": 1.0,
+      "excerpt_position": 0.065217,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "aew-12",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 34.2,
+      "lowpass_hz": 13675,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.434783,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "aew-8",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 36.3,
+      "lowpass_hz": 13820,
+      "stereo_width": 0.87,
+      "excerpt_position": 0.804348,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "ea-24",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 38.4,
+      "lowpass_hz": 11500,
+      "stereo_width": 0.88,
+      "excerpt_position": 0.152174,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sb-2",
+      "family": "bomber",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 40.5,
+      "lowpass_hz": 11645,
+      "stereo_width": 0.89,
+      "excerpt_position": 0.521739,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sb-52",
+      "family": "bomber",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 42.6,
+      "lowpass_hz": 11790,
+      "stereo_width": 0.9,
+      "excerpt_position": 0.891304,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sb-16",
+      "family": "bomber",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 44.7,
+      "lowpass_hz": 11935,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.23913,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "at-46",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 46.8,
+      "lowpass_hz": 12080,
+      "stereo_width": 0.92,
+      "excerpt_position": 0.608696,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "ta-17",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 48.9,
+      "lowpass_hz": 12225,
+      "stereo_width": 0.93,
+      "excerpt_position": 0.978261,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "tr-9",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 51.0,
+      "lowpass_hz": 12370,
+      "stereo_width": 0.94,
+      "excerpt_position": 0.326087,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "uca-47",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 53.1,
+      "lowpass_hz": 12515,
+      "stereo_width": 0.95,
+      "excerpt_position": 0.695652,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "uca-58",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 55.2,
+      "lowpass_hz": 12660,
+      "stereo_width": 0.96,
+      "excerpt_position": 0.043478,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "ura-4",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 30.0,
+      "lowpass_hz": 12805,
+      "stereo_width": 0.97,
+      "excerpt_position": 0.413043,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "xuca-99",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 32.1,
+      "lowpass_hz": 12950,
+      "stereo_width": 0.98,
+      "excerpt_position": 0.782609,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "acf-01",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 34.2,
+      "lowpass_hz": 13095,
+      "stereo_width": 0.99,
+      "excerpt_position": 0.130435,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "acf-02",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 36.3,
+      "lowpass_hz": 13240,
+      "stereo_width": 1.0,
+      "excerpt_position": 0.5,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "xsf-90",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 38.4,
+      "lowpass_hz": 13385,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.869565,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "xsb-07",
+      "family": "transport",
+      "source": "a10-start",
+      "engine_family": "high-bypass non-afterburning turbofan",
+      "rate": 1.0,
+      "highpass_hz": 40.5,
+      "lowpass_hz": 13530,
+      "stereo_width": 0.87,
+      "excerpt_position": 0.217391,
+      "note": "A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine.",
+      "credit": "A-10 Thunderbolt II Pilot — SSgt Micah Theurich, 455th Air Expeditionary Wing; public domain via DVIDS. A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine."
+    },
+    {
+      "id": "xsf-92",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 42.6,
+      "lowpass_hz": 13675,
+      "stereo_width": 0.88,
+      "excerpt_position": 0.586957,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-43m",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 44.7,
+      "lowpass_hz": 13820,
+      "stereo_width": 0.89,
+      "excerpt_position": 0.956522,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-43r",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 46.8,
+      "lowpass_hz": 11500,
+      "stereo_width": 0.9,
+      "excerpt_position": 0.304348,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-43m-voss",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 48.9,
+      "lowpass_hz": 11645,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.673913,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-29n",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 51.0,
+      "lowpass_hz": 11790,
+      "stereo_width": 0.92,
+      "excerpt_position": 0.021739,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-29d",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 53.1,
+      "lowpass_hz": 11935,
+      "stereo_width": 0.93,
+      "excerpt_position": 0.391304,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "xsf-61",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 55.2,
+      "lowpass_hz": 12080,
+      "stereo_width": 0.94,
+      "excerpt_position": 0.76087,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sf-61m",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 30.0,
+      "lowpass_hz": 12225,
+      "stereo_width": 0.95,
+      "excerpt_position": 0.108696,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "sf-25k",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 32.1,
+      "lowpass_hz": 12370,
+      "stereo_width": 0.96,
+      "excerpt_position": 0.478261,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ca-18m",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 34.2,
+      "lowpass_hz": 12515,
+      "stereo_width": 0.97,
+      "excerpt_position": 0.847826,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ea-ca-36",
+      "family": "fighter",
+      "source": "f16-start",
+      "engine_family": "low-bypass fighter turbofan",
+      "rate": 1.0,
+      "highpass_hz": 36.3,
+      "lowpass_hz": 12660,
+      "stereo_width": 0.98,
+      "excerpt_position": 0.195652,
+      "note": "F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart.",
+      "credit": "B-Roll All Star Day F-16 Start Up and Pre-checks — MSgt Jeffrey Grossi, 171st Air Refueling Wing; public domain via DVIDS. F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart."
+    },
+    {
+      "id": "ah-64",
+      "family": "rotor",
+      "source": "hh60-start",
+      "engine_family": "T700-series turboshaft and helicopter rotor",
+      "rate": 1.0,
+      "highpass_hz": 38.4,
+      "lowpass_hz": 12805,
+      "stereo_width": 0.99,
+      "excerpt_position": 0.565217,
+      "note": "Black Hawk T700-family startup and stationary rotor recording used as a family interpretation. This is not an Apache-specific recording; rotor and airframe acoustics differ.",
+      "credit": "ARAC start-up — Capt. Jeffrey Windmueller, Army Reserve Aviation Command; public domain via DVIDS. Black Hawk T700-family startup and stationary rotor recording used as a family interpretation. This is not an Apache-specific recording; rotor and airframe acoustics differ."
+    },
+    {
+      "id": "uh-60",
+      "family": "rotor",
+      "source": "hh60-start",
+      "engine_family": "T700-series turboshaft and helicopter rotor",
+      "rate": 1.0,
+      "highpass_hz": 40.5,
+      "lowpass_hz": 12950,
+      "stereo_width": 1.0,
+      "excerpt_position": 0.934783,
+      "note": "Recorded HH-60 Black Hawk startup and stationary run; the MEDEVAC source variant may differ from this UH-60 model.",
+      "credit": "ARAC start-up — Capt. Jeffrey Windmueller, Army Reserve Aviation Command; public domain via DVIDS. Recorded HH-60 Black Hawk startup and stationary run; the MEDEVAC source variant may differ from this UH-60 model."
+    },
+    {
+      "id": "uca-9",
+      "family": "prop",
+      "source": "mq9-preflight",
+      "engine_family": "TPE331-series turboprop",
+      "rate": 1.0,
+      "highpass_hz": 42.6,
+      "lowpass_hz": 13095,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.282609,
+      "note": "Recorded MQ-9 startup and stationary run. This matches the real source aircraft type used for the turboprop interpretation.",
+      "credit": "MQ-9 Reaper — TSgt Ricky Best, 174th Attack Wing; public domain via DVIDS. Recorded MQ-9 startup and stationary run. This matches the real source aircraft type used for the turboprop interpretation."
+    },
+    {
+      "id": "uca-21",
+      "family": "piston",
+      "source": "rq21-start",
+      "engine_family": "small piston engine and pusher propeller",
+      "rate": 1.0,
+      "highpass_hz": 44.7,
+      "lowpass_hz": 13240,
+      "stereo_width": 0.87,
+      "excerpt_position": 0.652174,
+      "note": "Recorded RQ-21A startup and stationary run; exact engine subtype is not independently identified.",
+      "credit": "MRF-D readies RQ-21A for flight — LCpl Alexandria Nowell, Marine Rotational Force Darwin; public domain via DVIDS. Recorded RQ-21A startup and stationary run; exact engine subtype is not independently identified."
+    }
+  ]
 }

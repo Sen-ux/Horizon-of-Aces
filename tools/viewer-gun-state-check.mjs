@@ -85,4 +85,4 @@ for(const id of ['mbt-81','acg-30','gp-27']){
  const f=await fixture(data.HOA.equipment.find(e=>e.id===id));f.state.setGun();assert.equal(f.snapshot().ng,null);f.close();
 }
 console.log(JSON.stringify({aircraftGuns:checked.length,chinMount:checked.find(e=>e.movable),fixedGuns:checked.filter(e=>!e.movable).length,scope:'Real GLTF geometry/metadata and Three.js transforms; actual selection, controls, firing and drop; explicit DOM/audio fixtures'},null,2));
-console.log('PASS: all aircraft gun mounts reach their recording, AH-64 retains Turn plus Fire, flash follows mount, reduced motion and lifecycle cleanup.');
+console.log('PASS: all aircraft gun mounts reach their firing preview, AH-64 retains Turn plus Fire, flash follows mount, reduced motion and lifecycle cleanup.');

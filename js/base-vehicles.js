@@ -80,7 +80,7 @@ async function archiveTexture(path,srgb,signal){
 async function loadArchiveVehicle(record,{signal,source,skin}={}){
  const directory='assets/models/'+source+'/',loader=new T.GLTFLoader;
  const structure=async()=>{
-  const response=await fetch(new URL(directory+'model.bin.gz',document.baseURI),{signal});
+  const response=await fetch(new URL(directory+'model.bin.gz?v=20261228-startup-access',document.baseURI),{signal});
   if(!response.ok)throw new Error(record.code+' structure: HTTP '+response.status);
   let buffer=await response.arrayBuffer();checkSignal(signal);
   const bytes=new Uint8Array(buffer);

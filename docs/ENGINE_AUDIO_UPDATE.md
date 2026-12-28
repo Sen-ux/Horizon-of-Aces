@@ -1,140 +1,134 @@
-# Recorded aircraft engine update
+# Recorded aircraft startup update
 
 ## Result
 
-All 47 aircraft now use separate edits of real aircraft recordings. The 11 source videos are official DVIDS B-Roll items individually marked **PUBLIC DOMAIN**. The aircraft bank contains only recorded material, with filtering, modest resampling, level balancing and loop crossfades. No synthesized wail, melodic layer, artificial pulse generator or oscillator is used for an aircraft.
+The aircraft bank now uses a one-shot recorded startup or caption-supported startup/preflight phase, followed by stationary running loops. The 47 aircraft files are separate edits drawn from **five real source aircraft types**. They are not 47 independently recorded engines. Playback retains original source speed, and each profile uses one source family throughout its startup and running segments.
 
-These are interpretations for fictional aircraft. A profile is not presented as an exact recording of its fictional engine. Related variants share a plausible source family but use their own excerpts, blend proportions and filtering. The lower and higher power layers are presentation states assembled from field recordings; they are not calibrated measurements of engine RPM or thrust.
+The previous takeoff, flyby, taxi, live-fire and cross-engine composites have been replaced in this bank. Distinct filenames and hashes establish individual edits; they do not establish exact acoustic counterparts for the fictional fleet.
 
-The existing 17 ground-vehicle files and their descriptions are unchanged, including their legacy third layer. All 64 engine profiles are retained, including the existing 28 `ab` flags, so the viewer continues to identify aircraft with afterburners correctly. No real-world platform names were added to fiction-facing profile text.
+The closest source-type alignments are the MQ-9 recording for UCA-9, the RQ-21A recording for UCA-21, the A-10 recording for GA-10, and the HH-60 Black Hawk recording for UH-60. The AH-64 currently shares the T700/Black Hawk family recording. Its rotor and airframe acoustics are not an Apache-specific match. Most fictional jet aircraft share either the F-16 low-bypass or A-10 high-bypass source.
 
-## Verified sources
+## Source publications and selected intervals
 
-Each link below is the individual publication with its public-domain notice, creator and recording description. The source videos were downloaded through certificate-validated HTTPS. Exact media URLs and original file SHA256s are in `assets/audio/engines/manifest.json` and `tools/engine-audio-profiles.json`.
+Every selected individual DVIDS publication is marked **PUBLIC DOMAIN**. Creator names, direct media URLs, source SHA256s, source aircraft identity, exact bounds and evidence are recorded in `tools/engine-audio-profiles.json` and the generated `assets/audio/engines/manifest.json`. The source videos were fetched with certificate validation.
 
-| Source key | Original publication | Credited creator | Material used |
-| --- | --- | --- | --- |
-| `f15-test` | [F-15 Test Cell B-Roll](https://www.dvidshub.net/video/738043/f-15-test-cell-b-roll) | SrA Anthony Clingerman | Jet test-cell exhaust; close nozzle footage. |
-| `f16-test` | [177th Fighter Wing gas turbine engine testing](https://www.dvidshub.net/video/512154/177th-fighter-wing-gas-turbine-engine-testing) | Andrew Moseley | Gas-turbine test run, including full afterburner. |
-| `f100-test` | [South Carolina Air National Guard engine test](https://www.dvidshub.net/video/975275/south-carolina-air-national-guard-engine-test) | SrA Alexis Goodman | Engine acceptance test; dry running and afterburner. |
-| `c17-taxi` | [B-Roll Ten Pittsburgh C-17 Globemaster III Clips of Aircraft Taxiing on Apron Before Takeoff](https://www.dvidshub.net/video/842153/b-roll-ten-pittsburgh-c-17-globemaster-iii-clips-aircraft-taxiing-apron-before-takeoff) | Richard Kaulfers | Transport fan/engine start and apron taxi. |
-| `apache-range` | [12th CAB conducts Apache live fire during Saber Guardian 25](https://www.dvidshub.net/video/966632/12th-cab-conducts-apache-live-fire-during-saber-guardian-25) | PFC Hunter Carpenter | Rotor-flight intervals from 84.2–103s; firing sequences excluded by edit region. |
-| `rq21-engine` | [MRF-D readies RQ-21A for flight](https://www.dvidshub.net/video/761694/mrf-d-readies-rq-21a-flight) | Sgt Alexandria Nowell | Small piston engine and pusher propeller during preflight preparation. |
-| `wc130-engine` | [Hurricane Hunters WC-130J engine run](https://www.dvidshub.net/video/737873/hurricane-hunters-wc-130j-engine-run) | Christopher Carranza | Turboprop engine run. |
-| `f22-takeoff` | [F-22 Raptor Takeoff B-Roll (60FPS)](https://www.dvidshub.net/video/529648/f-22-raptor-takeoff-b-roll-60fps) | Tybee Hurst | Fighter takeoff and departure. |
-| `uh60-takeoff` | [B-Roll of four UH-60 Black Hawks taking off](https://www.dvidshub.net/video/863502/b-roll-four-uh-60-black-hawks-taking-off) | MSgt Becky Vanshur | Utility-helicopter takeoff; separate rotor source from the attack helicopter. |
-| `b52-takeoff` | [Bomber Task Force Europe 24-3: B-52 pre-flight checks and take offs B-Roll](https://www.dvidshub.net/video/926524/bomber-task-force-europe-24-3-b-52-pre-flight-checks-and-take-offs-b-roll) | SSgt Kyle Wilson | Multi-engine bomber preflight and departure. |
-| `f35-tinker` | [F-35s stop at Tinker](https://www.dvidshub.net/video/819044/f-35s-stop-tinker) | Chris Seaton | Turbine aircraft operating at an airfield. |
+| Source | Creator | Startup source seconds | Stationary source seconds for both running loops | Evidence and limits |
+| --- | --- | ---: | ---: | --- |
+| [B-Roll All Star Day F-16 Start Up and Pre-checks](https://www.dvidshub.net/video/943037/b-roll-all-star-day-f-16-start-up-and-pre-checks) (`f16-start`) | MSgt Jeffrey Grossi, 171st Air Refueling Wing | 0.25–34.5 (34.25s) | 85–145 | Source title explicitly identifies startup. Official shot notes identify under-aircraft jet streams at 15 and 30 seconds and departure at 185 seconds. The startup excerpt retains the opening start shot; loop frames at85,98,111,124,137 seconds show a chocked stationary F-16. Exact installed engine suffix was not verified. |
+| [A-10 Thunderbolt II Pilot](https://www.dvidshub.net/video/51957/10-thunderbolt-ii-pilot) (`a10-start`) | SSgt Micah Theurich, 455th Air Expeditionary Wing | 70.5–124 (53.5s) | 198–236 | Official description explicitly includes starting the engines. The retained preflight sequence begins with the seated pilot preparing controls and extends through the chocked running-aircraft view. Source frames at76,92,96,100,112,120 seconds bracket the startup/preflight phase; later frames at170,195,200 seconds show the aircraft still chocked. Bounds retain a longer preflight/start excerpt because acoustic onset cannot be auditioned. They are not an audio-verified zero-RPM-to-idle cut. |
+| [ARAC start-up](https://www.dvidshub.net/video/922192/arac-start-up) (`hh60-start`) | Capt. Jeffrey Windmueller, Army Reserve Aviation Command | 0.25–42.5 (42.25s) | 43.5–58.5 | Official description explicitly documents a Black Hawk start-up. Cockpit frames0–40 seconds show start procedures and accelerating main-rotor motion. The subsequent43.5–58.5 second interval remains on the ground: side-door view at44/48 seconds and grounded exterior view52/56 seconds. The running interval includes an original camera cut near51 seconds; no flight segment is used. |
+| [MQ-9 Reaper](https://www.dvidshub.net/video/141870/mq-9-reaper) (`mq9-preflight`) | TSgt Ricky Best, 174th Attack Wing | 318–358 (40s) | 360–390 | Frame320.02 seconds shows the stationary propeller. Frames330.03 and340.01 show its acceleration;350/358 seconds show sustained rotation. Frames358,368,378,388 seconds show the aircraft stationary and chocked. The source was reviewed beyond its generic takeoff title; the start interval is well before taxi. |
+| [MRF-D readies RQ-21A for flight](https://www.dvidshub.net/video/761694/mrf-d-readies-rq-21a-flight) (`rq21-start`) | LCpl Alexandria Nowell, Marine Rotational Force Darwin | 52.75–61 (8.25s) | 60.5–74 | Frame53.01 seconds shows the propeller stopped while crew prepare the starter. Frame58.02 shows rotation. Frames63/73 show the aircraft still fixed to its support stand. The later source shots include camera cuts and a grass insert while the aircraft stays stationary. |
 
-The governing source terms are the [DVIDS copyright and restrictions page](https://www.dvidshub.net/about/copyright). Its U.S. Government-work/public-domain treatment is verified against each selected item's own notice; it is not assumed for every item hosted on DVIDS. No endorsement is implied:
+The A-10 source is a lossless local MP4 remux of the official public HLS stream, not a new recording. Its source hash pins that local remux. All other selected source files are the public MP4 playback files from their respective DVIDS pages.
 
-> The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
+The F-16 source is identified as an F-16 from the 20th Fighter Wing; an exact installed engine suffix was not independently verified. The Black Hawk source is described as an HH-60 MEDEVAC. Its T700 family interpretation does not establish an identical airframe variant or rotor acoustic signature for every use.
 
-No source agency or service endorses Horizon of Aces. Exact real aircraft and engine identities are retained in these source publications and the technical provenance files, while the website's aircraft profiles describe the fictional propulsion categories.
+### Review limits that affect acceptance
 
-## Source-to-profile mapping
+**No native listening review was possible.** Video Tool explicitly reported that the active model does not support audio input. The review used official descriptions, individual licence notices, chronological frame inspection, checksums and numerical decode/level/loop checks. It cannot certify the absence of incidental speech, wind, music, original audio edits or an audible loop join.
 
-A second source supplies the smaller component of a blend. Mix weights, source intervals to five decimal places, playback ratios and all output hashes are in the manifest. The recipe file additionally records each profile's filter bounds, stereo width and source-position choice, making the edits reproducible.
+The MQ-9 and RQ-21 have visible stopped-to-rotating sequences. The F-16 source has an explicit startup title and timed jet-stream notes. The Black Hawk caption and cockpit/rotor sequence support its startup phase. The A-10 caption explicitly includes engine starts, but its exact acoustic onset and completion were not identified by listening. Its 53.5-second retained preflight/start phase should not be described as an auditioned, tightly aligned zero-RPM-to-idle cut.
 
-| Aircraft | Presentation family | Main recorded source | Secondary recorded source |
-| --- | --- | --- | --- |
-| `ca-43` | fighter | `f15-test` | `f100-test` (22%) |
-| `sf-25` | fighter | `f22-takeoff` | `f16-test` (19%) |
-| `ca-29` | fighter | `f100-test` | `f35-tinker` (14%) |
-| `sf-61` | fighter | `f35-tinker` | `f100-test` (31%) |
-| `ca-18` | fighter | `f16-test` | `f15-test` (25%) |
-| `ca-36` | fighter | `f100-test` | `f22-takeoff` (24%) |
-| `ca-17` | fighter | `f16-test` | `f35-tinker` (11%) |
-| `ca-22` | fighter | `f100-test` | `f16-test` (20%) |
-| `ca-47` | fighter | `f35-tinker` | `f15-test` (27%) |
-| `ca-24` | fighter | `f15-test` | `f35-tinker` (38%) |
-| `sf-52` | fighter | `f22-takeoff` | `f15-test` (34%) |
-| `if-31` | fighter | `f16-test` | `f100-test` (38%) |
-| `ga-10` | transport | `c17-taxi` | — |
-| `sa-34` | fighter | `f15-test` | `f16-test` (32%) |
-| `sa-15` | fighter | `f100-test` | `f15-test` (38%) |
-| `aew-12` | transport | `c17-taxi` | `b52-takeoff` (12%) |
-| `aew-8` | transport | `c17-taxi` | — |
-| `ea-24` | transport | `f35-tinker` | `c17-taxi` (34%) |
-| `sb-2` | transport | `c17-taxi` | `b52-takeoff` (27%) |
-| `sb-52` | bomber | `b52-takeoff` | — |
-| `sb-16` | fighter | `f16-test` | `b52-takeoff` (29%) |
-| `at-46` | transport | `c17-taxi` | `b52-takeoff` (8%) |
-| `ta-17` | transport | `c17-taxi` | — |
-| `tr-9` | fighter | `f35-tinker` | `f100-test` (13%) |
-| `uca-47` | transport | `f35-tinker` | `c17-taxi` (23%) |
-| `uca-58` | transport | `f100-test` | `f35-tinker` (29%) |
-| `ura-4` | transport | `c17-taxi` | `f35-tinker` (11%) |
-| `xuca-99` | fighter | `f22-takeoff` | `f35-tinker` (36%) |
-| `acf-01` | transport | `b52-takeoff` | `c17-taxi` (43%) |
-| `acf-02` | transport | `c17-taxi` | `b52-takeoff` (40%) |
-| `xsf-90` | fighter | `f16-test` | `f15-test` (43%) |
-| `xsb-07` | transport | `b52-takeoff` | `c17-taxi` (31%) |
-| `xsf-92` | fighter | `f35-tinker` | `f22-takeoff` (35%) |
-| `ca-43m` | fighter | `f15-test` | `f100-test` (34%) |
-| `ca-43r` | fighter | `f100-test` | `f15-test` (41%) |
-| `ca-43m-voss` | fighter | `f15-test` | `f16-test` (18%) |
-| `ca-29n` | fighter | `f100-test` | `f35-tinker` (32%) |
-| `ca-29d` | fighter | `f100-test` | `f16-test` (27%) |
-| `xsf-61` | fighter | `f35-tinker` | `f16-test` (41%) |
-| `sf-61m` | fighter | `f35-tinker` | `f22-takeoff` (30%) |
-| `sf-25k` | fighter | `f22-takeoff` | `f100-test` (29%) |
-| `ca-18m` | fighter | `f16-test` | `f35-tinker` (34%) |
-| `ea-ca-36` | fighter | `f100-test` | `f35-tinker` (38%) |
-| `ah-64` | rotor | `apache-range` | — |
-| `uh-60` | rotor | `uh60-takeoff` | — |
-| `uca-9` | prop | `wc130-engine` | — |
-| `uca-21` | piston | `rq21-engine` | — |
+The HH-60 and RQ-21 stationary ranges contain original camera changes. Their aircraft remain grounded or fixed on a support stand, but the recording perspective can change. This remains a listening-quality limitation.
 
-## Editing and file layout
+A separate calibrated high-power run was not established for these recordings. Both loop sources use the same stationary interval. The runtime power presentation changes level and blend; it does not claim an authentic measured throttle or RPM transition.
 
-The build reads the checksum-verified local videos and extracts 44.1 kHz stereo PCM. A third-order bandpass removes excessive subsonic energy and sets the profile's upper spectrum. A small reduction of the test-cell resonance at 1793 Hz retains the recorded engine texture without introducing a replacement tone. Stereo width and slow, bounded level correction compensate for field-recording camera positions. Source playback ratios remain between 0.9062 and 1.08648; no pitch oscillation is imposed on the aircraft recordings.
+## Profile mapping
 
-Each layer uses a 650 ms correlation-compensated crossfade. The join follows adjacent source samples, and 120 ms of circular guard audio around each layer protects the loop points from MP3 block-edge effects. The final clips are encoded with gapless metadata at 160 kbit/s stereo MP3. The builder decodes every result again before accepting it.
+The table gives each shipped aircraft source. Profile-specific excerpt placement, gentle bandpass and stereo balance create the individual edits at 1.0 speed. There are no secondary sources, artificial tonal layers, pitch shifts or Doppler edits.
 
-| Segment | Start | End | Duration |
-| --- | ---: | ---: | ---: |
-| Idle loop | 0.12 s | 8.12 s | 8 s |
-| Higher-power loop | 8.36 s | 19.36 s | 11 s |
-| Complete encoded aircraft file | 0 s | 19.48 s | 19.48 s |
+| Aircraft | Recorded source | Match scope |
+| --- | --- | --- |
+| `ca-43` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sf-25` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-29` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sf-61` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-18` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-36` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-17` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-22` | `f16-start` | Recorded F-16 startup and stationary run used for the light-fighter interpretation. The fictional engine and exact installed source-engine suffix are not verified matches. |
+| `ca-47` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-24` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sf-52` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `if-31` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ga-10` | `a10-start` | Recorded A-10 startup/preflight and stationary run. Startup boundaries are caption-supported and have not been aligned by listening. |
+| `sa-34` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sa-15` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `aew-12` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `aew-8` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `ea-24` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sb-2` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sb-52` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sb-16` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `at-46` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `ta-17` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `tr-9` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `uca-47` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `uca-58` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `ura-4` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `xuca-99` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `acf-01` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `acf-02` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `xsf-90` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `xsb-07` | `a10-start` | A-10 high-bypass turbofan startup/preflight and stationary run used as a broad family interpretation. This is not a recording of the corresponding transport, reconnaissance or experimental engine. |
+| `xsf-92` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-43m` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-43r` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-43m-voss` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-29n` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-29d` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `xsf-61` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sf-61m` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `sf-25k` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ca-18m` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ea-ca-36` | `f16-start` | F-16 low-bypass turbofan startup and stationary run used as a family interpretation. This is not a verified recording of this fictional engine or its visual counterpart. |
+| `ah-64` | `hh60-start` | Black Hawk T700-family startup and stationary rotor recording used as a family interpretation. This is not an Apache-specific recording; rotor and airframe acoustics differ. |
+| `uh-60` | `hh60-start` | Recorded HH-60 Black Hawk startup and stationary run; the MEDEVAC source variant may differ from this UH-60 model. |
+| `uca-9` | `mq9-preflight` | Recorded MQ-9 startup and stationary run. This matches the real source aircraft type used for the turboprop interpretation. |
+| `uca-21` | `rq21-start` | Recorded RQ-21A startup and stationary run; exact engine subtype is not independently identified. |
 
-The aircraft files have no third howl segment. The runtime also checks `recorded` before constructing any third-layer source or modulation oscillator, so even an older longer file cannot reactivate that layer. New aircraft requests append `?v=20261228-recorded-1` to bypass cached old files; ground requests keep their previous URLs.
+### Specific recordings not established
 
-## Playback and lifecycle changes
+A suitable startup interval was not established for the F-15, F-22, F-35, C-17, KC-46, B-2, B-52 or Apache during this pass. Candidate preflight videos are not automatically treated as engine-start evidence. In particular:
 
-The public `Eng` methods remain compatible with record pages and the hangar. The idle and higher-power recordings blend with equal-power gain curves. Recorded turbine and rotor playback changes stay narrow so the natural source character is retained. Piston profiles use a slightly wider speed range. Canopy filtering survives audio-context initialization, and a hidden page suspends playback even when its recording finishes loading after the page becomes hidden.
+- [Apache B-roll957605](https://www.dvidshub.net/video/957605/ah64-apache-b-roll) shows a stopped rotor during preparation and then cuts to flight; that cut was not used as a startup.
+- [MQ-9 “Engines up”928003](https://www.dvidshub.net/video/928003/engines-up) includes towing, ground-power equipment and taxi. The longer MQ-9 source141870 supplied the verified propeller transition instead.
+- [C-17 B-roll842153](https://www.dvidshub.net/video/842153/b-roll-ten-pittsburgh-c-17-globemaster-iii-clips-aircraft-taxiing-apron-before-takeoff) describes preparation for engine starting but did not provide a clearly established full transition in the reviewed frames.
+- [C-5M engine-start927908](https://www.dvidshub.net/video/927908/c-5m-super-galaxy-engine-start) is a short edited package. It was not stretched or labelled as a complete start.
+- [NASA F-15D preflight1015181](https://www.dvidshub.net/video/1015181), [F-22 preflight150156](https://www.dvidshub.net/video/150156/f-22-raptor-b-roll), and [F-35 preflight757015](https://www.dvidshub.net/video/757015/pilot-step-and-launch) were retained as research candidates; no unverified event timing was added to the shipped source set.
 
-Volume, requested power and externally driven engine share are bounded to valid numeric ranges. Master mute reaches the engine output gain. Each request has a generation token: a later aircraft choice or Stop invalidates an earlier asynchronous fetch/decode. Failed fetches, malformed audio and failed decoding do not poison the cache. A blocked audio-context resume reports failure and can be retried. The decoded-buffer cache is bounded to six entries.
+These are source-availability and verification limits. A shared family source is disclosed as an interpretation rather than presented as the missing exact aircraft recording.
 
-`Eng.pending` exposes only the pending aircraft ID and owner, allowing a record page or hangar to cancel its own work when it closes. A disposed record panel cancels its pending start and does not update detached controls when an old promise resolves. Released voices fade, then disconnect their source, gain and filter nodes; legacy ground modulation nodes are also stopped and disconnected.
+## Encoding and playback structure
 
-## Verification
+The builder reads checksum-verified local sources and decodes only the selected bounds to 44.1kHz stereo PCM. It preserves the startup temporal envelope except for a whole-excerpt gain/peak constraint, modest bandpass/stereo edit and 25 ms endpoint fades. There is no per-window gain levelling of the startup.
 
-The following commands passed after the update:
+Each aircraft file contains its variable-duration one-shot startup, a short gap, an 8-second stationary loop and an 11-second stationary presentation loop. The loops use 650 ms correlation-aware crossfades and 120 ms circular guards. MP3 output is 160 kbit/s with gapless metadata. Each encoded file is decoded again before acceptance. The per-profile `segments` object gives output offsets and durations; the source regions use start/end bounds.
 
-```sh
-node --check js/engine.js
-node tools/engine-audio-check.mjs
-node tools/validate.mjs
-```
+| Source group | Startup duration | Complete decoded bank duration |
+| --- | ---: | ---: |
+| `f16-start` | 34.25s | 53.85s |
+| `a10-start` | 53.5s | 73.1s |
+| `hh60-start` | 42.25s | 61.85s |
+| `mq9-preflight` | 40s | 59.6s |
+| `rq21-start` | 8.25s | 27.85s |
 
-The dedicated runtime harness checks out-of-order responses, cancellation during fetch, hidden-tab completion, page navigation during loading, audio-context resume failure/retry, fetch/decode failure/retry, cache-version URLs, stored-volume bounds, master mute, bounded power/share controls, canopy state, loop bounds, the absence of aircraft oscillators, legacy ground compatibility and release of all source/modulation nodes. It also checks output hashes against the build manifest and the stored ground-file baseline.
+The longest startup is 53.5 seconds and the longest complete bank is 73.1 seconds. Decoded PCM memory therefore depends on the number of cached files and their durations; the runtime owns the cache policy. The 17 existing ground-vehicle files remain outside this recipe. The builder verifies their hashes before and after generation.
 
-The 47 MP3 files total **18,369,245 bytes**. All 47 MP3 hashes and all 47 decoded-PCM hashes are unique; the 94 layer edit signatures and six-band spectral signatures are also distinct. All files have exactly **859,068 decoded stereo frames** (19.48 seconds at 44.1 kHz), and all 17 ground hashes match their pre-update values. Across the 94 aircraft loop layers, the highest decoded peak is **-1.241 dBFS**. Layer RMS ranges from **-23.663 to -17.169 dBFS**. The largest loop-boundary step is **4.1611 times** that recording's typical sample-to-sample RMS step; none exceeds the test threshold of six. The manifest includes each layer's exact values and six-band spectral power fractions.
+## Rebuild and technical checks
 
-Different hashes and spectra establish different edits, not a substitute for perceptual listening. The loop metrics check technical continuity, decoding and level headroom; they do not prove that every join is inaudible.
-
-### Review limitation
-
-Source descriptions, source copyright notices, sampled video frames, signal levels, spectra, waveform transients, decoding and loop metrics were reviewed. The active model could not perceive the Video Tool's audio blocks, so a human listening pass has **not** been completed. In particular, the selected field-recording excerpts still need listening acceptance for incidental speech/background sounds, any unexpected music or gunfire, subjective loop joins, and whether the 47 edits feel sufficiently distinct. Do not describe this update as listened-to or perceptually approved. The attack-helicopter edit avoids visible live-fire passages and the large transient near 81 seconds, but this remains a waveform/visual selection rather than an auditory guarantee.
-
-## Rebuild
-
-Obtain the exact source videos listed in the manifest from their individual source pages, retain their source keys as filenames (`f15-test.mp4`, etc.), and use a local source directory outside the website:
+Place the exact selected source files outside the website and run:
 
 ```sh
-python tools/build-engine-audio.py --source-dir /path/to/verified-engine-videos
+python3 tools/build-engine-audio.py --source-dir /path/to/verified-startup-sources
 node tools/engine-audio-check.mjs
 ```
 
-The builder requires `ffmpeg`, `numpy` and `scipy`, verifies source SHA256s and has no network-download behavior. It rewrites only the 47 aircraft MP3 files, their profile fields in `data/engines.js`, and the engine manifest. It checks that all ground MP3s remain unchanged. The full source videos are not shipped with the website.
+The build requires `ffmpeg`, `numpy` and `scipy`. It performs no network downloads. It writes the 47 aircraft MP3s, aircraft fields in `data/engines.js`, and the engine manifest, while preserving the other 17 files. Source SHA256 checking, full output decoding, unique file hashes, finite samples, segment metrics and unchanged ground hashes are part of the build acceptance path.
+
+Per-output RMS, peaks, six spectral-band fractions, boundary-step ratios, exact source positions and MP3/decoded-PCM hashes are retained in the manifest. These numerical checks establish technical properties; they do not replace listening or prove perceptual distinctness.
+
+## Rights and attribution
+
+The governing terms are the [DVIDS copyright and restrictions](https://www.dvidshub.net/about/copyright), checked against each selected item’s own public-domain notice. No source agency or service endorses Horizon of Aces. The appearance of U.S. Department of Defense visual information does not imply or constitute DoD endorsement. The original source videos are not bundled with the website.
