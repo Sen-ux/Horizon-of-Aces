@@ -1,6 +1,6 @@
 import * as T from './vendor/three.min.js';
-import {bodyLoftGeometry,routedTubeGeometry} from './model-refinement.js?v=20261228-terrain';
-import {mountLicensedBuildings} from './licensed-buildings.js?v=20261228-terrain';
+import {bodyLoftGeometry,routedTubeGeometry} from './model-refinement.js?v=20261228-base-life';
+import {mountLicensedBuildings} from './licensed-buildings.js?v=20261228-base-life';
 
 /* Physical architectural detail, extracted from the actual packed buildings.
    Window/door outlines come from material boundaries. Roofing and drainage use

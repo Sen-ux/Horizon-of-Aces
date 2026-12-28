@@ -4,6 +4,7 @@
 import * as T from './vendor/three.min.js';
 import {spatialBins} from './horizon-engine.js?v=20261228-terrain';
 import {ENV_SURFACE_GLSL} from './environment-materials.js?v=20261228-terrain';
+import {createFixtureLights} from './lamp-fixtures.js?v=20261228-base-life';
 const url=p=>new URL(p,document.baseURI).href,D='assets/bases/3d/';
 /* sun: direction, colour, strength. amb: sky light. wet: standing water. fog: haze per metre. halo: how strongly lamps glow. env: light on the vehicle. */
 export const BASES={
@@ -137,7 +138,7 @@ export const uni={ta:{value:null},tb:{value:null},sky:{value:null},decal:{value:
 let mat=null;function shaders(){if(mat)return mat;const K={LEAF:'21.',MESH:'24.',GLASS:'18.',WATER:'50.',PAINT:'43.',PLAIN:'17.',GRASS:'11.',SNOW:'12.',SOIL:'13.',ASPH:'9.',APRON:'10.',GRATE:'26.'},mk=(f,o,d={})=>new T.ShaderMaterial({uniforms:uni,vertexShader:VS,fragmentShader:f,defines:{...K,...d},...o});
  const dep=c=>new T.ShaderMaterial({uniforms:uni,defines:{...K,...(c?{CUT:1}:{})},side:c?T.DoubleSide:T.FrontSide,vertexShader:VS,fragmentShader:'precision highp sampler2DArray;uniform sampler2DArray tb;varying vec3 wp,vn,tc,vb;varying vec2 vu;varying vec3 vd;flat varying float lay;void main(){\n#ifdef CUT\nif(texture(tb,vec3(vu,lay)).b<.42&&(lay==MESH||(lay>=LEAF&&lay<=LEAF+2.)))discard;\n#endif\ngl_FragColor=vec4(1.);}'});
  mat={solid:mk(FS,{}),cut:mk(FS,{side:T.DoubleSide},{CUT:1}),ground:mk(GS,{}),over:mk(GS,{transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-6}),dep:dep(0),depc:dep(1),dome:new T.ShaderMaterial({uniforms:uni,side:T.BackSide,depthWrite:false,toneMapped:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);}',fragmentShader:DOME}),
- halo:new T.ShaderMaterial({uniforms:{...uni,k:{value:.5},ph:{value:800}},transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,vertexShader:'attribute float s;uniform float ph;uniform vec4 cut;varying float a;void main(){vec4 p=viewMatrix*vec4(position,1.);float d=-p.z;p.xyz*=1.-min(.5,.6/d);gl_Position=projectionMatrix*p;gl_PointSize=min(260.,s*ph*3.4/d);a=s*exp(-d*.0045)*smoothstep(1.,6.,d)*step(position.y,cut.x)*step(dot(position.xz,cut.yz),cut.w);}',fragmentShader:'uniform float k;uniform vec3 lampc;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;float g=exp(-r*r*5.)*.42+exp(-r*r*60.)*.7;gl_FragColor=vec4(lampc*g*k*a*max(0.,1.-r),1.);}'})};return mat}
+ halo:new T.ShaderMaterial({uniforms:{...uni,k:{value:.5},ph:{value:800}},transparent:true,depthWrite:false,toneMapped:false,blending:T.AdditiveBlending,vertexShader:'attribute float s;uniform float ph;uniform vec4 cut;varying float a;void main(){vec4 world=modelMatrix*vec4(position,1.);vec4 p=viewMatrix*world;float d=max(.01,-p.z);p.xyz*=1.-min(.5,.15/d);gl_Position=projectionMatrix*p;gl_PointSize=min(260.,s*ph*3.4/d);a=s*exp(-d*.0045)*smoothstep(1.,6.,d)*step(world.y,cut.x)*step(dot(world.xz,cut.yz),cut.w);}',fragmentShader:'uniform float k;uniform vec3 lampc;varying float a;void main(){float r=length(gl_PointCoord-.5)*2.;float g=exp(-r*r*5.)*.42+exp(-r*r*60.)*.7;gl_FragColor=vec4(lampc*g*k*a*max(0.,1.-r),1.);}'})};return mat}
 /* where crates, carts and trucks stand on the open apron, on a half-metre grid: the camera uses it to stay in front of them */
 function props(solids,b){const c=.5,x0=b[0]-4,z0=b[2]-4,w=Math.ceil((b[1]-b[0]+8)/c),d=Math.ceil((b[3]-b[2]+8)/c),h=new Float32Array(w*d),v=new T.Vector3,M=new T.Matrix4;for(const q of solids){const P=q.geometry.attributes.position,I=q.geometry.index,n=I.count,k=q.isInstancedMesh?q.count:1;if(!q.isInstancedMesh)q.updateMatrix();for(let j=0;j<k;j++){if(q.isInstancedMesh)q.getMatrixAt(j,M);else M.copy(q.matrix);const o=M.elements;if(q.isInstancedMesh&&(o[12]<x0||o[12]>b[1]+4||o[14]<z0||o[14]>b[3]+4))continue;for(let i=0;i<n;i+=3){let ax=1e9,bx=-1e9,az=1e9,bz=-1e9,ay=1e9,by=-1e9;for(let e=0;e<3;e++){v.fromBufferAttribute(P,I.getX(i+e)).applyMatrix4(M);ax=Math.min(ax,v.x);bx=Math.max(bx,v.x);az=Math.min(az,v.z);bz=Math.max(bz,v.z);ay=Math.min(ay,v.y);by=Math.max(by,v.y)}if(by<.8||by>5||ay>3.5||bx-ax>9||bz-az>9||bx<x0||ax>b[1]+4||bz<z0||az>b[3]+4)continue;for(let X=Math.max(0,Math.floor((ax-x0)/c));X<=Math.min(w-1,(bx-x0)/c);X++)for(let Z=Math.max(0,Math.floor((az-z0)/c));Z<=Math.min(d-1,(bz-z0)/c);Z++)if(by>h[Z*w+X])h[Z*w+X]=by}}}
  /* poles, wires and fence posts are thinner than three cells and are left out */const r=new Float32Array(w*d);for(let z=0;z<d-2;z++)for(let x=0;x<w-2;x++){let m=9;for(let i=0;i<9;i++)m=Math.min(m,h[(z+(i/3|0))*w+x+i%3]);if(m>.8)for(let i=0;i<9;i++){const q=(z+(i/3|0))*w+x+i%3;r[q]=Math.max(r[q],h[q])}}
@@ -161,16 +162,86 @@ export async function load(id,R,refl,small,isCurrent=()=>true){const B=BASES[id]
   const batches=p.inst?spatialBins(p.inst,id==='highland'?48:120):[null];
   for(const instances of batches){let q;if(instances){q=new T.InstancedMesh(G,m,instances.length);instances.forEach(([x,y,z,r,k],i)=>q.setMatrixAt(i,mA.compose(ps.set(x,y,z),qu.setFromAxisAngle(ax,r),sv.setScalar(k*p.sc))));q.instanceMatrix.needsUpdate=true;q.computeBoundingBox();q.computeBoundingSphere()}else{q=new T.Mesh(G,m);q.scale.set(p.sc,p.sy,p.sc)}
    q.frustumCulled=true;q.raycast=()=>{};q.renderOrder=p.g===2?-1:p.g===1?-2:-3;q.userData.cut=p.cut;q.userData.basePart=p.id;q.userData.baseAssetId=p.id;q.userData.baseScale=p.sc;q.userData.baseLayer=p.g||0;(p.g?floors:solids).push(q);g.add(q)}}
- const L=h.lamps,H=new T.BufferGeometry;H.setAttribute('position',new T.Float32BufferAttribute(L.flatMap(q=>q.slice(0,3)),3));H.setAttribute('s',new T.Float32BufferAttribute(L.map(q=>q[3]),1));const hl=new T.Points(H,M.halo);hl.frustumCulled=false;hl.renderOrder=4;hl.raycast=()=>{};g.add(hl);
+ const H=new T.BufferGeometry,fixtureLights=createFixtureLights({group:g,solids,metadata:h.lamps,geometry:H}),L=fixtureLights.lamps,hl=new T.Points(H,M.halo);hl.frustumCulled=false;hl.renderOrder=4;hl.raycast=()=>{};g.add(hl);
  const dome=new T.Mesh(new T.SphereGeometry(1800,48,32),M.dome);dome.frustumCulled=false;dome.renderOrder=-9;dome.raycast=()=>{};g.add(dome);
  const U=uni,s=2048,rt=new T.WebGLRenderTarget(s,s,{depthBuffer:true,minFilter:T.NearestFilter,magFilter:T.NearestFilter,generateMipmaps:false});rt.depthTexture=new T.DepthTexture(s,s,T.UnsignedIntType);
- const geometrySet=new Set([...solids,...floors].map(q=>q.geometry));let disposed=false,baseState=null;
- const dispose=()=>{if(disposed)return;disposed=true;geometrySet.forEach(G=>G.dispose());[...solids,...floors].forEach(q=>q.dispose?.());H.dispose();dome.geometry.dispose();for(const [key,texture] of [['sky',sky],['far',far],['decal',dc],['sh',rt.depthTexture]]){if(texture&&U[key].value===texture){U[key].value=null;if(key==='far')U.farok.value=0;}}sky.dispose();far?.dispose();dc?.dispose();rt.depthTexture.dispose();rt.dispose();};
+ const geometrySet=new Set([...solids,...floors].map(q=>q.geometry)),packedMeshes=new Set([...solids,...floors,dome,hl]),depthMaterials=new Map,hiddenDepth=new T.MeshDepthMaterial({visible:false});
+ const renderStats={sourceParts:h.p.length,drawBatches:solids.length+floors.length,sharedGeometries:geometrySet.size,shadowSize:s,shadowCasterGroups:0,shadowCasterMeshes:0,shadowBakes:0};
+ let disposed=false,baseState=null,shadowCasters=[];
+ const within=(object,parent)=>{for(let p=object;p;p=p.parent)if(p===parent)return true;return false;};
+ const shown=object=>{for(let p=object;p;p=p.parent)if(!p.visible)return false;return true;};
+ function releaseDepthMaterial(material){material.map=material.alphaMap=material.displacementMap=null;material.clippingPlanes=null;material.dispose();}
+ function clearDepthMaterials(){for(const material of depthMaterials.values())releaseDepthMaterial(material);depthMaterials.clear();}
+ function setShadowCasters(groups=[]){
+  if(disposed)return false;
+  const unique=[...new Set((Array.isArray(groups)?groups:[groups]).filter(object=>object?.isObject3D&&!within(object,g)&&!within(g,object)))];
+  const next=unique.filter(object=>!unique.some(parent=>parent!==object&&within(object,parent)));
+  if(next.length===shadowCasters.length&&next.every((object,index)=>object===shadowCasters[index]))return false;
+  shadowCasters=next;renderStats.shadowCasterGroups=next.length;
+  // The base may outlive a tour. Do not keep its released maps alive through
+  // cached depth variants after the registered activity groups are removed.
+  clearDepthMaterials();return true;
+ }
+ function depthFor(source){
+  if(!source||source.visible===false)return hiddenDepth;
+  let depth=depthMaterials.get(source);
+  if(!depth){depth=new T.MeshDepthMaterial;depth.name='base-ground-shadow-depth';depthMaterials.set(source,depth);}
+  const alphaTest=source.alphaToCoverage?.5:source.alphaTest||0,map=alphaTest>0||source.alphaHash?source.map||null:null,alphaMap=source.alphaMap||null;
+  const side=source.shadowSide??([T.BackSide,T.FrontSide,T.DoubleSide][source.side]??T.FrontSide),clipping=source.clipShadows?source.clippingPlanes:null;
+  const signature=[source.version,map?.id,map?.channel,alphaMap?.id,alphaMap?.channel,alphaTest>0,!!source.alphaHash,side,source.displacementMap?.id,source.displacementMap?.channel,clipping?.length||0,!!source.clipIntersection].join(':');
+  Object.assign(depth,{map,alphaMap,alphaTest,alphaHash:!!source.alphaHash,side,opacity:source.opacity??1,wireframe:!!source.wireframe,
+   wireframeLinewidth:source.wireframeLinewidth||1,displacementMap:source.displacementMap||null,displacementScale:source.displacementScale??1,displacementBias:source.displacementBias||0,
+   clipShadows:!!source.clipShadows,clippingPlanes:clipping||null,clipIntersection:!!source.clipIntersection});
+  if(depth.userData.shadowSignature!==signature){depth.userData.shadowSignature=signature;depth.needsUpdate=true;}
+  return depth;
+ }
+ const dispose=()=>{if(disposed)return;disposed=true;shadowCasters=[];renderStats.shadowCasterGroups=renderStats.shadowCasterMeshes=0;clearDepthMaterials();hiddenDepth.dispose();fixtureLights.dispose();geometrySet.forEach(G=>G.dispose());[...solids,...floors].forEach(q=>q.dispose?.());H.dispose();dome.geometry.dispose();for(const [key,texture] of [['sky',sky],['far',far],['decal',dc],['sh',rt.depthTexture]]){if(texture&&U[key].value===texture){U[key].value=null;if(key==='far')U.farok.value=0;}}sky.dispose();far?.dispose();dc?.dispose();rt.depthTexture.dispose();rt.dispose();};
  function bakeShadow({center=[0,0,-22],extent=95}={}){if(disposed)return false;
   const focus=center?.isVector3?center:new T.Vector3(...center),c=new T.OrthographicCamera(-extent,extent,extent*.8,-extent*.8,10,900),d=U.sund.value;c.position.copy(focus).addScaledVector(d,440);c.lookAt(focus);c.updateMatrixWorld();
-  const keep=solids.map(q=>q.material),solidVisibility=solids.map(q=>q.visible),floorVisibility=floors.map(q=>q.visible),sc=new T.Scene,pa=g.parent,ac=R.autoClear,previousTarget=R.getRenderTarget?.()??null,previousFace=R.getActiveCubeFace?.()??0,previousMip=R.getActiveMipmapLevel?.()??0;
-  try{solids.forEach(q=>{q.material=q.userData.cut?M.depc:M.dep;if(!B.x&&(q.userData.basePart==='fence'||/flag/.test(q.userData.basePart||'')))q.visible=false;});floors.forEach(f=>f.visible=false);hl.visible=dome.visible=false;sc.add(g);sc.updateMatrixWorld(true);R.autoClear=true;R.setRenderTarget(rt);R.render(sc,c);}
-  finally{R.setRenderTarget(previousTarget,previousFace,previousMip);R.autoClear=ac;sc.remove(g);pa?.add(g);solids.forEach((q,i)=>{q.material=keep[i];q.visible=solidVisibility[i];});floors.forEach((f,i)=>f.visible=floorVisibility[i]);hl.visible=dome.visible=true;}
+  const keep=solids.map(q=>q.material),solidVisibility=solids.map(q=>q.visible),floorVisibility=floors.map(q=>q.visible),haloVisible=hl.visible,domeVisible=dome.visible;
+  const sc=new T.Scene,ac=R.autoClear,shadowEnabled=R.shadowMap?.enabled,previousTarget=R.getRenderTarget?.()??null,previousFace=R.getActiveCubeFace?.()??0,previousMip=R.getActiveMipmapLevel?.()??0;
+  const candidates=shadowCasters.filter(object=>object.parent&&shown(object)&&!within(object,g)&&!within(g,object));
+  const roots=[g,...candidates.filter(object=>!candidates.some(parent=>parent!==object&&within(object,parent)))],transforms=[],parents=new Map,staged=[],usedDepths=new Set;let meshCount=0;
+  try{
+   // Collect complete world transforms before removing any parent. No
+   // decomposition is used, so nested rotated/non-uniform scales keep shear.
+   for(const object of roots){
+    object.updateWorldMatrix(true,true);
+    if(object.parent&&!parents.has(object.parent))parents.set(object.parent,object.parent.children.slice());
+    transforms.push({object,parent:object.parent,matrix:object.matrix.clone(),world:object.matrixWorld.clone(),auto:object.matrixAutoUpdate,worldAuto:object.matrixWorldAutoUpdate,needs:object.matrixWorldNeedsUpdate});
+   }
+   for(const root of roots)root.traverseVisible(object=>{
+    if(packedMeshes.has(object)||!object.material)return;
+    const original=object.material,list=Array.isArray(original)?original:[original],casts=object.isMesh&&object.castShadow&&list.some(material=>material&&material.visible!==false);
+    const forMaterial=source=>{if(!casts||!source||source.visible===false)return hiddenDepth;if(object.customDepthMaterial)return object.customDepthMaterial;usedDepths.add(source);return depthFor(source);};
+    const depth=Array.isArray(original)?list.map(forMaterial):forMaterial(original);
+    staged.push({object,material:original,before:object.onBeforeRender,after:object.onAfterRender,ownBefore:Object.hasOwn(object,'onBeforeRender'),ownAfter:Object.hasOwn(object,'onAfterRender')});object.material=depth;
+    if(casts){
+     meshCount++;
+     // Renderer render items retain the depth argument. Keeping the source
+     // material on the object during callbacks also preserves custom wind
+     // compilers that read object.material.userData.windUniforms.
+     object.onBeforeRender=function(renderer,scene,camera,geometry,material,group){object.material=original;object.onBeforeShadow(renderer,object,camera,camera,geometry,material,group);};
+     object.onAfterRender=function(renderer,scene,camera,geometry,material,group){try{object.onAfterShadow(renderer,object,camera,camera,geometry,material,group);}finally{object.material=depth;}};
+    }
+   });
+   solids.forEach(q=>{q.material=q.userData.cut?M.depc:M.dep;if(!B.x&&(q.userData.basePart==='fence'||/flag/.test(q.userData.basePart||'')))q.visible=false;});floors.forEach(f=>f.visible=false);hl.visible=dome.visible=false;
+   for(const state of transforms){state.object.matrix.copy(state.world);state.object.matrixAutoUpdate=false;state.object.matrixWorldNeedsUpdate=true;sc.add(state.object);}
+   sc.updateMatrixWorld(true);R.autoClear=true;if(R.shadowMap)R.shadowMap.enabled=false;R.setRenderTarget(rt);R.render(sc,c);
+  }finally{
+   try{R.setRenderTarget(previousTarget,previousFace,previousMip);}
+   finally{
+    R.autoClear=ac;if(R.shadowMap)R.shadowMap.enabled=shadowEnabled;
+    for(const state of staged){state.object.material=state.material;if(state.ownBefore)state.object.onBeforeRender=state.before;else delete state.object.onBeforeRender;if(state.ownAfter)state.object.onAfterRender=state.after;else delete state.object.onAfterRender;}
+    for(const state of transforms){
+     const object=state.object;object.removeFromParent();state.parent?.add(object);object.matrix.copy(state.matrix);object.matrixWorld.copy(state.world);object.matrixAutoUpdate=state.auto;object.matrixWorldAutoUpdate=state.worldAuto;object.matrixWorldNeedsUpdate=state.needs;
+    }
+    for(const [parent,children]of parents){const order=new Map(children.map((object,index)=>[object,index]));parent.children.sort((a,b)=>(order.get(a)??Infinity)-(order.get(b)??Infinity));}
+    solids.forEach((q,i)=>{q.material=keep[i];q.visible=solidVisibility[i];});floors.forEach((f,i)=>f.visible=floorVisibility[i]);hl.visible=haloVisible;dome.visible=domeVisible;
+    for(const [source,depth]of depthMaterials)if(!usedDepths.has(source)){releaseDepthMaterial(depth);depthMaterials.delete(source);}
+   }
+  }
+  renderStats.shadowCasterMeshes=meshCount;renderStats.shadowBakes++;
   U.shm.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);U.sh.value=rt.depthTexture;
   return true;
  }
@@ -183,5 +254,5 @@ export async function load(id,R,refl,small,isCurrent=()=>true){const B=BASES[id]
  /* Static buildings and vegetation never need their local matrices recomposed
     each frame. GPU shaders continue to animate water/weather independently. */
  g.updateMatrixWorld(true);g.traverse(q=>{q.matrixAutoUpdate=false;});
- return{g,solids,floors,dome,hl,lamps:L,meta:h.meta,B,top:props(solids,h.meta.b),renderStats:{sourceParts:h.p.length,drawBatches:solids.length+floors.length,sharedGeometries:geometrySet.size,shadowSize:s},activate(){if(!disposed)applyBaseState(baseState,M);},bakeShadow,
+ return{g,solids,floors,dome,hl,lamps:L,fixtureLights,meta:h.meta,B,top:props(solids,h.meta.b),renderStats,activate(){if(!disposed)applyBaseState(baseState,M);},bakeShadow,setShadowCasters,
  setLighting({direction=B.sun,color=B.sc,strength=B.si,ambient=B.amb,night=0,lamps=B.lit??.5,halo=B.halo}={}){if(disposed)return;U.sund.value.fromArray(direction).normalize();U.sunc.value.set(color).multiplyScalar(strength);U.ambk.value=ambient;U.night.value=night;U.dusk.value=night>.2?1:0;U.lit.value=lamps;U.shk.value=1;M.halo.uniforms.k.value=halo;bakeShadow({extent:130});baseState=captureBaseState(M);},dispose}}

@@ -3,8 +3,8 @@
    camera round it, and only the turntable turns the vehicle. The surroundings light the model, and wet ground reflects both. Ships and
    airborne giants get an open sky. Only one model is held in memory, and drawing stops when the hangar is closed. */
 import * as T from './vendor/three.min.js';
-import {BASES,load as loadBase,uni,reset as resetBases} from './bases.js?v=20261228-field-audio';
-import {createAtmosphere} from './atmosphere.js?v=20261228-field-audio';
+import {BASES,load as loadBase,uni,reset as resetBases} from './bases.js?v=20261228-base-life';
+import {createAtmosphere} from './atmosphere.js?v=20261228-base-life';
 import {RenderBudget,waterGeometry,WATER_VERTEX,paintMaterial,setGlassQuality,refineSurfaceNormals} from './rendering.js?v=20261228-2k';
 import {isModelTexture,prepareModelTexture} from './model-textures.js?v=20261228-2k';
 import {mountSurfaceDetails} from './surface-details.js?v=20261228-2k';
@@ -14,12 +14,12 @@ import {createEnvironmentMaterials} from './environment-materials.js?v=20261228-
 import {createAirfieldDressing} from './airfield-dressing.js?v=20261228-terrain';
 import {createTerrain} from './terrain.js?v=20261228-grass';
 import {createBasePerimeter} from './base-perimeter.js?v=20261228-field-audio';
-import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20261228-terrain';
-import {createLivingAirfield} from './living-airfield.js?v=20261228-grass';
-import {createHorizonVolume} from './horizon-volume.js?v=20261228-exhaust';
+import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20261228-base-life';
+import {createLivingAirfield} from './living-airfield.js?v=20261228-base-life';
+import {createHorizonVolume} from './horizon-volume.js?v=20261228-base-life';
 import {createEngineExhaust} from './exhaust-effects.js?v=20261228-exhaust';
-import {createLandscapeAssets} from './landscape-assets.js?v=20261228-grass';
-import {createBaseExplorer} from './base-explorer.js?v=20261228-grass';
+import {createLandscapeAssets} from './landscape-assets.js?v=20261228-base-life';
+import {createBaseExplorer} from './base-explorer.js?v=20261228-base-life';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const H_=window.HOA;
 /* solid parts need no picture to cast a shadow; without this the shadow pass kept the last vehicle's picture in memory */
 Object.getPrototypeOf(T.Mesh.prototype).onBeforeShadow=function(r,o,c,s,g,m){if(m&&!(m.alphaTest>0))m.map=null};
@@ -28,7 +28,7 @@ const HOME={'ca-43':'vardensk','ca-29':'fort-halden','sf-25':'fort-halden-mobili
 let Y0=-.72;const small=()=>matchMedia('(pointer:coarse)').matches||innerWidth<820;
 let root,el={},R,scene,cam,yaw,holder,model=null,envName='',env={},raf=0,alive=false,dirty=true,item=null,nodes=[],groups={},lights={},loader,texL,token=0,photo,reflRT,reflCam,reflM=new T.Matrix4,contact,ro,size={L:20,h:5,r:11},hover=null,thr=1,jets=null,crew=null,crewP=null,crewEpoch=0,showCrew=true,showDots=false,auto=false,wire=false,W=1,H=1,ms=[],keepView=null,viewNow='q',ctl=null,shutT=0;
 const F={c:new T.Vector3,t:new T.Vector3,w:new T.Vector3};const S={az:0,el:.05,d:20,taz:0,tel:.05,td:20,ty:0,sp:0,tsp:null};let envRequest=0;let base=null,atmosphere=null,terrain=null,dressing=null,perimeter=null,environmentMaterials=null,engine=null,modelRefinement=null,baseRefinement=null,surfaceDetails=null,sceneReady=false,reflectionDirty=true,weatherOn=true,supportOn=true,sceneTime=0;
-let living=null,landscape=null,volume=null,explorer=null,tourMode=false,walkingCamera=null;const tourShadow={point:new T.Vector3(Infinity,0,Infinity),at:0};
+let living=null,landscape=null,volume=null,explorer=null,tourMode=false,walkingCamera=null;const tourShadow={point:new T.Vector3(Infinity,0,Infinity),at:0,bakedAt:-Infinity,pending:false};
 const calm=()=>document.documentElement.dataset.motion==='calm';
 /* what the visitor chose last time: light and scale for every vehicle, location and paint for each one. Kept in this browser only */
 const mem=(()=>{let m={};try{m=store.get('hangar',{})||{}}catch(e){}if(typeof m!=='object')m={};m.r=m.r||{};const put=()=>store.set('hangar',m);return{get:k=>m[k],set(k,v){m[k]=v;put()},of:id=>m.r[id]||{},put(id,k,v){const o=m.r[id]={...(m.r[id]||{})};if(v===null)delete o[k];else o[k]=v;if(!Object.keys(o).length)delete m.r[id];put()},drop(id){delete m.r[id];put()}}})();
@@ -50,7 +50,7 @@ function build(h){endTour();landscape?.dispose();landscape=null;living?.dispose(
  volume=engine.attachPipeline(createHorizonVolume({renderer:R,baseUniforms:uni,onFallback:()=>{atmosphere?.setVolumetric(false);wake();}}));scene=new T.Scene;scene.matrixWorldAutoUpdate=false;if(crew)scene.add(crew);cam=new T.PerspectiveCamera(34,1,.1,4000);yaw=new T.Group;holder=new T.Group;yaw.add(holder);scene.add(yaw);
  lights.key=new T.DirectionalLight('#fff',2);lights.key.castShadow=true;lights.key.shadow.mapSize.set(2048,2048);lights.key.shadow.bias=-.0004;lights.key.shadow.normalBias=.03;lights.key.shadow.radius=6;scene.add(lights.key,lights.key.target);lights.rim=new T.DirectionalLight('#cfe0f0',.6);lights.fill=new T.DirectionalLight('#dfe8ee',.7);lights.burn=new T.PointLight('#ff9a58',0,30,1.7);yaw.add(lights.burn);scene.add(lights.rim,lights.fill);
  reflRT=new T.WebGLRenderTarget(1024,1024,{type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,samples:2});reflCam=new T.PerspectiveCamera;
- loader=new T.GLTFLoader;texL=new T.TextureLoader;const surfaceOwner=R,surfaceSignal=on.signal;tex('assets/ui/surface.webp',false).then(t=>{if(surfaceSignal.aborted||R!==surfaceOwner){t.dispose();return;}X.detail(t);dirty=true}).catch(e=>console.warn('surface layer',e));environmentMaterials=createEnvironmentMaterials({renderer:R,baseUniforms:uni,compact:small(),onChange:()=>{if(alive)wake()}});stage();atmosphere=createAtmosphere({scene,baseUniforms:uni});terrain=createTerrain({scene,baseUniforms:uni,onChange:()=>{if(alive)wake()}});dressing=createAirfieldDressing({scene,onChange:()=>{if(alive){pose=1;wake()}}});perimeter=createBasePerimeter({scene,baseUniforms:uni});living=createLivingAirfield({scene,baseUniforms:uni,onChange:()=>{if(alive)wake()}});landscape=createLandscapeAssets({scene,baseUniforms:uni,onChange:()=>{if(alive){pose=1;wake();}}});input(on);ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(h);Q3.set(1);fit()}
+ loader=new T.GLTFLoader;texL=new T.TextureLoader;const surfaceOwner=R,surfaceSignal=on.signal;tex('assets/ui/surface.webp',false).then(t=>{if(surfaceSignal.aborted||R!==surfaceOwner){t.dispose();return;}X.detail(t);dirty=true}).catch(e=>console.warn('surface layer',e));environmentMaterials=createEnvironmentMaterials({renderer:R,baseUniforms:uni,compact:small(),onChange:()=>{if(alive)wake()}});stage();atmosphere=createAtmosphere({scene,baseUniforms:uni});terrain=createTerrain({scene,baseUniforms:uni,onChange:()=>{if(alive)wake()}});dressing=createAirfieldDressing({scene,onChange:()=>{if(alive){if(tourMode)tourShadow.pending=true;pose=1;wake()}}});perimeter=createBasePerimeter({scene,baseUniforms:uni});living=createLivingAirfield({scene,baseUniforms:uni,onChange:()=>{if(alive)wake()}});landscape=createLandscapeAssets({scene,baseUniforms:uni,onChange:()=>{if(alive){if(tourMode)tourShadow.pending=true;pose=1;wake();}}});input(on);ro?.disconnect();ro=new ResizeObserver(fit);ro.observe(h);Q3.set(1);fit()}
 function disposeStage(){
  crewEpoch++;
  const geometries=new Set,materials=new Set,textures=new Set;
@@ -182,8 +182,8 @@ function oops(h2,p){sceneReady=false;window.Ambient?.stop({immediate:true});atmo
 const prog=(p,s)=>{el.bar.style.setProperty('--p',p+'%');el.stat.textContent=s};
 function endTour(){
  if(!tourMode&&!explorer)return;
- explorer?.dispose();explorer=null;if(walkingCamera)cam=walkingCamera;walkingCamera=null;tourMode=false;
- root?.classList.remove('base-tour','cad-mode');if(el.cv)el.cv.setAttribute('aria-label','3D vehicle on its base. Drag to look round it, scroll to zoom, click a part to work it.');
+ base?.setShadowCasters?.([]);if(base&&R)base.bakeShadow();tourShadow.pending=false;explorer?.dispose();explorer=null;if(walkingCamera)cam=walkingCamera;walkingCamera=null;tourMode=false;
+ root?.classList.remove('base-tour','cad-mode','driving-mode');if(el.cv)el.cv.setAttribute('aria-label','3D vehicle on its base. Drag to look round it, scroll to zoom, click a part to work it.');
  uni.reflon.value=1;tourShadow.point.set(Infinity,0,Infinity);
 }
 function followTourLight(now){
@@ -193,7 +193,12 @@ function followTourLight(now){
  const focus=new T.Vector3(cam.position.x,0,cam.position.z),direction=new T.Vector3(...env.dir).normalize();
  lights.key.position.copy(focus).addScaledVector(direction,240);lights.key.target.position.copy(focus);
  const shadow=lights.key.shadow.camera;shadow.left=shadow.bottom=-74;shadow.right=shadow.top=74;shadow.near=1;shadow.far=560;shadow.updateProjectionMatrix();
- base.bakeShadow({center:focus,extent:150});pose=1;reflectionDirty=true;
+ base.bakeShadow({center:focus,extent:150});tourShadow.bakedAt=now;tourShadow.pending=false;pose=1;reflectionDirty=true;
+}
+function flushTourGroundShadow(now){
+ if(!tourMode||!base||!tourShadow.pending||now-tourShadow.bakedAt<[120,180,250,400][Q3.step])return false;
+ const source=walkingCamera||cam,focus=new T.Vector3(source.position.x,0,source.position.z);
+ base.bakeShadow({center:focus,extent:150});tourShadow.bakedAt=now;tourShadow.pending=false;pose=1;reflectionDirty=true;return true;
 }
 function tourLighting(mode){
  if(!base)return;const B=base.B;
@@ -212,9 +217,9 @@ export async function openBase(h,name){
  alive=true;engine?.setActive(!document.hidden);engine?.reset();sceneTime=0;last=drew=0;reflectionDirty=true;auto=false;showCrew=false;showDots=false;wire=false;ex=1;
  weatherOn=mem.get('weather')!==0;supportOn=true;root.classList.remove('bare');root.classList.add('base-tour');delete h.dataset.open;
  if(el.load.dataset.go||!el.load.isConnected){el.load.remove();el.load=fresh('base');h.append(el.load);el.bar=$('.hg-l i',h);el.stat=$('#hg-s',h);}
- el.title.innerHTML=`<h1 class="plate"><span>${esc(BASES[name].n)}<small>Walk · survey · atmosphere</small></span></h1>`;
+ el.title.innerHTML=`<h1 class="plate"><span>${esc(BASES[name].n)}<small>Walk · inspect · survey</small></span></h1>`;
  for(const a of ['prev','next'])$('[data-a='+a+']',root).hidden=true;$('[data-a=list]',root).lastChild.textContent='Bases';
- el.cv.setAttribute('aria-label','3D base explorer. Use W A S D or arrow keys to walk, drag to look, and R to return to the start.');
+ el.cv.setAttribute('aria-label','3D base explorer. Use W A S D or arrow keys to walk, drag to look, E to inspect a nearby vehicle, and R to return to the start.');
  el.parts.innerHTML='';el.card.hidden=true;el.man.style.opacity=0;el.dots.innerHTML='';if(crew)crew.visible=false;
  model=new T.Group;model.name='base-tour-anchor';holder.add(model);yaw.rotation.set(0,0,0);holder.position.set(0,0,0);holder.rotation.set(0,0,0);
  size={L:40,w:40,h:20,r:35};S.sp=0;S.tsp=null;F.c.set(0,0,0);F.t.set(0,0,0);uni.cut.value.set(1e4,0,0,1e4);prog(12,'Preparing the base');
@@ -225,7 +230,7 @@ export async function openBase(h,name){
    onCamera(next){if(next&&cam!==next){cam=next;reflectionDirty=true;pose=1;wake();}},onChange:wake,onLighting:tourLighting,
    onQuality(value){prefs.q3d=value;store.set('prefs',prefs);window.dispatchEvent(new Event('q3d'));wake();},
    onWeather(on){weatherOn=!!on;mem.set('weather',on?1:0);atmosphere?.setWeatherVisible(on);terrain?.setWeatherVisible(on);volume?.setWeatherVisible(on);pose=1;wake();},renderInfo:()=>engine?.label()||''});
-  fit();followTourLight(performance.now());scene.updateMatrixWorld(true);R.compile(scene,cam);sceneReady=true;pose=1;terrain.loadAssets?.();dressing.loadAssets?.();landscape?.loadAssets();window.Ambient?.enter({environment:name});
+  base.setShadowCasters?.([...explorer.activities.getPickRoots(),living?.group,landscape?.group,perimeter?.group,dressing?.group].filter(Boolean));tourShadow.pending=true;tourShadow.bakedAt=-Infinity;fit();followTourLight(performance.now());scene.updateMatrixWorld(true);R.compile(scene,cam);sceneReady=true;pose=1;terrain.loadAssets?.();dressing.loadAssets?.();landscape?.loadAssets();explorer.loadAssets();window.Ambient?.enter({environment:name});
   prog(100,'Ready');tick();const gate=el.load;requestAnimationFrame(()=>{if(tk===token&&alive)Doors.open(gate,{tint:sunC(name),quick:!prefs.doors,done(){if(tk===token&&alive)h.dataset.open='tour-'+name;}});});
   setTimeout(()=>{if(tk===token&&alive)el.cv.focus({preventScroll:true});},60);
  }catch(error){if(error?.name==='AbortError'||tk!==token)return;console.error(error);explorer?.dispose();explorer=null;oops('This base did not load','Try again, or return to the base record.');}
@@ -419,13 +424,13 @@ function aimCam(){if(tourMode){uni.cut.value.set(1e4,0,0,1e4);return;}if(ck){/* 
 let last=0,rest=0,pose=1,pSig='';function wake(){rest=0;dirty=true;reflectionDirty=true}
 function tick(now=performance.now()){if(!alive)return;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);if(!engine?.due(now,{hidden:document.hidden,ready:!!model&&sceneReady}))return;const workStarted=performance.now();if(rest>4&&!dirty&&!engine.pending)return;const dr=Math.min(.6,last?(now-last)/1000:.016),dt=Math.min(.05,dr);last=now;hum(dr);let live=dirty;if(xr?.set&&xr.v!==xr.t){const d=xr.t-xr.v;xr.v=calm()?xr.t:xr.v+Math.sign(d)*Math.min(Math.abs(d),dr*.62);sweep();live=true}if(auto){S.sp+=dt*.22;live=true}else if(S.tsp!==null){const d=S.tsp-S.sp;S.sp+=calm()?d:Math.sign(d)*Math.min(Math.abs(d),dt*Math.max(.12,Math.min(1.1,Math.abs(d)*1.4)));live=true;if(Math.abs(S.tsp-S.sp)<1e-3){S.sp=0;S.tsp=null;stand()}}
  const k=calm()?1:1-Math.exp(-dt*7);for(const[a,b]of[['az','taz'],['el','tel'],['d','td']]){const d=S[b]-S[a];if(Math.abs(d)>1e-4*(a==='d'?S.d:1)){S[a]+=d*k;live=true}}if(F.c.distanceToSquared(F.t)>1e-6){F.c.lerp(F.t,k);live=true}for(const n of nodes)if(step(n,dt,now)){live=true;if(n.kind!=='engine')pose=1}if(guns(dt)){live=true;pose=1}if(ck){const h=calm()?1:1-Math.exp(-dt*9);for(const[a,b]of[['az','taz'],['el','tel'],['f','tf']]){const d=ck[b]-ck[a];if(Math.abs(d)>1e-4){ck[a]+=d*h;live=true}}}if(envName==='sea'&&!calm())live=true;if(jets)hear(dr);if(!calm())sceneTime+=dt;photo.time.value=uni.time.value=sceneTime;if(base){base.hl.material.uniforms.ph.value=(cam.isOrthographicCamera?H/Math.max(.01,cam.top-cam.bottom):H/(2*Math.tan(cam.fov*Math.PI/360)))*R.getPixelRatio();if(base.meta.sea&&!calm())live=true}if(envName==='sky'&&!calm()){holder.position.y=Math.sin(now/2100)*size.r*.008;holder.rotation.z=Math.sin(now/3300)*.006;live=true}else{holder.position.y=0;holder.rotation.z=0}
- const explorerState=explorer?.update(dt,{now,calm:calm()});if(explorerState)live=live||explorerState.animated||explorerState.dirty;followTourLight(now);aimCam();const detailState=surfaceDetails?.update({camera:cam,quality:Q3.step,wire,xray:!!(xr?.set&&xr.v>0),viewportHeight:H*R.getPixelRatio()});if(detailState?.shadowDirty){pose=1;reflectionDirty=true;live=true;}
- const buildingState=baseRefinement?.update?.({camera:cam,quality:Q3.step,viewportHeight:H*R.getPixelRatio()});if(buildingState?.dirty||buildingState?.shadowDirty){live=true;reflectionDirty=true;if(buildingState.shadowDirty)pose=1;}
+ const explorerState=explorer?.update(dt,{now,calm:calm(),quality:Q3.step});if(explorerState){live=live||explorerState.animated||explorerState.dirty;if(explorerState.shadowDirty){tourShadow.pending=true;pose=1;reflectionDirty=true;}}followTourLight(now);if(flushTourGroundShadow(now))live=true;aimCam();const detailState=surfaceDetails?.update({camera:cam,quality:Q3.step,wire,xray:!!(xr?.set&&xr.v>0),viewportHeight:H*R.getPixelRatio()});if(detailState?.shadowDirty){pose=1;reflectionDirty=true;live=true;}
+ const buildingState=baseRefinement?.update?.({camera:cam,quality:Q3.step,viewportHeight:H*R.getPixelRatio()});if(buildingState?.dirty||buildingState?.shadowDirty){live=true;reflectionDirty=true;if(buildingState.shadowDirty){pose=1;if(tourMode)tourShadow.pending=true;}}
  const dressingState=dressing?.update?.({camera:cam,quality:Q3.step});if(dressingState?.dirty||dressingState?.shadowDirty){live=true;reflectionDirty=true;if(dressingState.shadowDirty)pose=1;}
  const perimeterState=perimeter?.update?.({camera:cam,quality:Q3.step});if(perimeterState?.dirty||perimeterState?.shadowDirty){live=true;reflectionDirty=true;if(perimeterState.shadowDirty)pose=1;}
- const terrainState=terrain?.update({dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,walking:!!explorer?.walking,viewportHeight:H*R.getPixelRatio()});if(terrainState){live=live||terrainState.animated||terrainState.dirty;if(terrainState.shadowDirty){pose=1;reflectionDirty=true;}}
+ const terrainState=terrain?.update({dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,walking:!!(explorer?.walking||explorer?.driving),viewportHeight:H*R.getPixelRatio()});if(terrainState){live=live||terrainState.animated||terrainState.dirty;if(terrainState.shadowDirty){pose=1;reflectionDirty=true;}}
  const livingState=living?.update({dt,camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,wind:terrain?.wind});if(livingState){live=live||livingState.animated||livingState.dirty;if(livingState.shadowDirty){pose=1;reflectionDirty=true;}}
- const landscapeState=landscape?.update({camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,wind:terrain?.wind});if(landscapeState){live=live||landscapeState.animated||landscapeState.dirty;if(landscapeState.shadowDirty){pose=1;reflectionDirty=true;}}
+ const landscapeState=landscape?.update({camera:cam,quality:Q3.step,calm:calm(),weatherEnabled:weatherOn,wind:terrain?.wind});if(landscapeState){live=live||landscapeState.animated||landscapeState.dirty;if(landscapeState.shadowDirty){pose=1;reflectionDirty=true;if(tourMode&&landscapeState.dirty)tourShadow.pending=true;}}
  const weather=atmosphere?.update({wind:base?terrain?.wind:null,dt,time:sceneTime,camera:cam,quality:Q3.step,calm:calm(),enginesRunning:!!(gOn||jets?.some(n=>n.t>.01||n.v>.01)),turntable:auto||S.tsp!==null,gearMoving:!!gear?.v||!!groups.gear?.some(n=>n.v>.01||n.t>.01)});if(weather){live=live||weather.animated;if(weather.shadowDirty){pose=1;reflectionDirty=true;live=true}lights.key.intensity=(env.keyIntensity||2)*(weather.sunlight||1);}
  if(engine.pending)live=true;if(!live&&rest++>3){drew=0;engine.markIdle();if(!el.renderInfo.hidden)el.renderInfo.textContent=engine.label();return}if(live)rest=0;drew=now;dirty=false;engine.beginFrame(now);draw(now);if(showDots)dots(false,now);label();engine.endFrame(now,{workStarted});if(!el.renderInfo.hidden&&now-(tick.infoAt||0)>750){el.renderInfo.textContent=engine.label();tick.infoAt=now;}}
 let drew=0;

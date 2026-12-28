@@ -3,7 +3,7 @@
    supplement the existing baked base light, PMREM probes and planar reflections;
    this module does not claim to trace light paths through the scene. */
 import * as T from './vendor/three.min.js';
-import {roundedBoxGeometry,tyreProfileGeometry} from './model-refinement.js?v=20261228-terrain';
+import {roundedBoxGeometry,tyreProfileGeometry} from './model-refinement.js?v=20261228-base-life';
 
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const frac=n=>n-Math.floor(n);
@@ -139,7 +139,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
   if(baseUniforms.cloudCover)baseUniforms.cloudCover.value=profile.cover;if(baseUniforms.cloudShadow)baseUniforms.cloudShadow.value=weatherEnabled?profile.shadow:0;if(baseUniforms.weatherWind)baseUniforms.weatherWind.value.copy(profile.wind);
   cloud.position.y=name==='sky'?-250:250;group.visible=visible&&weatherEnabled&&profile.active;support.visible=visible&&supportEnabled&&profile.land&&isAircraft(vehicle?.item);
   lampShafts.clear();beamUniforms.strength.value=profile.lamp;beamUniforms.colour.value.set(base?.B?.lc||'#f4c992');
-  if(base?.lamps&&profile.lamp>.009){const list=base.lamps.filter(l=>l[1]>5&&Math.hypot(l[0],l[2])<160&&l[3]>.7).sort((a,b)=>Math.hypot(a[0],a[2])-Math.hypot(b[0],b[2])).slice(0,8);for(const l of list){const q=mesh(lampShafts,beamGeometry,beamMaterial,[l[0],l[1]*.47,l[2]],[Math.max(2,l[1]*.38),l[1],1]);q.castShadow=q.receiveShadow=false;q.renderOrder=3;}}
+  if(base?.lamps&&profile.lamp>.009){const source=base.fixtureLights?.sourceLamps||base.lamps,list=source.map((l,index)=>({l,index})).filter(({l})=>l[1]>5&&Math.hypot(l[0],l[2])<160&&l[3]>.7).sort((a,b)=>Math.hypot(a.l[0],a.l[2])-Math.hypot(b.l[0],b.l[2])).slice(0,8);for(const {l,index} of list){const q=mesh(lampShafts,beamGeometry,beamMaterial,[l[0],l[1]*.47,l[2]],[Math.max(2,l[1]*.38),l[1],1]);q.castShadow=q.receiveShadow=false;q.renderOrder=3;q.userData.fixtureLamp=index;q.visible=base.lamps[index][3]>0;}}
   if(vehicle)placeSupport();return profile;
  }
  function setVehicle({model,item,nodes=[]}){clearVehicle();if(!model||!item)return;vehicle={model,item,nodes,bounds:boundsInFrame(model,model)};latePlacement=true;placeSupport();}
@@ -179,7 +179,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
   if(camera&&vehicle){const target=vehicle.model.localToWorld(vehicle.bounds.getCenter(frameTarget)),direction=frameDirection.copy(target).sub(camera.position),distance=direction.length(),ray=frameRay.set(camera.position,direction.normalize()),point=framePoint;for(const o of distantEquipment.children){const hit=ray.intersectBox(o.userData.occlusionBox,point),on=!hit||point.distanceTo(camera.position)>distance;if(o.visible!==on){o.visible=on;shadowDirty=true;}}}
   const r=vehicle?Math.max(10,vehicle.bounds.getSize(frameSize).length()*.35):18;
   for(let i=0;i<fogs.length;i++){const f=fogs[i];f.visible=!volumetric&&i<count&&profile.fog>0;if(!f.visible)continue;const a=i*2.39996,d=r+7+(i%4)*15,drift=Math.sin(elapsed*.017+i)*2.8;f.position.set(Math.cos(a)*d+drift*profile.wind.x,profile.height*.5,Math.sin(a)*d+drift*profile.wind.y);f.scale.set(23+(i%3)*8,profile.height,1);if(camera)f.rotation.y=Math.atan2(camera.position.x-f.position.x,camera.position.z-f.position.z);}
-  lampShafts.visible=!volumetric&&level<2;for(const beam of lampShafts.children)if(camera)beam.rotation.y=Math.atan2(camera.position.x-beam.position.x,camera.position.z-beam.position.z);
+  lampShafts.visible=!volumetric&&level<2;for(const beam of lampShafts.children){beam.visible=(currentBase?.lamps?.[beam.userData.fixtureLamp]?.[3]||0)>0;if(camera)beam.rotation.y=Math.atan2(camera.position.x-beam.position.x,camera.position.z-beam.position.z);}
   cloud.visible=profile.active;if(camera){cloud.position.x=camera.position.x;cloud.position.z=camera.position.z;}
   amber.emissiveIntensity=calm?.45:.42+Math.pow(Math.max(0,Math.sin(elapsed*.75)),7)*.24;
   const centre=vehicle?vehicle.model.getWorldPosition(frameCentre):frameCentre.set(0,0,0),dir=profile.sun,projection=250/Math.max(.15,dir.y);

@@ -40,29 +40,30 @@ async function loadGLTF(url){
 }
 async function loadTexture(url){assert(fs.existsSync(new URL('.'+new URL(url).pathname,repo)));return new T.Texture({width:1024,height:1024});}
 
-for(const name of ['fort-halden','shiosaki']){
+for(const name of ['fort-halden','shiosaki','severograd']){
  delete globalThis.document;
  const scene=new T.Scene,base=baseAt(name);scene.add(base.g);
  const terrain=createTerrain({scene});terrain.setEnvironment({name,base});
  const living=createLivingAirfield({scene});living.setEnvironment({name,base,surfaceAt:terrain.surfaceAt});
  globalThis.document={baseURI:'https://hoa.test/'};
- const landscape=createLandscapeAssets({scene,loadGLTF,loadTexture});landscape.setEnvironment({name,base,terrain,living});
+ const requested=[],landscape=createLandscapeAssets({scene,loadGLTF:url=>{requested.push(url);return loadGLTF(url);},loadTexture:url=>{assert.notEqual(name,'severograd','Winter never loads exposed floor textures');return loadTexture(url);}});landscape.setEnvironment({name,base,terrain,living});
  assert(living.trees.visible,'The original trees remain until the supplied assets are usable');
  await landscape.loadAssets();await Promise.resolve();
  assert.deepEqual(landscape.stats.errors,[],name+' loads the real asset node names');
  assert.equal(landscape.stats.assetStates.trees,'ready');
- assert(landscape.stats.trees>0&&landscape.stats.trees<=96,name+' has bounded supplied tree instances');
- assert(landscape.stats.sticks>0&&landscape.stats.sticks<=42,name+' has bounded raised debris');
- assert(landscape.stats.patches>0&&landscape.stats.patches<=14,name+' has forest material patches');
- assert(landscape.stats.draws<=110,'Spatial grouping bounds the submitted asset draw groups');
+ assert(landscape.stats.trees>0&&landscape.stats.trees<=192,name+' has bounded supplied tree instances');
+ if(name==='severograd'){assert.equal(landscape.stats.trees,192);assert.equal(landscape.stats.sticks,0);assert.equal(landscape.stats.patches,0);assert.equal(requested.length,1);assert(requested[0].endsWith('/hoa-woodland/trees.glb'),'Winter requests only the already supplied source trees');assert(landscape.stats.draws<=32);}
+ else{assert(landscape.stats.sticks>0&&landscape.stats.sticks<=60,name+' has bounded raised debris');assert(landscape.stats.patches>0&&landscape.stats.patches<=20,name+' has forest material patches');}
+ assert(landscape.stats.draws<=136,'Spatial grouping bounds the submitted asset draw groups');
  assert(landscape.stats.layoutVersion<=3,'Asynchronous assets are assembled in a bounded batch');
  assert.equal(living.trees.visible,false,'Loaded supplied trees replace the original tree set');
- if(name==='fort-halden')assert(landscape.stats.flowers>0&&landscape.stats.flowers<=48);
- else assert.equal(landscape.stats.flowers,0,'Coastal apron does not receive meadow flowers');
- for(const p of landscape.stats.placements){const surface=terrain.sampleFloor(p.x,p.z);assert([11,13].includes(surface?.layer),p.kind+' stays on natural ground');assert(Math.abs(surface.height-p.y)<.05,p.kind+' follows the real terrain height');}
+ if(name==='fort-halden')assert(landscape.stats.flowers>0&&landscape.stats.flowers<=120);
+ else assert.equal(landscape.stats.flowers,0,'Coastal and winter sites do not receive meadow flowers');
+ for(const p of landscape.stats.placements){const surface=terrain.sampleFloor(p.x,p.z);assert((name==='severograd'?[11,12,13]:[11,13]).includes(surface?.layer),p.kind+' stays on natural ground');assert(Math.abs(surface.height-p.y)<.05,p.kind+' follows the real terrain height');}
  let patchVertices=0;const matrices=[],buffers=[];
  landscape.group.traverse(o=>{
   if(!o.isMesh)return;
+  if(name==='severograd'){assert.equal(o.userData.authoredPart,'bark','Winter displays only source bark and branch geometry');assert([2775,276].includes(o.geometry.index.count/3),'Both winter silhouettes are the authored source meshes');}
   if(o.isInstancedMesh){matrices.push([o.instanceMatrix,o.instanceMatrix.version]);assert(Number.isFinite(o.boundingSphere.radius));}
   for(const a of Object.values(o.geometry.attributes))buffers.push([a,a.version]);
   if(o.userData.landscapeKind==='floor'){
@@ -85,9 +86,6 @@ for(const name of ['fort-halden','shiosaki']){
  for(const {url,resolve}of pending)resolve(await loadGLTF(url));await loading;await Promise.resolve();assert(!scene.children.includes(late.group));assert(living.trees.visible,'Late asset completions never hide the active fallback');
  living.dispose();terrain.dispose();base.dispose();
 }
-// Winter scenes keep their original cold-weather planting without downloading
-// green deciduous models or flowering meadow accents.
-const winter=createLandscapeAssets({scene:new T.Scene,loadGLTF:()=>{throw Error('Unexpected winter download');}});winter.setEnvironment({name:'severograd',base:{B:BASES.severograd},terrain:{},living:{}});assert.equal(await winter.loadAssets(),false);assert.equal(winter.stats.active,false);winter.dispose();
 material.dispose();
 console.log(JSON.stringify({scope:'Shipped GLB structure, real-base placement and lifecycle; image pixels and GPU output are not assessed',reports},null,2));
 console.log('PASS: source node names, batched loading, planted roots, pavement/water exclusion, coastal/winter selection, GPU-only wind buffers, quality budgets, late-load teardown and original-tree restoration.');

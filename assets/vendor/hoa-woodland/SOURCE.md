@@ -31,6 +31,8 @@ All geometry is in **metres, glTF Y-up**. Geometry is rooted at ground level; wi
 
 Children are named `BroadleafTree_Bark`, `BroadleafTree_Foliage`, `SlenderTree_Bark`, `SlenderTree_Foliage`, and `GrassClump_Grass`. Each has a `woodlandPart` extra (`bark`, `foliage`, or `grass`). Roots carry `metresPerUnit`, `rootGrounded`, and `nominalHeightMetres` extras. Exact local bounds, counts, hashes, and texture sizes are in `manifest.json`.
 
+For the winter planting at Severograd, the runtime selects the two authored `bark` parts and omits their leaf cards. These are the original trunks and branches from the supplied model, with their original bark materials; no replacement branch geometry is generated. The broad bark mesh is 9.206 m tall with 2,775 triangles, and the slender bark mesh is 7.277 m tall with 276 triangles. The shipped GLB remains unchanged. Existing base conifers are retained, while summer flowers and exposed forest-floor accents are omitted from this winter layer.
+
 Keep leaf and grass materials double-sided with **alpha mask cutoff 0.5**. Keep their depth writing and cutout shadows. Replacing them with opaque material exposes the rectangular cards; alpha blending is unnecessary. Bark is opaque. Base color maps are sRGB; normal/roughness maps are linear data. Tangents are supplied.
 
 ## Selection and conversion

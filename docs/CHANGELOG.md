@@ -1,5 +1,14 @@
 # Overhaul change log
 
+## 28 December 2026 — base aircraft, inspection and grounded lighting
+
+- Parked two full-size archive aircraft per operational base, using recorded operators and squadron rosters, with a clear central walking aisle.
+- Added nearby E/click inspection, an accessible aircraft popup and links to each vehicle's record and full model viewer.
+- Corrected displaced light points using the actual fixture geometry, tied halos/shafts to replacement building visibility and fixed nested point-light world positions.
+- Expanded supplied woodland/meadow planting with trunk collisions, canopy clearance and bounded draw/shadow budgets.
+- Implemented shuttle driving and optional service-vehicle placement. The visible bus, jeep, truck and new bush imports remain disabled pending the requested Sketchfab source ZIPs.
+- See [BASE_ACTIVITIES_UPDATE.md](BASE_ACTIVITIES_UPDATE.md) for the exact roster, controls, source-file status and verification limits.
+
 ## 28 December 2026 — recorded aircraft audio and exhaust
 
 - Rebuilt all 47 aircraft engine profiles from credited real recordings, with distinct source edits and no synthesized aircraft wail.

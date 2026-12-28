@@ -116,7 +116,7 @@ void main(){
 }`;
 
 export function createHorizonVolume({renderer,baseUniforms={},onFallback=()=>{}}){
- const bufferSize=new T.Vector2,clearColour=new T.Color,heatMatrix=new T.Matrix4,heatScale=new T.Vector3;
+ const bufferSize=new T.Vector2,clearColour=new T.Color,heatMatrix=new T.Matrix4,heatScale=new T.Vector3,lampWorld=new T.Vector3,lampDefaultColour=new T.Color('#ffc780');
  const colour=new T.WebGLRenderTarget(1,1,{type:T.HalfFloatType,depthBuffer:true,samples:2,minFilter:T.LinearFilter});
  colour.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
  colour.texture.name='Horizon HDR scene';colour.depthTexture.name='Horizon scene depth';
@@ -180,7 +180,9 @@ export function createHorizonVolume({renderer,baseUniforms={},onFallback=()=>{}}
   if(wind?.x!==undefined)U.wind.value.copy(wind);else if(baseUniforms.weatherWind)U.wind.value.copy(baseUniforms.weatherWind.value);
   U.staticShadow.value=baseUniforms.sh?.value||fallback;U.staticReady.value=baseUniforms.sh?.value?1:0;
   if(baseUniforms.shm)U.staticShadowMatrix.value.copy(baseUniforms.shm.value);
-  for(let i=0;i<4;i++){const l=lamps[i];if(l){const v=l.position||l;U.lampPosition.value[i].set(v.x,v.y,v.z,l.distance||l.range||20);U.lampColour.value[i].copy(l.color||l.colour||new T.Color('#ffc780')).multiplyScalar((l.intensity??1)*.18);}else{U.lampPosition.value[i].set(0,0,0,0);U.lampColour.value[i].set(0);}}
+  let lampCount=0;for(const l of lamps){if(!l||(l.intensity??1)<=0)continue;let visible=true;for(let parent=l;parent;parent=parent.parent)if(parent.visible===false){visible=false;break;}if(!visible)continue;
+   const v=l.getWorldPosition?l.getWorldPosition(lampWorld):l.position||l;if(![v.x,v.y,v.z].every(Number.isFinite))continue;U.lampPosition.value[lampCount].set(v.x,v.y,v.z,l.distance||l.range||20);U.lampColour.value[lampCount].copy(l.color||l.colour||lampDefaultColour).multiplyScalar((l.intensity??1)*.18);if(++lampCount===4)break;
+  }for(let i=lampCount;i<4;i++){U.lampPosition.value[i].set(0,0,0,0);U.lampColour.value[i].set(0);}
   const target=renderer.getRenderTarget(),face=renderer.getActiveCubeFace?.()||0,mip=renderer.getActiveMipmapLevel?.()||0,alpha=renderer.getClearAlpha(),auto=renderer.autoClear,previousHDR=baseUniforms.hdr?.value;renderer.getClearColor(clearColour);
   let failure=null;
   try{
