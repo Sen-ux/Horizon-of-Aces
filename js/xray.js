@@ -2,23 +2,45 @@
    Each vehicle has a small file of proposed internals (structure, ducts, engines, tanks, crew stations). It is fetched the first time
    X-ray is pressed. The skin then turns to glass from nose to tail. Weapons have no internals and stay sealed. */
 import * as T from './vendor/three.min.js';
-export const U={det:{value:null},ds:{value:2},dk:{value:1},xs:{value:1e9},xi:{value:new T.Matrix4},xl:{value:1}};
-/* extra grain, scratches and surface waviness that a texture stretched over a whole aircraft cannot hold */
+export const U={det:{value:null},detailReady:{value:0},ds:{value:2},dk:{value:1},xs:{value:1e9},xi:{value:new T.Matrix4},xl:{value:1}};
+/* Fine finish follows each mesh, including articulated and instanced parts.
+   A volume-equivalent scale restores normalized GLB coordinates without changing
+   with part rotation under a nonuniform vehicle refit. It is a deliberate scalar
+   approximation for stretched parts; it cannot make the grain swim as they turn.
+   Vehicle-space coordinates are used only by the X-ray cut. The existing grain
+   tile's red channel defines a very shallow height field; screen derivatives
+   turn that height into a view-space normal, with subpixel detail faded out. */
 export function surface(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOp,vOn;varying float vXz;uniform mat4 xi;').replace('#include <begin_vertex>',`#include <begin_vertex>
- {vec4 q=vec4(position,1.);vec3 qn=normal;
+ {vec4 q=vec4(position,1.);float metric=pow(max(abs(determinant(mat3(modelMatrix))),1e-12),1./3.);
  #ifdef USE_INSTANCING
- q=instanceMatrix*q;
+ q=instanceMatrix*q;metric*=pow(max(abs(determinant(mat3(instanceMatrix))),1e-12),1./3.);
  #endif
- vec4 localPoint=xi*modelMatrix*q;vOp=localPoint.xyz;vOn=normalize(transpose(inverse(mat3(xi*modelMatrix)))*qn);vXz=localPoint.z;}`);
- s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOp,vOn;varying float vXz;uniform sampler2D det;uniform float ds,dk,xs;uniform mat4 xi;vec3 dA,dN;')
+ vOp=position*metric;vOn=normalize(normal);vXz=(xi*modelMatrix*q).z;}`);
+ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vOp,vOn;varying float vXz;uniform sampler2D det;uniform float ds,dk,xs,detailReady;vec2 dA,grain,grainFade;')
  .replace('#include <map_fragment>',`#include <map_fragment>
  if(vXz>xs)discard;
- {vec3 an=pow(abs(normalize(vOn)),vec3(5.));an/=an.x+an.y+an.z;vec3 p=vOp*ds;vec3 a=texture2D(det,p.zy).rgb-.5,b=texture2D(det,p.zx+.37).rgb-.5,c=texture2D(det,p.yx+.71).rgb-.5;vec3 q=p*.137;vec3 e=(texture2D(det,q.zy).rgb-.5)*an.x+(texture2D(det,q.zx).rgb-.5)*an.y+(texture2D(det,q.yx).rgb-.5)*an.z;
- dA=vec3((a.r*an.x+b.r*an.y+c.r*an.z),e.r,0.);dN=(vec3(0.,a.b,a.g)*an.x+vec3(b.b,0.,b.g)*an.y+vec3(c.b,c.g,0.)*an.z)*.62+(vec3(0.,e.b,e.g))*.30;diffuseColor.rgb*=1.+dk*(dA.x*.28+dA.y*.16);}`)
- .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+dk*(dA.x*.20+dA.y*.14),.07,1.);')
- .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(normal+mat3(viewMatrix*inverse(xi))*dN*dk*.12);')};m.customProgramCacheKey=()=>'surf-physical-v2';return m}
-export function detail(t){if(U.det.value&&U.det.value!==t)U.det.value.dispose();t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;U.det.value=t}
+ {vec3 an=pow(abs(normalize(vOn)),vec3(5.));an/=max(an.x+an.y+an.z,.0001);vec3 p=vOp*ds,q=p*.137;
+ float fine=(texture2D(det,p.zy).r-.5)*an.x+(texture2D(det,p.zx+.37).r-.5)*an.y+(texture2D(det,p.yx+.71).r-.5)*an.z;
+ float coarse=(texture2D(det,q.zy).r-.5)*an.x+(texture2D(det,q.zx).r-.5)*an.y+(texture2D(det,q.yx).r-.5)*an.z;
+ float footprint=max(length(dFdx(p)),length(dFdy(p)))*float(textureSize(det,0).x);
+ grain=vec2(fine,coarse);grainFade=vec2(1.-smoothstep(1.,8.,footprint),1.-smoothstep(2.,10.,footprint*.137))*detailReady;dA=grain*grainFade;
+ diffuseColor.rgb*=1.+dk*(dA.x*.08+dA.y*.04);}`)
+ .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor+dk*(dA.x*.06+dA.y*.045),.07,1.);')
+ .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+ {vec2 heightScale=vec2(.00016,.00045)*grainFade*dk/max(ds*.5,.001);
+ vec2 dh=vec2(dot(dFdx(grain),heightScale),dot(dFdy(grain),heightScale));
+ vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition),rx=cross(dy,normal),ry=cross(normal,dx);
+ float determinant=dot(dx,rx)*faceDirection;
+ vec3 gradient=sign(determinant)*(dh.x*rx+dh.y*ry);
+ if(abs(determinant)>1e-12)normal=normalize(abs(determinant)*normal-gradient);}`)
+ .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
+ #ifdef USE_CLEARCOAT
+ // Rough rubber and exposed metal do not receive the paint's protective coat.
+ material.clearcoat*=(1.-smoothstep(.05,.55,metalnessFactor))*(1.-smoothstep(.60,.82,roughnessFactor));
+ material.clearcoatRoughness=clamp(max(material.clearcoatRoughness,roughnessFactor*.72),.15,.85);
+ #endif`)};m.customProgramCacheKey=()=>'surf-physical-v3-2k';return m}
+export function detail(t){if(U.det.value&&U.det.value!==t)U.det.value.dispose();t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;U.det.value=t;U.detailReady.value=1}
 /* the skin as glass: clear when seen square on, bright toward the edges, with a line of light where the change is passing */
 const shell=()=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{xs:U.xs,xi:U.xi,xl:U.xl},vertexShader:`varying vec3 n,v;varying float z;uniform mat4 xi;void main(){vec4 q=vec4(position,1.);vec3 m=normal;
  #ifdef USE_INSTANCING

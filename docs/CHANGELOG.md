@@ -1,5 +1,13 @@
 # Overhaul change log
 
+## 28 December 2026 — 2K model surfaces and radar opening
+
+- Standardised the viewer's model working textures to 2048 × 2048, including liveries, while preserving original texture files, UVs and markings.
+- Added physical service fasteners to suitable existing frames and access panels, with surface/clearance probes, parent-following transforms, distance budgets and safe X-ray/picking behaviour.
+- Refined the PBR shader with finish-dependent clearcoat, panel-aware coating normals, stable articulated/instanced microfinish and subpixel detail filtering.
+- Replaced the opening with a responsive atlas radar, phosphor acquisition sweep, replay tracks and compact archive status; retained fast completion, skip and reduced-motion support.
+- Added texture lifecycle and material regressions and verified shader compilation. See [MODEL_SURFACE_RADAR_UPDATE.md](MODEL_SURFACE_RADAR_UPDATE.md) for scope, validation and GPU-review limits.
+
 ## 28 December 2026 — rendering, atmosphere and accessible music
 
 - Replaced ordinary page-door transitions with short cancellable instrument scans; refined the dedicated hangar reveal and reduced-motion behaviour.

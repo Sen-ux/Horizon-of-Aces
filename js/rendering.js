@@ -52,15 +52,18 @@ void main(){vu=uv;vec3 p=position;vec2 q=(modelMatrix*vec4(p,1.)).xz;float fq=.6
  for(int i=0;i<6;i++){float s=float(i),an=.62+sin(s*2.399+.7)*(.55+.030*s);vec2 d=vec2(sin(an),cos(an));float sl=i<3?.030:.052,x=dot(d,q)*fq-time*sqrt(fq)*.95+s*1.7,w=exp(sin(x)-1.),dw=w*cos(x);hh+=(w-.47)*sl/fq;q-=d*dw*.42/fq;fq*=1.245;}
  vec4 world=modelMatrix*vec4(p,1.);world.y+=hh;wp=world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}`;
 
-/* Paint remains a dielectric. The supplied ORM map alone chooses exposed metal,
-   roughness and occlusion; the original camouflage, markings and UVs are kept. */
+/* Paint remains a dielectric. The supplied ORM map chooses exposed metal,
+   roughness and occlusion; the original camouflage, markings and UVs are kept.
+   The surface shader masks clearcoat by finish. Both base and coat normals follow
+   the actual panel relief so reflections do not float over a flat varnish layer. */
 export function paintMaterial(item,tx){
   const ground=item?.cls==='Ground',naval=item?.cls==='Naval';
-  const m=new T.MeshPhysicalMaterial({map:tx.base,normalMap:tx.nrm,roughnessMap:tx.orm,metalnessMap:tx.orm,aoMap:tx.orm,
+  const m=new T.MeshPhysicalMaterial({map:tx.base,normalMap:tx.nrm,clearcoatNormalMap:tx.nrm,roughnessMap:tx.orm,metalnessMap:tx.orm,aoMap:tx.orm,
     roughness:1,metalness:1,aoMapIntensity:.78,envMapIntensity:1,
     clearcoat:ground?.045:naval?.09:.16,clearcoatRoughness:ground?.55:naval?.42:.34,
     specularIntensity:1,ior:1.46,side:T.DoubleSide,shadowSide:T.BackSide});
   const n=ground?.80:naval?.68:.72;m.normalScale.set(n,n);
+  m.clearcoatNormalScale.set(n*.72,n*.72);
   m.userData.hoaPaint=true;return m;
 }
 export function setGlassQuality(material,level,seated=false){

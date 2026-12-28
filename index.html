@@ -12,15 +12,24 @@
 <link rel="stylesheet" href="css/site.css?v=20261228">
 <link rel="stylesheet" href="css/archive.css?v=20261228">
 <link rel="stylesheet" href="css/immersion.css?v=20261228-immersion">
+<link rel="stylesheet" href="css/radar.css?v=20261228-2k">
 <script>try{var p=JSON.parse(localStorage.getItem('hoa-prefs')||'{}');document.documentElement.dataset.motion=(p.motion&&p.motion!=='auto')?p.motion:(matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full');document.documentElement.dataset.text=p.text||'m';if(p.contrast)document.documentElement.dataset.contrast='high';if(sessionStorage.getItem('hoa-boot')||p.skipIntro||document.documentElement.dataset.motion==='calm')document.documentElement.dataset.boot='done'}catch(e){document.documentElement.dataset.motion='full'}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div id="boot" role="dialog" aria-label="Archive start-up">
+<div id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title" aria-describedby="boot-lines">
   <canvas id="boot-scope" aria-hidden="true"></canvas>
-  <div class="boot-text"><p id="boot-lines" aria-live="off"></p><h1 class="plate"><span>Horizon of Aces</span></h1></div>
-  <button id="boot-skip" type="button" class="btn ghost">Skip</button>
+  <div class="boot-head" aria-hidden="true"><span><i class="boot-signal"></i> FORT HALDEN / ARCHIVE LINK</span><span>THEATRE RECONSTRUCTION <b>01</b></span></div>
+  <div class="boot-text">
+    <p class="boot-kicker">THEATRE ARCHIVE / DAY ZERO</p>
+    <h1 id="boot-title" class="boot-title"><span>Horizon</span> <span>of Aces</span></h1>
+    <p class="boot-tagline">One sky. Divided nations.</p>
+    <p class="boot-date">DAY ZERO · 17 SEPTEMBER 2038</p>
+    <div class="boot-handshake"><p id="boot-lines" aria-live="off">Linking the Fort Halden archive</p><div class="boot-load" aria-hidden="true"><i></i></div><p class="boot-progress" aria-hidden="true"><span id="boot-phase">01 / 05</span><span id="boot-percent">000%</span></p></div>
+  </div>
+  <div class="boot-instrument" aria-hidden="true"><span class="boot-replay">REPLAY TRACKS / NON-LIVE</span><span>SCAN BEARING</span><strong id="boot-bearing">000°</strong><span>ORIENTATION</span><strong>NORTH UP</strong><span>DATASET</span><strong>DAY ZERO</strong></div>
+  <div class="boot-footer"><p id="boot-record-count">9 NATIONS / 237 PERSONNEL / 101 EQUIPMENT</p><button id="boot-skip" type="button" aria-label="Skip radar opening and enter the archive">Enter archive <kbd aria-hidden="true">ESC</kbd></button></div>
 </div>
 
 <div id="masthead">
@@ -84,7 +93,7 @@
 <script src="js/pages.js?v=20261228"></script>
 <script src="js/lore-ui.js?v=20261228"></script>
 <script src="js/player.js?v=20261228-immersion"></script>
-<script src="js/boot.js?v=20261228-immersion"></script>
-<script src="js/app.js?v=20261228-immersion"></script>
+<script src="js/boot.js?v=20261228-2k"></script>
+<script src="js/app.js?v=20261228-2k"></script>
 </body>
 </html>
