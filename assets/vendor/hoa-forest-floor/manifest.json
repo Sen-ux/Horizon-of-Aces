@@ -1,0 +1,372 @@
+{
+  "package": "HOA forest-floor working assets",
+  "preparedDate": "2026-12-28",
+  "license": "CC-BY-4.0",
+  "sources": [
+    {
+      "key": "forest",
+      "title": "Oak & Pine forest grounds vol 2.0 Teaser",
+      "author": "3dhdscan",
+      "authorUrl": "https://sketchfab.com/3dhdscan",
+      "modelUrl": "https://sketchfab.com/3d-models/oak-pine-forest-grounds-vol-20-teaser-1f35a238a61f45cbbca5e18834270a76",
+      "verificationUrl": "https://api.sketchfab.com/v3/models/1f35a238a61f45cbbca5e18834270a76",
+      "verifiedDate": "2026-12-28",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "apiEvidenceSha256": "3a213c83e8d8ed61ec2b4b642fca09e366e85cfe06b1b72bdbb835e7a2721e19",
+      "originalUpload": "oak-pine-forest-grounds-vol-20-teaser(1).zip",
+      "originalUploadBytes": 34803315,
+      "originalUploadSha256": "a4e3cbae0b354af2470c676c8aa99f9232454827fc5a17a232f902eda8fa19a4",
+      "sourceTriangles": 539600,
+      "sourceVertices": 270803
+    },
+    {
+      "key": "stick",
+      "title": "Lowpoly Sticks - Free Download",
+      "author": "Loïc Norgeot",
+      "authorUrl": "https://sketchfab.com/norgeotloic",
+      "modelUrl": "https://sketchfab.com/3d-models/lowpoly-sticks-free-download-ca6179af591c417fb4a124f605b6e63d",
+      "verificationUrl": "https://api.sketchfab.com/v3/models/ca6179af591c417fb4a124f605b6e63d",
+      "verifiedDate": "2026-12-28",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "apiEvidenceSha256": "7bcdc7297421721f84d6722fc3687c8007e3f8f4ac7333bfed37b273c660303a",
+      "originalUpload": "lowpoly-sticks-free-download.zip",
+      "originalUploadBytes": 3949834,
+      "originalUploadSha256": "1d1e63dd73ce1f993f34b6c5a537687b07fa08997f05f526dc3ffd2705aaf1e1",
+      "sourceTriangles": 3000,
+      "sourceVertices": 1540
+    }
+  ],
+  "coordinateSystem": {
+    "up": "+Y",
+    "groundPlane": "XZ",
+    "lengthUnit": "metre",
+    "pivot": "horizontal bounding-box centre and lowest point",
+    "stickLengthAxis": "Z",
+    "scaleCaveat": "Working dimensions are deliberately authored: source FBX world coordinates multiplied by 0.6, not surveyed real-world measurements."
+  },
+  "material": {
+    "name": "oak-pine-forest-floor",
+    "source": "forest",
+    "sourceResolution": [
+      4096,
+      4096
+    ],
+    "files": [
+      {
+        "file": "material/2048/base.webp",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 2101632,
+        "sha256": "901d6890c440358b251f6f0a689a76314ad0f84e4aa7783f6e08a04cc7530d27",
+        "colorSpace": "sRGB",
+        "lossless": false
+      },
+      {
+        "file": "material/2048/normal.webp",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 7683158,
+        "sha256": "e56af62efaf1320db93a20a8bb0f09cca558cfda43b1c65cb9e06d8db06dec82",
+        "colorSpace": "linear",
+        "lossless": true
+      },
+      {
+        "file": "material/2048/orm.webp",
+        "width": 2048,
+        "height": 2048,
+        "bytes": 5706934,
+        "sha256": "fdb5a4cec8da43d9c9b4a9c838a79b90c0793e9a920a9027ccfce9a915a5bab6",
+        "colorSpace": "linear",
+        "lossless": true
+      },
+      {
+        "file": "material/1024/base.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 604244,
+        "sha256": "e9aae945ae5b0634fa7e9b261246f51c601dd4d9a7df49c1d3e145cb588db682",
+        "colorSpace": "sRGB",
+        "lossless": false
+      },
+      {
+        "file": "material/1024/normal.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 2219508,
+        "sha256": "74bbe8a7a5208bea6e8a7be1fe68aa467aae75b59eb7f0134b58d34e38fa89b4",
+        "colorSpace": "linear",
+        "lossless": true
+      },
+      {
+        "file": "material/1024/orm.webp",
+        "width": 1024,
+        "height": 1024,
+        "bytes": 1532032,
+        "sha256": "f14c6ee4883916eab8bda9ced040ad26fa3f97cd2ab2f7a71391639391e090e2",
+        "colorSpace": "linear",
+        "lossless": true
+      },
+      {
+        "file": "material/512/base.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 148348,
+        "sha256": "ed9be0ed9b96dc098d77954ba72f6f2c0bb4cde0085177f560fdb93729dd1a03",
+        "colorSpace": "sRGB",
+        "lossless": false
+      },
+      {
+        "file": "material/512/normal.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 581422,
+        "sha256": "119580da5fde3054de6fbc59438e2f65171e7e1145ac9bd74064d697f798c1ad",
+        "colorSpace": "linear",
+        "lossless": true
+      },
+      {
+        "file": "material/512/orm.webp",
+        "width": 512,
+        "height": 512,
+        "bytes": 404814,
+        "sha256": "bf64e86db48170aacea3ac274831dc3bd183aef2b7257cea80ad0c3eb23b2e5b",
+        "colorSpace": "linear",
+        "lossless": true
+      }
+    ],
+    "channels": {
+      "base": "sRGB RGB base colour",
+      "normal": "linear RGB tangent-space +Y / OpenGL normal",
+      "orm": "linear R ambient occlusion, G roughness, B metallic"
+    },
+    "modifications": [
+      "Downsampled source maps to 2048, 1024 and 512 pixels. Base colour resampled in linear light, then re-encoded sRGB.",
+      "Normal vectors resampled in linear space and renormalized; green channel flipped from source -Y to +Y. Source normal/height gradient correlation at blur 4: R -0.8582, G -0.8708.",
+      "AO, roughness and metallic packed without channel substitution into ORM; source metallic is zero.",
+      "Base WebP quality 90; normal and ORM use lossless WebP encoding. No presentation mesh or source sphere included."
+    ],
+    "usage": {
+      "normalScale": [
+        1,
+        1
+      ],
+      "recommendedUvTileMeters": 2.5,
+      "tileScaleIsArtDirection": true,
+      "recommendedDefaultResolution": 512,
+      "closeDetailResolution": 1024,
+      "maximumWorkingResolution": 2048,
+      "terrainConformingGeometryRequired": true
+    }
+  },
+  "sticks": [
+    {
+      "file": "sticks/stick-06.glb",
+      "sourceObject": "stick06_lod4",
+      "description": "forked branch",
+      "sourceWorldScale": 0.6,
+      "sizeMeters": [
+        0.5652191638946533,
+        0.22536124289035797,
+        0.9209772348403931
+      ],
+      "boundsMin": [
+        -0.28260958194732666,
+        0.0,
+        -0.46048858761787415
+      ],
+      "boundsMax": [
+        0.28260961174964905,
+        0.22536124289035797,
+        0.4604886472225189
+      ],
+      "triangles": 150,
+      "sourceVertices": 77,
+      "sourceUvs": "preserved",
+      "textureSize": [
+        256,
+        256
+      ],
+      "materialCount": 1,
+      "primitiveCount": 1,
+      "bytes": 61768,
+      "sha256": "96d84a2ba1878fb9a61f6ba5e3ec457cfb4a95651ce602f6aab5fdcd79e54970",
+      "vertices": 159,
+      "embeddedTextureBytesPreserved": true,
+      "extensionsUsed": [],
+      "validation": "GLB structure, indices, finite geometry, unit normals/tangents, orthogonal tangent basis, bottom pivot, 256px source images verified"
+    },
+    {
+      "file": "sticks/stick-11.glb",
+      "sourceObject": "stick11_lod4",
+      "description": "bent mottled branch",
+      "sourceWorldScale": 0.6,
+      "sizeMeters": [
+        0.15134747326374054,
+        0.11578560620546341,
+        0.9116330146789551
+      ],
+      "boundsMin": [
+        -0.07567373663187027,
+        0.0,
+        -0.45581647753715515
+      ],
+      "boundsMax": [
+        0.07567373663187027,
+        0.11578560620546341,
+        0.45581650733947754
+      ],
+      "triangles": 150,
+      "sourceVertices": 77,
+      "sourceUvs": "preserved",
+      "textureSize": [
+        256,
+        256
+      ],
+      "materialCount": 1,
+      "primitiveCount": 1,
+      "bytes": 59132,
+      "sha256": "51d940addaae9e483c05b3abb004bc28e9a1801f49b64c72735384e5c22cdea1",
+      "vertices": 167,
+      "embeddedTextureBytesPreserved": true,
+      "extensionsUsed": [],
+      "validation": "GLB structure, indices, finite geometry, unit normals/tangents, orthogonal tangent basis, bottom pivot, 256px source images verified"
+    },
+    {
+      "file": "sticks/stick-12.glb",
+      "sourceObject": "stick12_lod4",
+      "description": "dark long branch",
+      "sourceWorldScale": 0.6,
+      "sizeMeters": [
+        0.13262894749641418,
+        0.08747570961713791,
+        0.9243377447128296
+      ],
+      "boundsMin": [
+        -0.06631443649530411,
+        0.0,
+        -0.4621688425540924
+      ],
+      "boundsMax": [
+        0.06631451100111008,
+        0.08747570961713791,
+        0.4621688723564148
+      ],
+      "triangles": 150,
+      "sourceVertices": 77,
+      "sourceUvs": "preserved",
+      "textureSize": [
+        256,
+        256
+      ],
+      "materialCount": 1,
+      "primitiveCount": 1,
+      "bytes": 51340,
+      "sha256": "a04ca5d9d74ba0f65d9dc5a83cf2f4cd5431554c68d33aa7bc66e742b45307f0",
+      "vertices": 159,
+      "embeddedTextureBytesPreserved": true,
+      "extensionsUsed": [],
+      "validation": "GLB structure, indices, finite geometry, unit normals/tangents, orthogonal tangent basis, bottom pivot, 256px source images verified"
+    },
+    {
+      "file": "sticks/stick-16.glb",
+      "sourceObject": "stick16_lod4",
+      "description": "slender pale stick",
+      "sourceWorldScale": 0.6,
+      "sizeMeters": [
+        0.07208247482776642,
+        0.0678660124540329,
+        0.563852071762085
+      ],
+      "boundsMin": [
+        -0.03604130819439888,
+        0.0,
+        -0.2819260358810425
+      ],
+      "boundsMax": [
+        0.03604116663336754,
+        0.0678660124540329,
+        0.28192606568336487
+      ],
+      "triangles": 150,
+      "sourceVertices": 77,
+      "sourceUvs": "preserved",
+      "textureSize": [
+        256,
+        256
+      ],
+      "materialCount": 1,
+      "primitiveCount": 1,
+      "bytes": 55404,
+      "sha256": "562828a333431030b483a5df1ecd5602ee0b6961faeaa95bb641e37ec9415632",
+      "vertices": 166,
+      "embeddedTextureBytesPreserved": true,
+      "extensionsUsed": [],
+      "validation": "GLB structure, indices, finite geometry, unit normals/tangents, orthogonal tangent basis, bottom pivot, 256px source images verified"
+    },
+    {
+      "file": "sticks/stick-17.glb",
+      "sourceObject": "stick17_lod4",
+      "description": "brown side branch",
+      "sourceWorldScale": 0.6,
+      "sizeMeters": [
+        0.25499945878982544,
+        0.11706111580133438,
+        0.8400113582611084
+      ],
+      "boundsMin": [
+        -0.12749972939491272,
+        0.0,
+        -0.4200056493282318
+      ],
+      "boundsMax": [
+        0.12749972939491272,
+        0.11706111580133438,
+        0.4200057089328766
+      ],
+      "triangles": 150,
+      "sourceVertices": 77,
+      "sourceUvs": "preserved",
+      "textureSize": [
+        256,
+        256
+      ],
+      "materialCount": 1,
+      "primitiveCount": 1,
+      "bytes": 53532,
+      "sha256": "d67f8cef586cebd0c8fe1af8f077e6a258a1a0d0982a2eb3be4096104d305f97",
+      "vertices": 162,
+      "embeddedTextureBytesPreserved": true,
+      "extensionsUsed": [],
+      "validation": "GLB structure, indices, finite geometry, unit normals/tangents, orthogonal tangent basis, bottom pivot, 256px source images verified"
+    }
+  ],
+  "stickModifications": [
+    "Selected five of the 20 source LOD4 meshes; each retains all 150 source triangles and source UVs.",
+    "Baked source transforms and uniform 0.6 working scale, bottom-centred each pivot and converted to Y-up glTF.",
+    "Preserved the original embedded 256x256 JPEG albedo and normal images byte-for-byte, including their source normal orientation.",
+    "Assigned nonmetallic standard PBR material with authored roughness 0.92. Exported normals and tangent basis."
+  ],
+  "suggestedUnbenchmarkedBudgets": {
+    "desktopInstances": 120,
+    "mobileInstances": 32,
+    "trianglesPerInstance": 150,
+    "instancedDrawCallsForAllVariants": 5,
+    "notes": "Starting art/performance budget only. Cull distant debris, keep it off pavement and access paths, and batch instances per variant. No runtime FPS measurement is implied."
+  },
+  "totals": {
+    "stickFiles": 5,
+    "stickBytes": 281176,
+    "trianglesOneOfEach": 750,
+    "textureBytesByResolution": {
+      "2048": 15491724,
+      "1024": 4355784,
+      "512": 1134584
+    }
+  },
+  "validation": {
+    "status": "PASS",
+    "notes": "All five GLBs and all nine texture files structurally checked. Original files retained outside repository. Source presentation sphere and 500,000-triangle flat plane excluded."
+  }
+}

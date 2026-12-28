@@ -105,13 +105,15 @@ side.addEventListener('close',()=>{side.style.width='';side.oninput=null});
 function random(k){const a=k==='file'?HOA.people.map(p=>'file-'+p.id):[...HOA.people.map(p=>'file-'+p.id),...HOA.equipment.map(e=>'equip-'+e.id),...HOA.nations.map(n=>'nation-'+n.id),...HOA.companies.map(n=>'company-'+n.id)];location.hash=a[Math.floor(Math.random()*a.length)]}
 /* Hangar: modal focus stays inside the view, while native part dialogs retain their own focus. */
 let hangar=null,hgTry=0,hgLoad=null,hgEpoch=0,hgSession=null,nextHangarOpener=null;
-function noHangar(id,why){
+function noHangar(id,why,kind='inspect'){
   const h=$('#hangar');
-  h.innerHTML=`<div class="hg-l fail"><img src="${eqImg(id)}" alt="${esc(label(E[id]))}, artwork"><div><h2>The 3D view did not open</h2><p>${why}</p><p class="row"><button type="button" class="btn" data-again>Try again</button><a class="btn ghost" href="#equip-${id}">Back to the record</a></p></div></div>`;
-  $('[data-again]',h).onclick=()=>{if(!hangar)hgTry++;openHangar(id);};$('[data-again]',h).focus();
+  const tour=kind==='tour',name=tour?BT[id].name:label(E[id]);
+  h.innerHTML=`<div class="hg-l fail"><img src="${tour?baseImg(BT[id].siteId):eqImg(id)}" alt="${esc(name)}, artwork"><div><h2>The 3D view did not open</h2><p>${why}</p><p class="row"><button type="button" class="btn" data-again>Try again</button><a class="btn ghost" href="#${tour?'base':'equip'}-${id}">Back to the record</a></p></div></div>`;
+  $('[data-again]',h).onclick=()=>{if(!hangar)hgTry++;openHangar(id,kind);};$('[data-again]',h).focus();
 }
-async function openHangar(id){
-  const h=$('#hangar'),epoch=++hgEpoch,mine=()=>epoch===hgEpoch&&!h.hidden&&location.hash==='#inspect-'+id;
+async function openHangar(id,kind='inspect'){
+  const tour=kind==='tour',name=tour?BT[id].name:label(E[id]);
+  const h=$('#hangar'),epoch=++hgEpoch,mine=()=>epoch===hgEpoch&&!h.hidden&&location.hash==='#'+kind+'-'+id;
   Eng.stop();Fx.stop();
   if(h.hidden){
     const active=nextHangarOpener||document.activeElement;nextHangarOpener=null;
@@ -122,19 +124,19 @@ async function openHangar(id){
     hgSession.background.forEach(({el})=>{el.inert=true;});
     document.body.style.overflow='hidden';
   }
-  h.setAttribute('aria-label','Inspect '+label(E[id])+' in 3D');
-  document.title='Inspecting '+label(E[id])+' | Horizon of Aces';
+  h.setAttribute('aria-label',tour?'Walk through '+name:'Inspect '+name+' in 3D');
+  document.title=(tour?'Exploring ':'Inspecting ')+name+' | Horizon of Aces';
   if(!hangar){
-    h.innerHTML=Doors.html(E[id].model?.env);$('.hg-l i',h)?.style.setProperty('--p','8%');
+    h.innerHTML=Doors.html(tour?'base':E[id].model?.env);$('.hg-l i',h)?.style.setProperty('--p','8%');
     try{
-      hgLoad=hgLoad||import(new URL('js/viewer.js?v=20261228-perimeter'+(hgTry?'&try='+hgTry:''),document.baseURI).href);
+      hgLoad=hgLoad||import(new URL('js/viewer.js?v=20261228-field-audio'+(hgTry?'&try='+hgTry:''),document.baseURI).href);
       hangar=await hgLoad;
-    }catch(e){hgLoad=null;console.error(e);if(mine())noHangar(id,'The viewer could not be loaded. Check the connection and try again.');return;}
+    }catch(e){hgLoad=null;console.error(e);if(mine())noHangar(id,'The viewer could not be loaded. Check the connection and try again.',kind);return;}
   }
-  if(mine())try{await hangar.open(h,E[id]);}catch(e){console.error('hangar',e);if(mine())noHangar(id,'This browser could not start its 3D graphics. The record and artwork still work.');}
+  if(mine())try{if(tour)await hangar.openBase(h,id);else await hangar.open(h,E[id]);}catch(e){console.error('hangar',e);if(mine())noHangar(id,'This browser could not start its 3D graphics. The record and artwork still work.',kind);}
 }
 window.toList=toList;
-window.leaveHangar=()=>{let l=lastPage.slice(1);if(l.startsWith('equip-')&&location.hash.startsWith('#inspect-'))l='equip-'+location.hash.slice(9);location.hash=l&&!l.startsWith('inspect')&&!l.startsWith('file')?l:'armaments';};
+window.leaveHangar=()=>{if(location.hash.startsWith('#tour-')){location.hash='base-'+location.hash.slice(6);return;}let l=lastPage.slice(1);if(l.startsWith('equip-')&&location.hash.startsWith('#inspect-'))l='equip-'+location.hash.slice(9);location.hash=l&&!l.startsWith('inspect')&&!l.startsWith('tour')&&!l.startsWith('file')?l:'armaments';};
 function closeHangar(){
   document.title=window.pageTitle||document.title;
   const h=$('#hangar');if(h.hidden)return;
@@ -165,7 +167,7 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&(a===last||a===h||!h.contains(a))){e.preventDefault();first.focus();}
 },true);
 /* delegated clicks */
-document.addEventListener('click',e=>{const c=s=>e.target.closest(s);const inspect=c('[data-inspect],a[href^="#inspect-"]');if(inspect&&$('#hangar').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)nextHangarOpener=inspect;let b;if(b=c('[data-pin]')){e.preventDefault();togglePin(b.dataset.pin)}else if(b=c('[data-cmp]')){e.preventDefault();toggleCmp(b.dataset.cmp)}else if(b=c('[data-cancel-hangar]')){e.preventDefault();window.leaveHangar();}else if(b=c('[data-inspect]'))location.hash='inspect-'+b.dataset.inspect;else if(b=c('[data-zoom]'))openLight(b.dataset.zoom,b.dataset.alt);else if(b=c('[data-copy]'))copyLink(b.dataset.copy);else if(b=c('[data-random]'))random(b.dataset.random)});
+document.addEventListener('click',e=>{const c=s=>e.target.closest(s);const inspect=c('[data-inspect],a[href^="#inspect-"],a[href^="#tour-"]');if(inspect&&$('#hangar').hidden&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)nextHangarOpener=inspect;let b;if(b=c('[data-pin]')){e.preventDefault();togglePin(b.dataset.pin)}else if(b=c('[data-cmp]')){e.preventDefault();toggleCmp(b.dataset.cmp)}else if(b=c('[data-cancel-hangar]')){e.preventDefault();window.leaveHangar();}else if(b=c('[data-inspect]'))location.hash='inspect-'+b.dataset.inspect;else if(b=c('[data-zoom]'))openLight(b.dataset.zoom,b.dataset.alt);else if(b=c('[data-copy]'))copyLink(b.dataset.copy);else if(b=c('[data-random]'))random(b.dataset.random)});
 /* Mobile navigation and keyboard shortcuts. */
 const nav=$('#nav'),menuButton=$('#b-menu');
 function closeMenu(restore=false){
@@ -201,7 +203,7 @@ document.addEventListener('keydown',e=>{
   else if((k==='b'||k==='B')&&here.startsWith('equip-'))toList(here.slice(6));
   else if((k==='ArrowLeft'||k==='ArrowRight')&&here.startsWith('equip-')){e.preventDefault();location.hash='equip-'+equipNear(here.slice(6))[k==='ArrowLeft'?0:1].id;}
   else if(k===' '&&Deck.open&&(document.activeElement===document.body||document.activeElement===$('#main'))){e.preventDefault();Deck.toggle();}
-  else if(/^[1-8]$/.test(k)){const page=Object.keys(TITLES)[Number(k)-1];if(page)location.hash=page;}
+  else if(/^[1-9]$/.test(k)){const page=Object.keys(TITLES)[Number(k)-1];if(page)location.hash=page;}
 });
 /* a picture that does not arrive is replaced by a marked plate of the same shape, and its description stays */
 const NOPIC='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#28323a"/><path d="M0 0L320 180M320 0L0 180" stroke="#3a4650" stroke-width="2"/><rect x="74" y="72" width="172" height="36" fill="#28323a"/><text x="160" y="96" fill="#a9b7bf" font-family="sans-serif" font-size="15" text-anchor="middle">Picture not available</text></svg>');

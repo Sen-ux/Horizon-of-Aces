@@ -1,5 +1,28 @@
 # Overhaul change log
 
+## 28 December 2026 — recorded aircraft audio and exhaust
+
+- Rebuilt all 47 aircraft engine profiles from credited real recordings, with distinct source edits and no synthesized aircraft wail.
+- Added 11 recorded cannon preview families, complete current catalogue mappings and explicit adaptation/source credits.
+- Connected all 30 aircraft gun mounts by model metadata; AH-64 retains its chin-gun Turn action and adds a separate Fire preview with a mount-following muzzle effect.
+- Corrected pending audio cancellation, scene-switch callbacks, hidden-tab behavior, cached asset revisions and audio-node cleanup.
+- Kept cockpit access steps in place through canopy opening/closing and lighting changes.
+- Added nozzle-aligned afterburner flames and depth-aware heat refraction through the existing HDR resolve; preserved dry-engine capability and reduced-motion behavior.
+- Connected supplied trees, meadow accents, sticks and forest-floor textures to the viewer with batched loading, placement checks, GPU wind and deterministic cleanup.
+- Verified the actual model nozzle metadata, shader compilation, foreground-safe refraction, asset placement and controller lifecycles. Hardware-browser visual performance and subjective listening remain device acceptance checks.
+- Verified and corrected the supplied woodland/meadow licence metadata and file receipts; pinned gun-source checksums prevent accidental rebuilding from substituted recordings.
+- See [AIRCRAFT_EFFECTS_UPDATE.md](AIRCRAFT_EFFECTS_UPDATE.md), [AUDIO_CREDITS.md](AUDIO_CREDITS.md) and [LIVING_BASES_UPDATE.md](LIVING_BASES_UPDATE.md).
+
+## 28 December 2026 — living bases, walkthroughs and survey tools
+
+- Added the searchable Bases catalogue, ten locations, twelve walking scenes, grounded first-person controls and touch movement.
+- Enlarged security fencing to 3.85 m with an angled barbed-wire crown, a 32 m compound margin and a 60 m runway keep-out.
+- Added dimensional grass blades, connected outer terrain, shared wind for grass/flags/windsocks/trees, weighted hanging props, profile-specific service structures and additional trees.
+- Added a bounded HDR volumetric atmosphere compositor, dynamic shadowed scattering and daylight/dusk/night controls over the existing WebGL 2 backend.
+- Added CAD-style orthographic views, edges, grids and surface measurements, plus an optional, clearly labelled illustrative 3D airflow worker.
+- Checked real-layout walking and gate access, numerical airflow, camera/material/worker ownership, shader compilation, HDR/depth-shadow compatibility and rendering fallback.
+- See [LIVING_BASES_UPDATE.md](LIVING_BASES_UPDATE.md) for controls, asset status, validation and the limits of CAD/CFD and available browser GPU review.
+
 ## 28 December 2026 — terrain, architecture and GPU rendering
 
 - Added source-aligned terrain relief, GPU wind grass, licensed grass accents and boulders, and distinct service stations for each base profile.

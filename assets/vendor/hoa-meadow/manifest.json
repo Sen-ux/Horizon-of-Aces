@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "collection": "HOA meadow accents",
+  "source": {
+    "title": "Low poly trees, flowers and grass",
+    "author": "MMC Works (@mmcworks)",
+    "url": "https://sketchfab.com/3d-models/low-poly-trees-flowers-and-grass-442904f26b87407d98871b50b49c4169",
+    "licenseLabel": "CC Attribution",
+    "licenseVersionVerified": true,
+    "sourceNotice": "NoAI",
+    "archive": "low-poly-trees-flowers-and-grass(1).zip",
+    "archiveSha256": "6c90a9c22ba95ddc1a838bdf86ba2c53b025bd798324795393711dd7e2f535c3",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseVerificationUrl": "https://api.sketchfab.com/v3/models/442904f26b87407d98871b50b49c4169",
+    "licenseVerifiedDate": "2026-12-28"
+  },
+  "coordinateSystem": "glTF Y-up",
+  "metresPerUnit": 1,
+  "files": [
+    {
+      "file": "meadow-grass-clump.glb",
+      "bytes": 836216,
+      "sha256": "a1187b51360c89c0fefa794fba2c963b2a0ca5865b4437ca74003cb2d2b6e22b",
+      "rootNames": [
+        "meadow-grass-clump"
+      ],
+      "role": "layered grass accent; crossed alpha cards",
+      "sourceObject": "grass-bushes-02",
+      "triangles": 14,
+      "primitives": 1,
+      "materials": 1,
+      "heightMetres": 0.4,
+      "bounds": [
+        [
+          -0.15728068351745605,
+          0,
+          -0.13524487614631653
+        ],
+        [
+          0.1508258581161499,
+          0.4000000059604645,
+          0.11362459510564804
+        ]
+      ],
+      "images": [
+        {
+          "name": "grass-cartoon-normal-02.png",
+          "dimensions": [
+            512,
+            491
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "name": "grass-cartoon-diffuse-02.png",
+          "dimensions": [
+            905,
+            867
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ],
+      "windAttribute": "_WIND",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.45
+    },
+    {
+      "file": "meadow-daisy-cluster.glb",
+      "bytes": 927200,
+      "sha256": "343292d09c3a2355deaffba0b4717c879c7c4f276518400076f66a2646b57c10",
+      "rootNames": [
+        "meadow-daisy-cluster"
+      ],
+      "role": "sparse meadow flower accent; alpha-card cluster",
+      "sourceObject": "daisy-flower-diffuse-01",
+      "triangles": 18,
+      "primitives": 2,
+      "materials": 2,
+      "heightMetres": 0.38,
+      "bounds": [
+        [
+          -0.10049131512641907,
+          0,
+          -0.10881781578063965
+        ],
+        [
+          0.0768463984131813,
+          0.3799999952316284,
+          0.08067724108695984
+        ]
+      ],
+      "images": [
+        {
+          "name": "daisy-flower-diffuse.png",
+          "dimensions": [
+            562,
+            569
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "name": "daisy-stem-normal.png",
+          "dimensions": [
+            512,
+            461
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "name": "daisy-stem-diffuse.png",
+          "dimensions": [
+            550,
+            495
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ],
+      "windAttribute": "_WIND",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.45
+    },
+    {
+      "file": "meadow-daffodil-yellow.glb",
+      "bytes": 1052080,
+      "sha256": "5ea1776099285782d7b9140d6d6db2ac6516f1c7bda6b77a63a7efee9d3d7e08",
+      "rootNames": [
+        "meadow-daffodil-yellow"
+      ],
+      "role": "sparse flowering verge accent; alpha foliage and flower geometry",
+      "sourceObject": "daffodil-flower-01",
+      "triangles": 26,
+      "primitives": 2,
+      "materials": 2,
+      "heightMetres": 0.44,
+      "bounds": [
+        [
+          -0.17661604285240173,
+          0,
+          -0.038960833102464676
+        ],
+        [
+          0.17661604285240173,
+          0.4399999678134918,
+          0.041623737663030624
+        ]
+      ],
+      "images": [
+        {
+          "name": "daffodil-stem-01-normal.png",
+          "dimensions": [
+            438,
+            512
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "name": "daffodil-stem-01-diffuse.png",
+          "dimensions": [
+            877,
+            1024
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        },
+        {
+          "name": "daffodil-flower-yellow.png",
+          "dimensions": [
+            342,
+            339
+          ],
+          "alphaRange": [
+            0,
+            255
+          ]
+        }
+      ],
+      "windAttribute": "_WIND",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.45
+    }
+  ],
+  "selectionNote": "Flowers are the primary accents. The optional grass model consists of crossed alpha-cutout cards and is not a solid-blade replacement."
+}

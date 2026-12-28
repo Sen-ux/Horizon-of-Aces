@@ -27,8 +27,11 @@ export class HorizonEngine {
   setQuality(level){
     this.level=clamp(level);this.nextFrame=0;
     if(this.renderer)this.renderer.transmissionResolutionScale=this.policy.transmission;
+    this.pipeline?.setQuality?.(this.level);
     this.invalidate();
   }
+  attachPipeline(pipeline){if(this.pipeline&&this.pipeline!==pipeline)this.pipeline.dispose();this.pipeline=pipeline;pipeline?.setQuality?.(this.level);return pipeline;}
+  render(scene,camera,options){if(this.pipeline)this.pipeline.render(scene,camera,options);else this.renderer.render(scene,camera);}
   invalidate(...names){for(const name of names.length?names:Object.keys(this.passes)){const p=this.passes[name];if(p)p.dirty=true;}}
   reset(){
     this.nextFrame=0;this.lastRAF=0;this.lastFrame=0;this.frameCount=0;this.workTotal=0;this.intervalTotal=0;this.intervalCount=0;
@@ -103,12 +106,12 @@ export class HorizonEngine {
     if(this.query){try{this.gl.endQuery(this.timer.TIME_ELAPSED_EXT);}catch{}this.gl?.deleteQuery?.(this.query);this.query=null;}
     for(const q of this.pendingQueries)this.gl?.deleteQuery?.(q);this.pendingQueries.length=0;
   }
-  snapshot(){return {...this.stats,idle:this.idle,frames:this.frames,skipped:this.skipped,passes:{...this.passCounts},gpuTimer:!!this.timer};}
+  snapshot(){return {...this.stats,idle:this.idle,frames:this.frames,skipped:this.skipped,passes:{...this.passCounts},atmosphere:this.pipeline?.stats?{...this.pipeline.stats}:null,gpuTimer:!!this.timer};}
   label(){
     const s=this.stats,tri=s.triangles>=1e6?(s.triangles/1e6).toFixed(2)+'m':Math.round(s.triangles/1000)+'k';
     return `WebGL 2 · ${this.idle?'Idle':s.fps?Math.round(s.fps)+' fps':'Measuring'} · CPU ${s.cpuMs.toFixed(1)} ms · GPU ${s.gpuMs===null?'timing unavailable':s.gpuMs.toFixed(1)+' ms'} · ${s.drawCalls} draws · ${tri} triangles`;
   }
-  dispose(){if(this.disposed)return;this.disposed=true;this.clearQueries();if(this.renderer?.info)this.renderer.info.autoReset=true;}
+  dispose(){if(this.disposed)return;this.disposed=true;this.clearQueries();this.pipeline?.dispose();this.pipeline=null;if(this.renderer?.info)this.renderer.info.autoReset=true;}
 }
 
 /* One immutable geometry/material can be drawn in several spatial batches.

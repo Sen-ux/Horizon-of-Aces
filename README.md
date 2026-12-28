@@ -1,6 +1,6 @@
 # Horizon of Aces
 
-A static world archive for the Horizon of Aces setting. The website combines a theatre atlas, national and company profiles, 237 personnel files, 101 equipment records, interactive vehicle inspection, and an expanded historical collection.
+A static world archive for the Horizon of Aces setting. The website combines a theatre atlas, national and company profiles, 237 personnel files, 101 equipment records, interactive vehicle inspection, walkable base environments, and an expanded historical collection.
 
 **Website:** https://sen-ux.github.io/Horizon-of-Aces/
 
@@ -21,13 +21,30 @@ node tools/rendering-check.mjs
 node tools/texture-check.mjs
 node tools/performance-check.mjs
 node tools/perimeter-check.mjs
+node tools/base-tour-check.mjs
+node tools/base-tour-layout-check.mjs
+node tools/living-airfield-check.mjs
+node tools/landscape-assets-check.mjs
+node tools/airfield-support-check.mjs
+node tools/exhaust-check.mjs
+node tools/engine-audio-check.mjs
+node tools/gun-audio-check.mjs
+node tools/viewer-engine-state-check.mjs
+node tools/engineering-check.mjs
+node tools/airflow-check.mjs
+node tools/horizon-volume-check.mjs
 ```
 
 The first command checks the source registers, references, historical chapters, personnel dossier coverage, scripts, styles, music and model assets. The second examines the existing model geometry. Geometry checks do not replace viewing a model and testing its moving parts in a WebGL-capable browser.
 
+The DOM-based gun-control regression is `node tools/viewer-gun-state-check.mjs`.
+It uses the actual packed aircraft models and needs jsdom 26.1.0. Set
+`HOA_JSDOM_MODULE` to its absolute `lib/api.js` path when jsdom is installed
+outside this repository, as with the other DOM checks documented below.
+
 The deployed site is served from this repository through GitHub Pages. Preserve `.nojekyll` and relative asset paths. After publishing changes, verify the live page and the Pages deployment; a successful commit alone does not establish that a new deployment is visible yet.
 
-The latest terrain, sourced assets and GPU rendering notes are in [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md). Earlier rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
+The combined release and verification summary is in [docs/CONTINUATION_RELEASE.md](docs/CONTINUATION_RELEASE.md). Aircraft audio, canopy access steps and exhaust are covered in [docs/AIRCRAFT_EFFECTS_UPDATE.md](docs/AIRCRAFT_EFFECTS_UPDATE.md). The latest walking, wind, volumetric rendering and survey tools are documented in [docs/LIVING_BASES_UPDATE.md](docs/LIVING_BASES_UPDATE.md), including CAD/CFD scope, DOM-test setup and visual-review limits. Terrain, sourced assets and the GPU scheduling layer are covered in [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md). Earlier rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
 
 ## Explore
 
@@ -35,6 +52,7 @@ The latest terrain, sourced assets and GPU rendering notes are in [docs/TERRAIN_
 | --- | --- |
 | Overview | `#home` |
 | Theatre atlas | `#atlas` |
+| Base records and walking scenes | `#bases` |
 | Nations and companies | `#factions` |
 | Personnel | `#personnel` |
 | Aircraft, ground vehicles, ships and armaments | `#armaments` |
@@ -42,7 +60,7 @@ The latest terrain, sourced assets and GPU rendering notes are in [docs/TERRAIN_
 | National histories and historical collections | `#lore` |
 | Chronology, glossary and play guide | `#archive` |
 
-Records have stable links such as `#nation-veyra`, `#company-vulture-aviation`, `#file-eleanor-mercer`, `#equip-ca-43`, and `#inspect-ca-43`. Historical chapters can be linked directly, for example `#lore-veyra~aviation`, `#lore-aviation~turbines`, or `#lore-conflicts~karskan-war`.
+Records have stable links such as `#nation-veyra`, `#company-vulture-aviation`, `#file-eleanor-mercer`, `#equip-ca-43`, and `#inspect-ca-43`. Bases use `#base-fort-halden` for a record and `#tour-fort-halden` for walking. Historical chapters can be linked directly, for example `#lore-veyra~aviation`, `#lore-aviation~turbines`, or `#lore-conflicts~karskan-war`.
 
 Search supports names, callsigns, aircraft, places, glossary terms, and the historical collection. Pins, list filters, recent records, 3D preferences and playback position are saved in the current browser. Display preferences can be reset separately from that saved activity.
 
@@ -55,6 +73,7 @@ Search supports names, callsigns, aircraft, places, glossary terms, and the hist
 | Expanded service records, assessments and current appointments | `data/dossiers.js` |
 | National histories, wars and aviation development | `data/history.js` |
 | Equipment and model configuration | `data/equipment.js` |
+| Base explorer records and scene variants | `data/base-tours.js` |
 | Glossary, original timeline and play commands | `data/lore.js` |
 | Approved portrait IDs | `data/portraits.js` |
 | Music playlist and optional page cues | `data/tracks.js` |
@@ -94,4 +113,4 @@ The header's labelled Music control and the viewer's Music dialog use the same p
 
 ## Licences
 
-The bundled Three.js library is MIT licensed; Saira and B612 use the SIL Open Font Licence. Their licence files sit beside the assets. Vehicle, original base, flag and emblem artwork was supplied by the project owner. The new hangar, pallet, boulder and grass-clump assets are adapted CC0 models from tevy.dev; the scanned ground surfaces are CC0 textures from Poly Haven. Source records are stored alongside those assets. See [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md) for provenance, preparation and rendering limits. Engine recordings and derived mixes retain the credits and licences listed in `docs/AUDIO_CREDITS.md`.
+The bundled Three.js library is MIT licensed; Saira and B612 use the SIL Open Font Licence. Their licence files sit beside the assets. Vehicle, original base, flag and emblem artwork was supplied by the project owner. The new hangar, pallet, boulder and grass-clump assets are adapted CC0 models from tevy.dev; the scanned ground surfaces are CC0 textures from Poly Haven. The supplied woodland, meadow, forest-floor and stick assets retain the attribution notices beside their files; see [the landscape credits](docs/LIVING_BASES_UPDATE.md#supplied-landscape-assets). Source records are stored alongside those assets. See [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md) for provenance, preparation and rendering limits. Engine recordings and derived mixes retain the credits and licences listed in `docs/AUDIO_CREDITS.md`.

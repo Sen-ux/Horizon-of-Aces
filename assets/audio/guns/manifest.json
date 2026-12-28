@@ -1,0 +1,393 @@
+{
+  "formatVersion": 1,
+  "reviewed": "2026-12-28",
+  "notice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+  "review": "Official source metadata, firing frames and waveforms reviewed. Selected from natural-sound B-roll, not music edits. Auditory acceptance could not be performed in the agent environment; no claim of a completed listening review is made.",
+  "sources": {
+    "bench20": {
+      "input": "test-20mm.mp4",
+      "title": "20-mm A-10 Test Fire",
+      "url": "https://www.dvidshub.net/video/593484/20-mm-10-test-fire",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1804/DOD_105490434/DOD_105490434-1024x576-1769k.mp4",
+      "creator": "Airman 1st Class Cole Benjamin, 2D Audiovisual Squadron",
+      "date": "2016-05-11",
+      "virin": "180409-F-IS508-001",
+      "identity": "20 mm six-barrel rotary bench firing. The source's A-10 title is retained verbatim, not treated as a reliable aircraft identification.",
+      "sha256": "035d98f6f52cca7d993cec8561fdf38f09340efece15616f305fc7d3893c3535",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "bench30": {
+      "input": "test-30mm.mp4",
+      "title": "A-10 30-mm Test Fire",
+      "url": "https://www.dvidshub.net/video/593485/10-30-mm-test-fire",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1804/DOD_105490450/DOD_105490450-1024x576-1769k.mp4",
+      "creator": "Airman 1st Class Cole Benjamin, 2D Audiovisual Squadron",
+      "date": "2016-05-04",
+      "virin": "180409-F-IS508-002",
+      "identity": "A-10 30 mm rotary cannon bench firing, used as the seven-barrel family reference.",
+      "sha256": "3b9a3e80f47b8301e17d2de4b09758d29e49829870543ed359703d7c098ba353",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "f35": {
+      "input": "f35.mp4",
+      "title": "F-35A perform strafe run (B-Roll)",
+      "url": "https://www.dvidshub.net/video/621072/f-35a-perform-strafe-run-b-roll",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/1808/DOD_105955080/DOD_105955080-1024x576-1769k.mp4",
+      "creator": "Jon Zanone, 2D Audiovisual Squadron",
+      "date": "2018-08-13",
+      "virin": "180813-F-PO690-1602",
+      "identity": "F-35A four-barrel cannon strafe recorded from the ground, including some aircraft and outdoor sound.",
+      "sha256": "970d7b6b4a6122aa51145e6a69430353daa2a6585cdca70f6a91ef8e4c7524e8",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    },
+    "apache": {
+      "input": "apache-japan.mp4",
+      "title": "Rising Thunder 21 Japanese Gunnery Table B-Roll",
+      "url": "https://www.dvidshub.net/video/823876/rising-thunder-21-japanese-gunnery-table-b-roll",
+      "media": "https://d34w7g4gy10iej.cloudfront.net/video/2112/DOD_108712625/DOD_108712625.mp4",
+      "creator": "Capt. Kyle Abraham, 16th Combat Aviation Brigade",
+      "date": "2021-12-03",
+      "virin": "211203-A-OE827-562",
+      "identity": "AH-64 30 mm chain gun firing. Individual recorded reports are also edited into explicitly fictional single, revolver and twin-barrel rhythms.",
+      "sha256": "6e3af5362ce87c03c47218c06095e5668b35cfd4f4719087b6a5b18be4150290",
+      "licence": "DVIDS item marked PUBLIC DOMAIN",
+      "category": "B-Roll"
+    }
+  },
+  "families": {
+    "rotary-six-27": {
+      "file": "rotary-six-27.wav",
+      "source": "bench20",
+      "processing": "Contiguous recorded firing and decay; 100 Hz high-pass, 14 kHz low-pass, fades and level normalization. Representative six-barrel sound; source is 20 mm, fictional label is 27 mm.",
+      "segments": [
+        [
+          4.385,
+          6.785
+        ]
+      ],
+      "adapted": true,
+      "duration": 2.4,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.14042,
+      "bytes": 211724,
+      "sha256": "a304d0160951fddc48781a0a59b44617b16968d90a84e5e55cb119a1d6af3cd8"
+    },
+    "rotary-six-30": {
+      "file": "rotary-six-30.wav",
+      "source": "bench20",
+      "processing": "Same credited 20 mm firing take, replayed at 0.90 speed for the fictional 30 mm six-barrel family. No claim to be a separate 30 mm gun recording.",
+      "segments": [
+        [
+          4.385,
+          6.785
+        ]
+      ],
+      "adapted": true,
+      "speed": 0.9,
+      "duration": 2.66667,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.13824,
+      "bytes": 235244,
+      "sha256": "923ee384444d46460dd81576cd844da844d9080732ab7862a94905cbdbc05f08"
+    },
+    "rotary-seven": {
+      "file": "rotary-seven.wav",
+      "source": "bench30",
+      "processing": "Contiguous A-10 30 mm firing and decay; 100 Hz high-pass, 14 kHz low-pass, fades and level normalization. Representative seven-barrel sound for the fictional 40 mm gun.",
+      "segments": [
+        [
+          9.545,
+          11.945
+        ]
+      ],
+      "adapted": true,
+      "duration": 2.4,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.10003,
+      "bytes": 211724,
+      "sha256": "61326467beb53e73e0247a3801699b87b0247bfe59555b57b247ec2ee7231943"
+    },
+    "rotary-four": {
+      "file": "rotary-four.wav",
+      "source": "f35",
+      "processing": "Contiguous F-35A strafe sound; 180 Hz high-pass, 13 kHz low-pass, fades and level normalization. The field recording retains some aircraft noise. Representative four-barrel sound for the fictional 27 mm gun.",
+      "segments": [
+        [
+          17.74,
+          20.14
+        ]
+      ],
+      "adapted": true,
+      "duration": 2.4,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.10646,
+      "bytes": 211724,
+      "sha256": "46ef3ae22d51a2c53d3aac8a7b7d33807fba49ee0fbd9e60dd5e9364a726c1ff"
+    },
+    "chain-30": {
+      "file": "chain-30.wav",
+      "source": "apache",
+      "processing": "Original contiguous AH-64 chain-gun burst and decay, with its recorded cadence; 180 Hz high-pass, 13 kHz low-pass, fades and level normalization.",
+      "segments": [
+        [
+          2.686,
+          4.95
+        ]
+      ],
+      "adapted": false,
+      "duration": 2.26399,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.06201,
+      "bytes": 199728,
+      "sha256": "d4454a6f8588bdfa300f5076121e892c50b61cc814733f26edf95c51f7a40a34"
+    },
+    "single-30": {
+      "file": "single-30.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 19,
+      "speed": 1,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.10109,
+      "bytes": 169388,
+      "sha256": "bd4d8425c9fe69dc730b45dd135f50ea7fe5f17892a7b851efdea1d117686ae9"
+    },
+    "single-35": {
+      "file": "single-35.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 16,
+      "speed": 0.91,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.09651,
+      "bytes": 169388,
+      "sha256": "7a0d5a039b5e0f802109b1af255cc9c8e24dbc4ad38cab75f6323bf55f9c74c8"
+    },
+    "revolver-27": {
+      "file": "revolver-27.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 28,
+      "speed": 1.06,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.11942,
+      "bytes": 169388,
+      "sha256": "79b65efd4bab50eeb3196be5149522985a70844c8e69f3e2764650236e91d6a5"
+    },
+    "revolver-30": {
+      "file": "revolver-30.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 25,
+      "speed": 1,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.12306,
+      "bytes": 169388,
+      "sha256": "93db77713f59ca477b1a55433c1b2278491f9071b281742c4ccf9113104e621e"
+    },
+    "revolver-35": {
+      "file": "revolver-35.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 23,
+      "speed": 0.93,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.11843,
+      "bytes": 169388,
+      "sha256": "2a059eae1e195f0fa2910375b49ae06fc98934819d5827c755abd9f79e71623c"
+    },
+    "twin-27": {
+      "file": "twin-27.wav",
+      "source": "apache",
+      "processing": "Five recorded AH-64 reports resequenced into a fictional firing rhythm, plus the final report's recorded decay. This is an adaptation, not a recording of a real gun of the named mechanism/calibre.",
+      "segments": [
+        [
+          2.696,
+          2.784
+        ],
+        [
+          2.798,
+          2.886
+        ],
+        [
+          2.894,
+          2.982
+        ],
+        [
+          3.084,
+          3.172
+        ],
+        [
+          3.273,
+          3.361
+        ],
+        [
+          4.61,
+          4.93
+        ]
+      ],
+      "adapted": true,
+      "editedReportsPerSecond": 34,
+      "speed": 1.03,
+      "duration": 1.92,
+      "sampleRate": 44100,
+      "peak": 0.83999,
+      "rms": 0.12488,
+      "bytes": 169388,
+      "sha256": "7d371046605f2f6cc9fb0d0677575094bda4e466200d120ccfdbe2439a959b6a"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+/* DOM/controller integration check. Install jsdom or set HOA_JSDOM_MODULE to
+   its module path; no browser renderer or simulated GPU success is claimed. */
+import assert from 'node:assert/strict';
+import * as T from '../js/vendor/three.min.js';
+import {createBaseExplorer} from '../js/base-explorer.js';
+let JSDOM;try{({JSDOM}=await import(process.env.HOA_JSDOM_MODULE||'jsdom'));}catch(error){if(error.code!=='ERR_MODULE_NOT_FOUND')throw error;console.error('This DOM test requires jsdom. Install it in a separate QA directory (npm install --prefix /tmp/hoa-dom-qa jsdom@26), then run HOA_JSDOM_MODULE=/tmp/hoa-dom-qa/node_modules/jsdom/lib/api.js node tools/base-explorer-check.mjs.');process.exit(1);}
+const dom=new JSDOM('<div id="root"><canvas class="gl" tabindex="0"></canvas><div class="hg-b"></div></div>',{url:'https://hoa.test/',pretendToBeVisual:true});
+const {window}=dom,document=window.document;
+Object.assign(globalThis,{window,document,location:window.location,AbortController:window.AbortController});
+window.HOA={baseTours:[{name:'Test field',variants:[{id:'test',label:'Day'}]}]};
+const workers=[];
+globalThis.Worker=class {constructor(){this.messages=[];this.terminated=false;workers.push(this);}postMessage(m){this.messages.push(m);}terminate(){this.terminated=true;}};
+const root=document.querySelector('#root'),canvas=root.querySelector('canvas');
+Object.defineProperties(canvas,{clientWidth:{value:1000},clientHeight:{value:600}});
+canvas.getBoundingClientRect=()=>({left:0,top:0,width:1000,height:600});canvas.setPointerCapture=()=>{};
+const scene=new T.Scene,base={g:new T.Group},floorGeometry=new T.PlaneGeometry(300,300).rotateX(-Math.PI/2),floorMaterial=new T.MeshBasicMaterial({color:'#777777'}),floor=new T.Mesh(floorGeometry,floorMaterial);floor.position.y=.2;floor.userData.baseLayer=10;base.g.add(floor);
+const geometry=new T.BoxGeometry(4,4,6),material=new T.MeshStandardMaterial({color:'#557788'}),building=new T.Mesh(geometry,material);building.position.set(10,2.2,0);base.g.add(building);scene.add(base.g);
+const terrain={sampleFloor:()=>({height:.2,layer:10}),surfaceAt:()=>null,getColliders:()=>[new T.Box3(new T.Vector3(8,.2,-3),new T.Vector3(12,4.2,3))],setWind(w){this.lastWind=w;}},living={group:new T.Group,getColliders:()=>[]},perimeter={group:new T.Group,stats:{bounds:[-50,50,-60,60]},getCollisionSpans:()=>[]};
+const camera=new T.PerspectiveCamera(43,1.7,.25,2800);camera.position.set(7,11,17);camera.lookAt(0,2,0);camera.setViewOffset(1000,600,10,5,980,590);
+const original={position:camera.position.clone(),quaternion:camera.quaternion.clone(),fov:camera.fov,near:camera.near,far:camera.far,view:{...camera.view}};
+let activeCamera=null,changes=0;
+const explorer=createBaseExplorer({root,scene,camera,base,name:'test',terrain,living,perimeter,onCamera(c){activeCamera=c;},onChange(){changes++;}});
+const button=id=>root.querySelector('[data-tour="'+id+'"]'),click=id=>button(id).click();
+function pointer(target,type,id,x=500,y=300){const e=new window.MouseEvent(type,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0});Object.defineProperty(e,'pointerId',{value:id});target.dispatchEvent(e);}
+function advance(n=8){for(let i=0;i<n;i++)explorer.update(.1);}
+assert(explorer.walking);assert.equal(explorer.isCAD,false);assert.equal(activeCamera,camera);assert.equal(camera.position.y,1.9);assert.equal(explorer.bounds.min.y,.2,'The ground reference is not lowered by horizontal camera-fit padding');
+const start=explorer.walker.state.position.clone(),forward=root.querySelector('[data-move=forward]'),right=root.querySelector('[data-move=right]');
+pointer(forward,'pointerdown',1);pointer(right,'pointerdown',2);advance();pointer(right,'pointerup',2);const turning=explorer.walker.state.position.clone();advance(2);assert(Math.abs(explorer.walker.state.position.x-turning.x)<1e-7,'Releasing one touch preserves the other direction');assert(explorer.walker.state.position.z<turning.z);
+window.dispatchEvent(new window.Event('blur'));const paused=explorer.walker.state.position.clone();advance(2);assert(explorer.walker.state.position.equals(paused));pointer(right,'pointerdown',3);advance(2);pointer(right,'pointerup',3);assert(Math.abs(explorer.walker.state.position.z-paused.z)<1e-7,'Blur also clears the UI touch map');
+const walked=explorer.walker.state.position.clone();click('walk');assert(explorer.walker.state.position.equals(walked),'Clicking an active mode is idempotent');click('cad');assert(explorer.isCAD);assert(!explorer.walking);assert(activeCamera.isPerspectiveCamera&&activeCamera!==camera);assert(root.querySelector('.tour-pad').hidden);
+root.querySelector('[data-view=top]').click();assert(activeCamera.isOrthographicCamera);click('grid');const grid=explorer.engineering.group.children.find(o=>o.name==='metre-reference-grid');assert(Math.abs(grid.position.y-.225)<1e-8);assert(grid.visible);
+click('wire');assert.notEqual(building.material,material);click('measure');pointer(canvas,'pointerdown',4,440,300);pointer(canvas,'pointerup',4,440,300);assert(explorer.engineering.state.pendingPoint);pointer(canvas,'pointerdown',5,560,300);pointer(canvas,'pointerup',5,560,300);assert(explorer.engineering.state.measurement.distance>5);assert.match(root.querySelector('.tour-readout').textContent,/Distance .* m/);
+click('walk');assert(!explorer.isCAD);assert.equal(building.material,material);assert(explorer.walker.state.position.distanceTo(walked)<1e-8);assert.equal(root.querySelector('.tour-readout').textContent,'');click('reset');assert(explorer.walker.state.position.distanceTo(start)<1e-8,'CAD round trips preserve the original walking reset position');
+click('airflow');assert.equal(workers.length,1);const worker=workers[0];assert.equal(worker.messages[0].type,'init');assert.equal(worker.messages[0].config.boxes.length,1);assert.equal(button('airflow').getAttribute('aria-pressed'),'true');assert(!root.querySelector('.tour-flow-note').hidden);click('airflow');assert(worker.terminated);assert.equal(button('airflow').getAttribute('aria-pressed'),'false');
+const wind=root.querySelector('#tour-wind'),bearing=root.querySelector('#tour-bearing');wind.value='8';bearing.value='90';bearing.dispatchEvent(new window.Event('change',{bubbles:true}));assert.equal(terrain.lastWind.speed,8);assert(Math.abs(terrain.lastWind.direction[1]-1)<1e-8);assert(Math.abs(explorer.engineering.getWindAt(new T.Vector3).z-8)<1e-8);
+click('airflow');click('cad');const detachedButton=button('walk');explorer.dispose();explorer.dispose();assert(workers.at(-1).terminated);assert.equal(root.querySelector('.tour-tools'),null);assert.equal(scene.children.length,1);assert.equal(activeCamera,camera);assert(camera.position.distanceTo(original.position)<1e-8);assert(Math.abs(camera.quaternion.dot(original.quaternion))>1-1e-8);for(const key of ['fov','near','far'])assert.equal(camera[key],original[key]);assert.deepEqual(camera.view,original.view);const afterDispose=changes;detachedButton.click();window.dispatchEvent(new window.KeyboardEvent('keydown',{code:'KeyW',key:'w'}));assert.equal(changes,afterDispose,'Disposed DOM and keyboard handlers cannot mutate the viewer');
+const noFloor={...terrain,sampleFloor:()=>null},fallback=createBaseExplorer({root,scene,camera,base,name:'test',terrain:noFloor,living,perimeter});assert(fallback.isCAD);assert.equal(fallback.setMode(false),false);assert(fallback.isCAD&&!fallback.walking,'A failed walking start remains in a valid survey mode');fallback.dispose();
+geometry.dispose();material.dispose();floorGeometry.dispose();floorMaterial.dispose();dom.window.close();
+console.log('PASS: explorer toolbar, correct ground grid, multi-touch/blur, idempotent modes, CAD cameras, geometry measurement, original walking reset, wireframe restoration, explicit airflow lifecycle, shared wind, unavailable-floor fallback and camera/DOM/listener cleanup.');

@@ -7,6 +7,7 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('hoa-'+k))??d}c
 const calm=()=>document.documentElement.dataset.motion==='calm';
 const by=a=>Object.fromEntries(a.map(x=>[x.id,x]));
 const P=by(HOA.people),E=by(HOA.equipment),N=by(HOA.nations),C=by(HOA.companies),PT=by(HOA.points);
+const BT=Object.fromEntries((HOA.baseTours||[]).flatMap(s=>s.variants.map(v=>[v.id,{...s,...v,siteId:s.id}])));
 const fac=id=>N[id]||C[id];
 const flag=(id,cls='',alt='')=>N[id]?`<img class="${cls}" src="assets/flags/${id}.webp" width="120" height="80" loading="lazy" alt="${esc(alt)}">`:C[id]?`<img class="${cls}" src="assets/emblems/${id}.webp" width="120" height="120" loading="lazy" alt="${esc(alt)}" style="aspect-ratio:1;box-shadow:none;object-fit:contain">`:'';
 const eqImg=(id,t)=>`assets/equipment/${t?'thumb/':''}${id}.webp`;
@@ -43,6 +44,7 @@ function ref(h){const [k,...r]=h.split('-'),id=r.join('-');
   if(k==='lore'){const [topic,section]=id.split('~'),n=N[topic],o=HOA.history?.nations?.[topic],s=o?.sections?.find(s=>s.id===section);return n?{t:s?`${n.short}: ${s.title}`:`${n.name}: national history`,s:o?.subtitle||'History, society and aviation',img:`assets/flags/${topic}.webp`,g:'Lore'}:{t:({aviation:'A century of flight',conflicts:'Wars and crises',timeline:'World chronology'})[topic]||'World lore',s:'History and development of the modern world',g:'Lore'}}
   if(k==='file'&&P[id]){const p=P[id];return{t:p.name,s:[p.rank,p.call&&`“${p.call}”`,fac(p.aff).short].filter(Boolean).join(', '),img:N[p.aff]?`assets/flags/${p.aff}.webp`:`assets/emblems/${p.aff}.webp`,g:'Personnel'}}
   if(k==='equip'&&E[id])return{t:label(E[id]),s:E[id].role,img:eqImg(id,1),g:'Armaments'};
+  if(k==='base'&&BT[id])return{t:BT[id].name,s:BT[id].kind+' · '+(fac(BT[id].aff)?.short||''),img:baseImg(BT[id].siteId,1),g:'Bases'};
   if(k==='nation'&&N[id])return{t:N[id].name,s:N[id].status+', '+N[id].region,img:`assets/flags/${id}.webp`,g:'Factions'};
   if(k==='company'&&C[id])return{t:C[id].name,s:'Registered in '+C[id].reg,img:`assets/emblems/${id}.webp`,g:'Factions'};
   if(k==='atlas'&&PT[id])return{t:PT[id].name,s:PT[id].text,img:PT[id].img?baseImg(PT[id].img,1):'',g:'Places'};return null}
@@ -52,13 +54,14 @@ const INDEX=[...HOA.nations.map(n=>['nation-'+n.id,n.name,[n.capital,n.demonym,n
   ...HOA.people.map(p=>['file-'+p.id,p.name,[p.call,p.title,p.rank,p.role,fac(p.aff).short,p.air]]),...HOA.equipment.map(e=>['equip-'+e.id,label(e),[e.code,e.name,e.role,e.cls,e.maker]]),...HOA.points.map(p=>['atlas-'+p.id,p.name,[p.text,p.kind]])]
   .map(([h,t,k])=>({h,t,a:fold(t),b:fold(k.filter(Boolean).join(' | '))}));
 (HOA.glossary||[]).forEach((g,i)=>INDEX.push({h:'archive~term-'+i,t:g[0],a:fold(g[0]),b:fold(g[1]),x:g}));
+(HOA.baseTours||[]).forEach(s=>INDEX.push({h:'base-'+s.id,t:s.name,a:fold(s.name),b:fold([s.kind,s.description,fac(s.aff)?.name].join(' '))}));
 Object.entries(HOA.history?.nations||{}).forEach(([id,n])=>{INDEX.push({h:'lore-'+id,t:N[id].name+' history',a:fold(N[id].name+' '+N[id].short+' history'),b:fold([n.overview,n.summary,n.subtitle].join(' '))});n.sections.forEach(s=>INDEX.push({h:`lore-${id}~${s.id}`,t:N[id].short+': '+s.title,a:fold(N[id].short+' '+s.title),b:fold(s.paragraphs.join(' '))}))});
 [['aviation','Aeronautical development',HOA.history?.aviation],['conflicts','Past wars and crises',HOA.history?.conflicts],['timeline','World history',HOA.history?.eras]].forEach(([id,t,a])=>{if(a)INDEX.push({h:'lore-'+id,t,a:fold(t),b:fold(JSON.stringify(a))})});
 function lookup(q,max=40){const w=fold(q).split(/\s+/).filter(Boolean);if(!w.length)return[];return INDEX.map(i=>{let s=0;for(const x of w){const a=i.a.indexOf(x),b=i.b.indexOf(x);if(a<0&&b<0)return null;s+=a===0?9:a>0?(/[\s\-“]/.test(i.a[a-1])?7:3):(b===0||/[\s|]/.test(i.b[b-1]))?4:1}return[s-i.a.length/200,i]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,max).map(x=>x[1])}
 
 /* router. #name addresses only: page names, or kind-id for a record */
 const routes={};let here='',scrolls={},lastPage='#home',busy=0;
-const TITLES={home:'Overview',atlas:'Theatre',factions:'Factions',personnel:'Personnel',armaments:'Armaments',lattice:'The Lattice',archive:'Archive',lore:'World lore'};
+const TITLES={home:'Overview',atlas:'Theatre',bases:'Bases',factions:'Factions',personnel:'Personnel',armaments:'Armaments',lattice:'The Lattice',archive:'Archive',lore:'World lore'};
 const recordHas=(records,id)=>Object.prototype.hasOwnProperty.call(records||{},id);
 function parse(h){h=(h||'').replace(/^#/,'');try{h=decodeURIComponent(h)}catch(e){/* a broken address goes to the page for unknown records */}h=h||'home';if(h==='equipment')h='armaments';if(h==='main')return null;
   if(recordHas(TITLES,h))return{page:h,key:h,nav:h};
@@ -67,12 +70,14 @@ function parse(h){h=(h||'').replace(/^#/,'');try{h=decodeURIComponent(h)}catch(e
   const i=h.indexOf('-'),k=h.slice(0,i),id=h.slice(i+1);
   if(k==='atlas')return{page:'atlas',key:'atlas',nav:'atlas',id};if(k==='nation'&&recordHas(N,id))return{page:'nation',key:h,nav:'factions',id,name:N[id].short};if(k==='company'&&recordHas(C,id))return{page:'company',key:h,nav:'factions',id,name:C[id].short};
   if(k==='equip'&&recordHas(E,id))return{page:'equip',key:h,nav:'armaments',id,name:label(E[id])};
+  if(k==='base'&&recordHas(BT,id))return{page:'base',key:h,nav:'bases',id,name:BT[id].name};
+  if(k==='tour'&&recordHas(BT,id))return{over:'tour',id,key:'tour',nav:'bases'};
   if(k==='file'){const p=recordHas(P,id)?P[id]:HOA.people.find(q=>q.old===id);if(p)return{over:'file',id:p.id,key:'file',nav:'personnel'}}
   if(k==='inspect'&&recordHas(E,id))return{over:'inspect',id,key:'inspect',nav:'armaments'};return{page:'missing',key:h,nav:''}}
 let leaving=null,first=1;
 async function go(){const r=parse(location.hash);if(!r)return;const f=$('#file');
-  if(r.over){if(!here){await swap(r.over==='file'?{page:'personnel',key:'personnel',nav:'personnel'}:{page:'equip',key:'equip-'+r.id,nav:'armaments',id:r.id,name:label(E[r.id])},0);lastPage=r.over==='file'?'#personnel':'#equip-'+r.id}
-    if(r.over==='file'){closeHangar();openFile(r.id)}else{if(f.open)f.close();openHangar(r.id)}return}
+  if(r.over){if(!here){await swap(r.over==='file'?{page:'personnel',key:'personnel',nav:'personnel'}:r.over==='tour'?{page:'base',key:'base-'+r.id,nav:'bases',id:r.id,name:BT[r.id].name}:{page:'equip',key:'equip-'+r.id,nav:'armaments',id:r.id,name:label(E[r.id])},0);lastPage=r.over==='file'?'#personnel':r.over==='tour'?'#base-'+r.id:'#equip-'+r.id}
+    if(r.over==='file'){closeHangar();openFile(r.id)}else{if(f.open)f.close();openHangar(r.id,r.over)}return}
   if(f.open){f.dataset.quiet=1;f.close()}closeHangar();lastPage=location.hash||'#home';
   if(r.key===here){if(routes[r.page].again)routes[r.page].again(r);return}
   await swap(r,here&&prefs.doors&&!calm())}

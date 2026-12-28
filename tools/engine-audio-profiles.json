@@ -1,0 +1,880 @@
+{
+  "schema": 1,
+  "version": "20261228-recorded-1",
+  "description": "Each fictional aircraft has its own edit of actual non-musical aircraft recordings. These are sound interpretations, not recordings of the fictional engines. Low/high layers are presentation states, not calibrated RPM measurements.",
+  "sources": [
+    {
+      "id": "f15-test",
+      "source": "https://www.dvidshub.net/video/738043/f-15-test-cell-b-roll",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107651476/DOD_107651476-1024x576-1769k.mp4"
+      ],
+      "title": "F-15 Test Cell B-Roll",
+      "creator": "SrA Anthony Clingerman",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "59f500bad96e66aa3278509c0c3ec9e0861af0922cb5c7cdc64b0e37ca8453fc",
+      "regions": {
+        "idle": [
+          11.0,
+          25.0
+        ],
+        "power": [
+          22.0,
+          38.6
+        ]
+      }
+    },
+    {
+      "id": "f16-test",
+      "source": "https://www.dvidshub.net/video/512154/177th-fighter-wing-gas-turbine-engine-testing",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/1703/DOD_104123382/DOD_104123382-1024x576-1769k.mp4"
+      ],
+      "title": "177th Fighter Wing gas turbine engine testing",
+      "creator": "Andrew Moseley",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "e5263b4a3ea131ad9c8ae86b37aefa1491b4b2f90c5c1de33a345ba4975b1e92",
+      "regions": {
+        "idle": [
+          252.0,
+          278.0
+        ],
+        "power": [
+          283.0,
+          317.5
+        ]
+      }
+    },
+    {
+      "id": "f100-test",
+      "source": "https://www.dvidshub.net/video/975275/south-carolina-air-national-guard-engine-test",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2508/DOD_111260856/DOD_111260856.mp4"
+      ],
+      "title": "South Carolina Air National Guard engine test",
+      "creator": "SrA Alexis Goodman",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "2b361da8d19f142d06b3be98cea948bb78660a94daad626b5c26b7d3b0406043",
+      "regions": {
+        "idle": [
+          119.0,
+          146.0
+        ],
+        "power": [
+          150.0,
+          185.0
+        ]
+      }
+    },
+    {
+      "id": "c17-taxi",
+      "source": "https://www.dvidshub.net/video/842153/b-roll-ten-pittsburgh-c-17-globemaster-iii-clips-aircraft-taxiing-apron-before-takeoff",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2205/DOD_108956433/DOD_108956433.mp4"
+      ],
+      "title": "B-Roll Ten Pittsburgh C-17 Globemaster III Clips of Aircraft Taxiing on Apron Before Takeoff",
+      "creator": "Richard Kaulfers",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "7feefd91c1b6083ea4608e1254aa8479249cc42741430aac863920d89e492080",
+      "regions": {
+        "idle": [
+          87.0,
+          107.5
+        ],
+        "power": [
+          115.0,
+          134.0
+        ]
+      }
+    },
+    {
+      "id": "apache-range",
+      "source": "https://www.dvidshub.net/video/966632/12th-cab-conducts-apache-live-fire-during-saber-guardian-25",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2506/DOD_111070457/DOD_111070457.mp4"
+      ],
+      "title": "12th CAB conducts Apache live fire during Saber Guardian 25",
+      "creator": "PFC Hunter Carpenter",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "82ed6b333df51f29c1bbd384a09f3dc6a5cc6c871c9d0ac8e7f6d1f0beac7b31",
+      "regions": {
+        "idle": [
+          89.0,
+          103.0
+        ],
+        "power": [
+          84.2,
+          97.6
+        ]
+      }
+    },
+    {
+      "id": "rq21-engine",
+      "source": "https://www.dvidshub.net/video/761694/mrf-d-readies-rq-21a-flight",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2007/DOD_107917975/DOD_107917975-1024x576-1769k.mp4"
+      ],
+      "title": "MRF-D readies RQ-21A for flight",
+      "creator": "Sgt Alexandria Nowell",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "9c6dc6addf68a0b872ff925e234caa6a655db28e57e32433498f2bed7887566c",
+      "regions": {
+        "idle": [
+          30.0,
+          44.0
+        ],
+        "power": [
+          56.0,
+          70.0
+        ]
+      }
+    },
+    {
+      "id": "wc130-engine",
+      "source": "https://www.dvidshub.net/video/737873/hurricane-hunters-wc-130j-engine-run",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2002/DOD_107647781/DOD_107647781.mp4"
+      ],
+      "title": "Hurricane Hunters WC-130J engine run",
+      "creator": "Christopher Carranza",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "7c24cfac2a194912bf799f6d487f07a719d4a41c92b8ee810f96f76edf5e8b62",
+      "regions": {
+        "idle": [
+          1.0,
+          14.9
+        ],
+        "power": [
+          0.7,
+          15.3
+        ]
+      }
+    },
+    {
+      "id": "f22-takeoff",
+      "source": "https://www.dvidshub.net/video/529648/f-22-raptor-takeoff-b-roll-60fps",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/1706/DOD_104452003/DOD_104452003-1024x576-1769k.mp4"
+      ],
+      "title": "F-22 Raptor Takeoff B-Roll (60FPS)",
+      "creator": "Tybee Hurst",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "9b4793e04cfe32230eb6c14b98ca0038e9d644f94455f34726abf8e3c88bec3e",
+      "regions": {
+        "idle": [
+          51.0,
+          70.0
+        ],
+        "power": [
+          101.0,
+          120.8
+        ]
+      }
+    },
+    {
+      "id": "uh60-takeoff",
+      "source": "https://www.dvidshub.net/video/863502/b-roll-four-uh-60-black-hawks-taking-off",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2211/DOD_109311309/DOD_109311309.mp4"
+      ],
+      "title": "B-Roll of four UH-60 Black Hawks taking off",
+      "creator": "MSgt Becky Vanshur",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "a101872393f54841314a1856567437ec337b2093b7ceab3fd45eb0f9b5681f74",
+      "regions": {
+        "idle": [
+          14.0,
+          28.6
+        ],
+        "power": [
+          0.6,
+          14.0
+        ]
+      }
+    },
+    {
+      "id": "b52-takeoff",
+      "source": "https://www.dvidshub.net/video/926524/bomber-task-force-europe-24-3-b-52-pre-flight-checks-and-take-offs-b-roll",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2406/DOD_110363698/DOD_110363698.mp4"
+      ],
+      "title": "Bomber Task Force Europe 24-3: B-52 pre-flight checks and take offs B-Roll",
+      "creator": "SSgt Kyle Wilson",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "41b7e89e45557c9ccdbfbc135964caed2645ef4d53106d49ed4c08bbae72b553",
+      "regions": {
+        "idle": [
+          23.0,
+          37.0
+        ],
+        "power": [
+          88.0,
+          104.5
+        ]
+      }
+    },
+    {
+      "id": "f35-tinker",
+      "source": "https://www.dvidshub.net/video/819044/f-35s-stop-tinker",
+      "mediaUrls": [
+        "https://d34w7g4gy10iej.cloudfront.net/video/2110/DOD_108645917/DOD_108645917-1024x576-1769k.mp4"
+      ],
+      "title": "F-35s stop at Tinker",
+      "creator": "Chris Seaton",
+      "license": "Public domain \u2014 U.S. Government work; individual DVIDS page marked PUBLIC DOMAIN",
+      "copyright_url": "https://www.dvidshub.net/about/copyright",
+      "source_sha256": "6eda5690ff54bd803b26e7bc4107206e632b51448e858fefd2da5240836a434d",
+      "regions": {
+        "idle": [
+          20.0,
+          35.5
+        ],
+        "power": [
+          36.0,
+          57.5
+        ]
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "ca-43",
+      "family": "fighter",
+      "primary": "f15-test",
+      "secondary": "f100-test",
+      "secondary_mix": 0.22,
+      "rate": 0.98,
+      "highpass_hz": 48,
+      "lowpass_hz": 7900,
+      "stereo_width": 0.82,
+      "excerpt_position": 0.0,
+      "note": "Deep exhaust body with a dry upper turbine texture."
+    },
+    {
+      "id": "sf-25",
+      "family": "fighter",
+      "primary": "f22-takeoff",
+      "secondary": "f16-test",
+      "secondary_mix": 0.19,
+      "rate": 1.02,
+      "highpass_hz": 62,
+      "lowpass_hz": 9000,
+      "stereo_width": 0.9,
+      "excerpt_position": 0.30435,
+      "note": "Open-air turbine rush with a crisp high-power edge."
+    },
+    {
+      "id": "ca-29",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.14,
+      "rate": 1.01,
+      "highpass_hz": 58,
+      "lowpass_hz": 7600,
+      "stereo_width": 0.66,
+      "excerpt_position": 0.6087,
+      "note": "A compact, focused turbine core and strong exhaust pressure."
+    },
+    {
+      "id": "sf-61",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f100-test",
+      "secondary_mix": 0.31,
+      "rate": 0.96,
+      "highpass_hz": 48,
+      "lowpass_hz": 7200,
+      "stereo_width": 0.85,
+      "excerpt_position": 0.91304,
+      "note": "Broad turbine airflow with a darker exhaust layer."
+    },
+    {
+      "id": "ca-18",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "f15-test",
+      "secondary_mix": 0.25,
+      "rate": 1.03,
+      "highpass_hz": 70,
+      "lowpass_hz": 8500,
+      "stereo_width": 0.78,
+      "excerpt_position": 0.21739,
+      "note": "A coarse low-bypass engine texture with a bright power transition."
+    },
+    {
+      "id": "ca-36",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f22-takeoff",
+      "secondary_mix": 0.24,
+      "rate": 1.06,
+      "highpass_hz": 90,
+      "lowpass_hz": 9400,
+      "stereo_width": 0.68,
+      "excerpt_position": 0.52174,
+      "note": "Compact, bright turbines with less low-frequency weight."
+    },
+    {
+      "id": "ca-17",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.11,
+      "rate": 1.08,
+      "highpass_hz": 110,
+      "lowpass_hz": 8800,
+      "stereo_width": 0.58,
+      "excerpt_position": 0.82609,
+      "note": "A light single-engine profile with a narrow exhaust note."
+    },
+    {
+      "id": "ca-22",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f16-test",
+      "secondary_mix": 0.2,
+      "rate": 1.04,
+      "highpass_hz": 83,
+      "lowpass_hz": 8100,
+      "stereo_width": 0.62,
+      "excerpt_position": 0.13043,
+      "note": "A firm midrange turbine sound with a restrained low end."
+    },
+    {
+      "id": "ca-47",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f15-test",
+      "secondary_mix": 0.27,
+      "rate": 0.95,
+      "highpass_hz": 42,
+      "lowpass_hz": 5700,
+      "stereo_width": 0.85,
+      "excerpt_position": 0.43478,
+      "note": "Sheltered intakes soften the upper turbine texture."
+    },
+    {
+      "id": "ca-24",
+      "family": "fighter",
+      "primary": "f15-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.38,
+      "rate": 1.01,
+      "highpass_hz": 62,
+      "lowpass_hz": 7300,
+      "stereo_width": 0.8,
+      "excerpt_position": 0.73913,
+      "note": "Heavy exhaust airflow with a rough naval-engine character."
+    },
+    {
+      "id": "sf-52",
+      "family": "fighter",
+      "primary": "f22-takeoff",
+      "secondary": "f15-test",
+      "secondary_mix": 0.34,
+      "rate": 0.96,
+      "highpass_hz": 44,
+      "lowpass_hz": 7800,
+      "stereo_width": 0.92,
+      "excerpt_position": 0.04348,
+      "note": "A broad, heavy turbine blend for sustained high-power flight."
+    },
+    {
+      "id": "if-31",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "f100-test",
+      "secondary_mix": 0.38,
+      "rate": 0.94,
+      "highpass_hz": 38,
+      "lowpass_hz": 8200,
+      "stereo_width": 0.83,
+      "excerpt_position": 0.34783,
+      "note": "A dense interceptor exhaust with a pronounced turbine core."
+    },
+    {
+      "id": "ga-10",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.05,
+      "highpass_hz": 68,
+      "lowpass_hz": 6700,
+      "stereo_width": 0.74,
+      "excerpt_position": 0.65217,
+      "note": "Fan-dominated airflow and a low, steady exhaust bed."
+    },
+    {
+      "id": "sa-34",
+      "family": "fighter",
+      "primary": "f15-test",
+      "secondary": "f16-test",
+      "secondary_mix": 0.32,
+      "rate": 0.94,
+      "highpass_hz": 38,
+      "lowpass_hz": 7000,
+      "stereo_width": 0.89,
+      "excerpt_position": 0.95652,
+      "note": "Low-pitched strike-engine pressure with a coarse exhaust edge."
+    },
+    {
+      "id": "sa-15",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f15-test",
+      "secondary_mix": 0.38,
+      "rate": 0.98,
+      "highpass_hz": 53,
+      "lowpass_hz": 8000,
+      "stereo_width": 0.76,
+      "excerpt_position": 0.26087,
+      "note": "A weighty turbine core that opens into a wide exhaust rush."
+    },
+    {
+      "id": "aew-12",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": "b52-takeoff",
+      "secondary_mix": 0.12,
+      "rate": 0.97,
+      "highpass_hz": 43,
+      "lowpass_hz": 6600,
+      "stereo_width": 0.92,
+      "excerpt_position": 0.56522,
+      "note": "Wide fan airflow with a steady low-frequency foundation."
+    },
+    {
+      "id": "aew-8",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.03,
+      "highpass_hz": 73,
+      "lowpass_hz": 7400,
+      "stereo_width": 0.67,
+      "excerpt_position": 0.86957,
+      "note": "Lighter transport fans with a clear, steady turbine texture."
+    },
+    {
+      "id": "ea-24",
+      "family": "transport",
+      "primary": "f35-tinker",
+      "secondary": "c17-taxi",
+      "secondary_mix": 0.34,
+      "rate": 0.99,
+      "highpass_hz": 72,
+      "lowpass_hz": 6800,
+      "stereo_width": 0.76,
+      "excerpt_position": 0.17391,
+      "note": "A dry turbine core softened by broad fan airflow."
+    },
+    {
+      "id": "sb-2",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": "b52-takeoff",
+      "secondary_mix": 0.27,
+      "rate": 0.93,
+      "highpass_hz": 32,
+      "lowpass_hz": 4100,
+      "stereo_width": 0.96,
+      "excerpt_position": 0.47826,
+      "note": "Buried engines give this profile a subdued upper spectrum."
+    },
+    {
+      "id": "sb-52",
+      "family": "bomber",
+      "primary": "b52-takeoff",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.0,
+      "highpass_hz": 40,
+      "lowpass_hz": 8600,
+      "stereo_width": 0.98,
+      "excerpt_position": 0.78261,
+      "note": "A dense bank of recorded turbine engines with broad exhaust noise."
+    },
+    {
+      "id": "sb-16",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "b52-takeoff",
+      "secondary_mix": 0.29,
+      "rate": 0.96,
+      "highpass_hz": 52,
+      "lowpass_hz": 7600,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.08696,
+      "note": "Long-intake turbine texture and a deep high-power exhaust."
+    },
+    {
+      "id": "at-46",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": "b52-takeoff",
+      "secondary_mix": 0.08,
+      "rate": 1.0,
+      "highpass_hz": 52,
+      "lowpass_hz": 6100,
+      "stereo_width": 0.83,
+      "excerpt_position": 0.3913,
+      "note": "Full-bodied transport fan sound with a gentle upper roll-off."
+    },
+    {
+      "id": "ta-17",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 0.94,
+      "highpass_hz": 36,
+      "lowpass_hz": 7600,
+      "stereo_width": 0.98,
+      "excerpt_position": 0.69565,
+      "note": "Large transport fans with a powerful low-frequency bed."
+    },
+    {
+      "id": "tr-9",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f100-test",
+      "secondary_mix": 0.13,
+      "rate": 1.07,
+      "highpass_hz": 115,
+      "lowpass_hz": 8200,
+      "stereo_width": 0.62,
+      "excerpt_position": 0.0,
+      "note": "A light turbine profile with a small, clean exhaust body."
+    },
+    {
+      "id": "uca-47",
+      "family": "transport",
+      "primary": "f35-tinker",
+      "secondary": "c17-taxi",
+      "secondary_mix": 0.23,
+      "rate": 0.96,
+      "highpass_hz": 68,
+      "lowpass_hz": 4700,
+      "stereo_width": 0.57,
+      "excerpt_position": 0.30435,
+      "note": "A close, sheltered turbine sound for a buried-engine airframe."
+    },
+    {
+      "id": "uca-58",
+      "family": "transport",
+      "primary": "f100-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.29,
+      "rate": 1.06,
+      "highpass_hz": 135,
+      "lowpass_hz": 6200,
+      "stereo_width": 0.43,
+      "excerpt_position": 0.6087,
+      "note": "Small-engine airflow with a compact, dry turbine texture."
+    },
+    {
+      "id": "ura-4",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.11,
+      "rate": 1.07,
+      "highpass_hz": 92,
+      "lowpass_hz": 5100,
+      "stereo_width": 0.55,
+      "excerpt_position": 0.91304,
+      "note": "A restrained fan profile with a thin high-altitude turbine edge."
+    },
+    {
+      "id": "xuca-99",
+      "family": "fighter",
+      "primary": "f22-takeoff",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.36,
+      "rate": 0.99,
+      "highpass_hz": 64,
+      "lowpass_hz": 7000,
+      "stereo_width": 0.71,
+      "excerpt_position": 0.21739,
+      "note": "A recorded turbine composite proposed for the experimental engine."
+    },
+    {
+      "id": "acf-01",
+      "family": "transport",
+      "primary": "b52-takeoff",
+      "secondary": "c17-taxi",
+      "secondary_mix": 0.43,
+      "rate": 0.92,
+      "highpass_hz": 30,
+      "lowpass_hz": 5300,
+      "stereo_width": 1.0,
+      "excerpt_position": 0.52174,
+      "note": "A broad bank of recorded turbines for the lift-cruise concept."
+    },
+    {
+      "id": "acf-02",
+      "family": "transport",
+      "primary": "c17-taxi",
+      "secondary": "b52-takeoff",
+      "secondary_mix": 0.4,
+      "rate": 0.96,
+      "highpass_hz": 42,
+      "lowpass_hz": 6200,
+      "stereo_width": 0.94,
+      "excerpt_position": 0.82609,
+      "note": "Fan-heavy turbine banks with a rougher exhaust underlayer."
+    },
+    {
+      "id": "xsf-90",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "f15-test",
+      "secondary_mix": 0.43,
+      "rate": 0.97,
+      "highpass_hz": 45,
+      "lowpass_hz": 7900,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.13043,
+      "note": "A turbulent recorded jet composite proposed for the experimental cycle."
+    },
+    {
+      "id": "xsb-07",
+      "family": "transport",
+      "primary": "b52-takeoff",
+      "secondary": "c17-taxi",
+      "secondary_mix": 0.31,
+      "rate": 0.95,
+      "highpass_hz": 40,
+      "lowpass_hz": 4300,
+      "stereo_width": 0.89,
+      "excerpt_position": 0.43478,
+      "note": "Distant turbine pressure filtered by the enclosed engine installation."
+    },
+    {
+      "id": "xsf-92",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f22-takeoff",
+      "secondary_mix": 0.35,
+      "rate": 0.98,
+      "highpass_hz": 54,
+      "lowpass_hz": 5100,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.73913,
+      "note": "Shrouded turbine airflow with a broad low-power texture."
+    },
+    {
+      "id": "ca-43m",
+      "family": "fighter",
+      "primary": "f15-test",
+      "secondary": "f100-test",
+      "secondary_mix": 0.34,
+      "rate": 0.96,
+      "highpass_hz": 40,
+      "lowpass_hz": 8300,
+      "stereo_width": 0.88,
+      "excerpt_position": 0.04348,
+      "note": "A heavier exhaust balance for the uprated heavy-engine variant."
+    },
+    {
+      "id": "ca-43r",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f15-test",
+      "secondary_mix": 0.41,
+      "rate": 1.0,
+      "highpass_hz": 62,
+      "lowpass_hz": 7100,
+      "stereo_width": 0.76,
+      "excerpt_position": 0.34783,
+      "note": "A drier turbine balance for the research-engine variant."
+    },
+    {
+      "id": "ca-43m-voss",
+      "family": "fighter",
+      "primary": "f15-test",
+      "secondary": "f16-test",
+      "secondary_mix": 0.18,
+      "rate": 1.03,
+      "highpass_hz": 49,
+      "lowpass_hz": 9100,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.65217,
+      "note": "A brighter exhaust mix for the privately tuned heavy-engine variant."
+    },
+    {
+      "id": "ca-29n",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.32,
+      "rate": 0.98,
+      "highpass_hz": 52,
+      "lowpass_hz": 7000,
+      "stereo_width": 0.72,
+      "excerpt_position": 0.95652,
+      "note": "A lower, rougher balance for the single-engine naval variant."
+    },
+    {
+      "id": "ca-29d",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f16-test",
+      "secondary_mix": 0.27,
+      "rate": 1.02,
+      "highpass_hz": 79,
+      "lowpass_hz": 7500,
+      "stereo_width": 0.6,
+      "excerpt_position": 0.26087,
+      "note": "A concentrated turbine core for the generator-equipped variant."
+    },
+    {
+      "id": "xsf-61",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f16-test",
+      "secondary_mix": 0.41,
+      "rate": 1.02,
+      "highpass_hz": 74,
+      "lowpass_hz": 7800,
+      "stereo_width": 0.79,
+      "excerpt_position": 0.56522,
+      "note": "An open turbine-test texture for the demonstrator engine."
+    },
+    {
+      "id": "sf-61m",
+      "family": "fighter",
+      "primary": "f35-tinker",
+      "secondary": "f22-takeoff",
+      "secondary_mix": 0.3,
+      "rate": 0.94,
+      "highpass_hz": 42,
+      "lowpass_hz": 6500,
+      "stereo_width": 0.91,
+      "excerpt_position": 0.86957,
+      "note": "A darker recorded turbine blend proposed for the integrated engine."
+    },
+    {
+      "id": "sf-25k",
+      "family": "fighter",
+      "primary": "f22-takeoff",
+      "secondary": "f100-test",
+      "secondary_mix": 0.29,
+      "rate": 0.99,
+      "highpass_hz": 54,
+      "lowpass_hz": 8500,
+      "stereo_width": 0.86,
+      "excerpt_position": 0.17391,
+      "note": "A fuller turbine core for the modified supercruise variant."
+    },
+    {
+      "id": "ca-18m",
+      "family": "fighter",
+      "primary": "f16-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.34,
+      "rate": 1.0,
+      "highpass_hz": 58,
+      "lowpass_hz": 7800,
+      "stereo_width": 0.82,
+      "excerpt_position": 0.47826,
+      "note": "A broader airflow balance for the modified medium-engine variant."
+    },
+    {
+      "id": "ea-ca-36",
+      "family": "fighter",
+      "primary": "f100-test",
+      "secondary": "f35-tinker",
+      "secondary_mix": 0.38,
+      "rate": 1.04,
+      "highpass_hz": 96,
+      "lowpass_hz": 8500,
+      "stereo_width": 0.72,
+      "excerpt_position": 0.78261,
+      "note": "A compact turbine texture with a stronger steady midrange."
+    },
+    {
+      "id": "ah-64",
+      "family": "rotor",
+      "primary": "apache-range",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.0,
+      "highpass_hz": 55,
+      "lowpass_hz": 3400,
+      "stereo_width": 0.85,
+      "excerpt_position": 0.08696,
+      "note": "Recorded attack-helicopter rotor pulses and turboshaft airflow."
+    },
+    {
+      "id": "uh-60",
+      "family": "rotor",
+      "primary": "uh60-takeoff",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.0,
+      "highpass_hz": 45,
+      "lowpass_hz": 3900,
+      "stereo_width": 0.95,
+      "excerpt_position": 0.3913,
+      "note": "Recorded utility-helicopter rotor beats with a broad turbine bed."
+    },
+    {
+      "id": "uca-9",
+      "family": "prop",
+      "primary": "wc130-engine",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.0,
+      "highpass_hz": 60,
+      "lowpass_hz": 5800,
+      "stereo_width": 0.65,
+      "excerpt_position": 0.69565,
+      "note": "Recorded turboprop blade pulses and turbine airflow."
+    },
+    {
+      "id": "uca-21",
+      "family": "piston",
+      "primary": "rq21-engine",
+      "secondary": null,
+      "secondary_mix": 0,
+      "rate": 1.0,
+      "highpass_hz": 75,
+      "lowpass_hz": 5600,
+      "stereo_width": 0.55,
+      "excerpt_position": 0.0,
+      "note": "Recorded small piston-engine pulses and pusher-propeller airflow."
+    }
+  ],
+  "processing": {
+    "sample_rate": 44100,
+    "idle_seconds": 8,
+    "power_seconds": 11,
+    "guard_seconds": 0.12,
+    "crossfade_seconds": 0.65,
+    "mp3_bitrate": "160k",
+    "synthesis": "none",
+    "normalization": "Slow bounded gain leveling, RMS targets, and peak headroom; no oscillator, artificial wail, or generated tonal layer."
+  },
+  "review": {
+    "source_pages": "Individual official DVIDS B-Roll pages marked PUBLIC DOMAIN; natural aircraft activity documented by source descriptions and inspected frames.",
+    "auditory_acceptance": "Not performed: the active review model cannot perceive audio tool blocks. A human listening pass is still required to confirm absence of incidental speech, music, gunfire, and subjective loop quality.",
+    "notices": [
+      "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.",
+      "No source agency or service endorses Horizon of Aces."
+    ]
+  }
+}

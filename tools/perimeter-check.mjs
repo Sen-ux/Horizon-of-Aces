@@ -78,6 +78,18 @@ function sourceOracle(base){
 
 function point(value){return Array.isArray(value)?new T.Vector3(...value):value.clone();}
 function xzNormal(value){return Array.isArray(value)?new T.Vector2(...value):value.clone();}
+function runwayClearance(runway,p){
+  if(runway.isEmpty())return Infinity;
+  const width=runway.max.x-runway.min.x,depth=runway.max.z-runway.min.z;
+  if(depth>width*3)return Math.max(runway.min.x-p.x,p.x-runway.max.x);
+  if(width>depth*3)return Math.max(runway.min.z-p.z,p.z-runway.max.z);
+  return Infinity;
+}
+function distanceToSpanXZ(p,span){
+  const a=point(span.a),b=point(span.b),dx=b.x-a.x,dz=b.z-a.z,length=dx*dx+dz*dz;
+  const fraction=length?Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.z-a.z)*dz)/length)):0;
+  return Math.hypot(p.x-a.x-dx*fraction,p.z-a.z-dz*fraction);
+}
 function meshInventory(group){const list=[];group.traverse(o=>{if(o.isMesh)list.push(o);});return list;}
 const ownedDisposals=new Map;
 function trackResource(resource){if(!resource?.addEventListener||ownedDisposals.has(resource))return;ownedDisposals.set(resource,0);resource.addEventListener('dispose',()=>ownedDisposals.set(resource,ownedDisposals.get(resource)+1));}
@@ -95,7 +107,7 @@ function finiteBounds(mesh,label){
 
 const scene=new T.Scene,camera=new T.PerspectiveCamera(43,1.6,.1,4000),terrain=createTerrain({scene}),perimeter=createBasePerimeter({scene});
 camera.position.set(-55,15,58);camera.lookAt(0,0,0);camera.updateMatrixWorld(true);
-const report={scope:'CPU geometry, actual source placement, budgets and disposal; no GPU/FPS measurement',fielded:[],excluded:[],sampledFencePoints:0,postChecks:0,frameBufferChecks:0};
+const report={scope:'CPU geometry, actual source placement, budgets and disposal; no GPU/FPS measurement',height:3.2,crownRise:.65,minimumPavementSetback:60,fielded:[],excluded:[],sampledFencePoints:0,postChecks:0,collisionSpans:0,frameBufferChecks:0};
 
 for(const [name,definition] of Object.entries(BASES)){
   const base=loadBase(name);scene.add(base.g);scene.updateMatrixWorld(true);
@@ -106,6 +118,7 @@ for(const [name,definition] of Object.entries(BASES)){
   if(definition.x){
     assert.equal(perimeter.group.visible,false,name+' is a proposed setting');
     assert.equal(meshInventory(perimeter.group).length,0,name+' creates no fence geometry');
+    assert.equal(perimeter.getCollisionSpans().length,0,name+' creates no invisible fence collisions');
     for(const prior of originalFences)assert.equal(prior.object.visible,prior.visible,name+' keeps original proposal artwork visible');
     report.excluded.push(name);base.dispose();continue;
   }
@@ -113,11 +126,16 @@ for(const [name,definition] of Object.entries(BASES)){
   assert.ok(Array.isArray(segments)&&segments.length>20,name+' has a substantial perimeter');
   assert.ok(Array.isArray(posts)&&posts.length>20,name+' has supported fence spans');
   assert.ok(Array.isArray(gates)&&gates.length>0,name+' retains an access opening');
+  assert.equal(stats.height,3.2,name+' uses the enlarged security fence');
+  assert.equal(stats.totalHeight,3.85,name+' includes the raised angled crown');
+  assert.equal(stats.runwayClearance,60,name+' advertises the measured pavement setback');
   assert.equal(stats.wireStrands,3,name+' has three security-wire strands');
   assert.ok(stats.barbInstances>0,name+' has actual barb geometry');
   for(const prior of originalFences)assert.equal(prior.object.visible,false,name+' replaces original coarse fencing without overlap');
   const parking=base.meta.b;
-  for(const segment of segments){
+  let nearestPavement=Infinity;
+  const physicalSpans=[...segments,...gates.flatMap(g=>g.leaves)];
+  for(const segment of physicalSpans){
     const a=point(segment.a),b=point(segment.b),length=a.distanceTo(b);
     assert.ok(length>.05&&length<8,name+' spans stay bounded');
     const count=Math.max(4,Math.ceil(length/.4));
@@ -126,11 +144,12 @@ for(const [name,definition] of Object.entries(BASES)){
       assert.ok(floor,name+' fence stays on a supplied ground surface');
       assert.notEqual(floor.layer,50,name+' fence does not cross water');
       assert.notEqual(floor.layer,9,name+' fence does not cross runway asphalt');
-      if(!oracle.runway.isEmpty()){
-        const runway=oracle.runway,width=runway.max.x-runway.min.x,depth=runway.max.z-runway.min.z;
-        if(depth>width*3)assert.ok(p.x<=runway.min.x-20||p.x>=runway.max.x+20,name+' keeps the full runway approach corridor clear');
-        else if(width>depth*3)assert.ok(p.z<=runway.min.z-20||p.z>=runway.max.z+20,name+' keeps the full runway approach corridor clear');
-      }
+      const outer=p.clone().add(new T.Vector3(segment.normal[0]*.75,3.85,segment.normal[1]*.75));
+      // Include the wider uprights/footings and crown steel, not just the line
+      // through panel centres, in the independent pavement-distance oracle.
+      const clearance=Math.min(runwayClearance(oracle.runway,p)-.14,runwayClearance(oracle.runway,outer)-.052);
+      nearestPavement=Math.min(nearestPavement,clearance);
+      assert.ok(clearance>=60-epsilon,name+' keeps all fence and open-gate steel at least 60 m from runway pavement: '+clearance);
       assert.ok(!(p.x>parking[0]-1&&p.x<parking[1]+1&&p.z>parking[2]-1&&p.z<parking[3]+1),name+' fence clears the vehicle parking envelope');
       for(const {box,part} of oracle.boxes)assert.ok(!(p.x>box.min.x+.03&&p.x<box.max.x-.03&&p.z>box.min.z+.03&&p.z<box.max.z-.03&&box.max.y>p.y+.15),name+' fence crosses source '+part+' at '+JSON.stringify(p.toArray())+' within '+JSON.stringify([box.min.toArray(),box.max.toArray()]));
       report.sampledFencePoints++;
@@ -141,18 +160,37 @@ for(const [name,definition] of Object.entries(BASES)){
     assert.ok(floor&&floor.layer!==50,name+' post has ground support');
     const expected=relief?.height??floor.y;
     assert.ok(Math.abs(position.y-expected)<.16,name+' post follows the rendered ground height');
-    assert.ok(tip.y>top.y+.15,name+' security outrigger rises above the upright');
-    assert.ok(outward.dot(normal)>.2,name+' security outrigger leans outward');
+    assert.ok(Math.abs(top.y-position.y-3.2)<epsilon,name+' upright is 3.2 m above ground');
+    assert.ok(Math.abs(tip.y-top.y-.65)<epsilon,name+' security outrigger rises 0.65 m above the upright');
+    assert.ok(Math.abs(outward.dot(normal)-.75)<epsilon,name+' security outrigger reaches 0.75 m outward');
     assert.ok(Math.abs(outward.x*normal.y-outward.y*normal.x)<.04,name+' outrigger follows the outward normal');
     if(!post.gate){const [x0,x1,z0,z1]=stats.bounds;assert.ok(normal.dot(new T.Vector2(position.x-(x0+x1)/2,position.z-(z0+z1)/2))>0,name+' security overhang faces away from the compound');}
     report.postChecks++;
   }
+  const collisions=perimeter.getCollisionSpans();
+  assert.equal(collisions.length,physicalSpans.length,name+' every physical panel and open gate leaf has one walker collision span');
+  assert.strictEqual(perimeter.getCollisionSpans(),collisions,name+' exposes cached collision data');
+  for(let i=0;i<collisions.length;i++){
+    const collision=collisions[i],source=physicalSpans[i];
+    assert.deepEqual(collision.a,source.a,name+' collision follows the rendered start point');
+    assert.deepEqual(collision.b,source.b,name+' collision follows the rendered end point');
+    assert.ok(collision.bottom<=Math.min(source.a[1],source.b[1]),name+' collision reaches the ground');
+    assert.ok(collision.top>=Math.max(source.a[1],source.b[1])+3.85-epsilon,name+' collision reaches the security crown');
+    assert.ok(collision.radius>=.1&&collision.radius<=.2,name+' collision includes upright width without sealing the gate');
+    assert.equal(collision.kind,i<segments.length?'fence':'open-gate-leaf');
+  }
+  report.collisionSpans+=collisions.length;
   for(const gate of gates){
     const a=point(gate.a),b=point(gate.b),center=a.clone().lerp(b,.5),length=a.distanceTo(b),direction=b.clone().sub(a),nearest=new T.Vector3;
-    assert.ok(length>=4,name+' access opening admits service vehicles');
+    assert.ok(Math.abs(Math.hypot(b.x-a.x,b.z-a.z)-9)<epsilon,name+' access opening remains nine metres wide');
+    assert.equal(gate.openAngle,90,name+' access leaves stay fully open');
     for(const segment of segments){
       const p=point(segment.a).lerp(point(segment.b),.5),fraction=Math.max(0,Math.min(1,p.clone().sub(a).dot(direction)/direction.lengthSq()));nearest.copy(a).addScaledVector(direction,fraction);
       assert.ok(!(p.distanceTo(nearest)<.12&&p.distanceTo(center)<length*.5-.15),name+' access opening is not sealed by a fence panel');
+    }
+    for(let offset=-5;offset<=5;offset+=.25){
+      const p=center.clone().add(new T.Vector3(gate.normal[0]*offset,0,gate.normal[1]*offset));
+      for(const collision of collisions)assert.ok(distanceToSpanXZ(p,collision)>.32+collision.radius,name+' a walker can cross the gate centre without a phantom fence collision');
     }
   }
   const meshes=meshInventory(perimeter.group);
@@ -164,16 +202,20 @@ for(const [name,definition] of Object.entries(BASES)){
   for(let q=0;q<4;q++){perimeter.update({camera,quality:q});quality.push({level:q,draws:perimeter.stats.visibleDrawCalls,triangles:perimeter.stats.visibleTriangles});}
   assert.ok(quality[3].draws<=quality[0].draws,name+' lower detail does not add draw submissions');
   perimeter.setVisible(false);perimeter.update({camera,quality:0});assert.equal(perimeter.group.visible,false);perimeter.setVisible(true);perimeter.update({camera,quality:0});assert.equal(perimeter.group.visible,true);
-  report.fielded.push({name,segments:segments.length,posts:stats.posts,outriggers:posts.length,gates:gates.length,barbs:stats.barbInstances,meshes:meshes.length,quality});
+  assert.strictEqual(perimeter.getCollisionSpans(),collisions,name+' render detail and visibility preserve the cached physical collisions');
+  assert.equal(collisions.length,physicalSpans.length,name+' render detail does not remove walker barriers');
+  report.fielded.push({name,segments:segments.length,posts:stats.posts,outriggers:posts.length,gates:gates.length,barbs:stats.barbInstances,nearestPavement:Number.isFinite(nearestPavement)?+nearestPavement.toFixed(3):null,bounds:stats.bounds,collisions:collisions.length,meshes:meshes.length,quality});
   perimeter.setEnvironment({name:'studio'});
+  assert.equal(collisions.length,0,name+' location exit clears previous collision spans');
   for(const prior of originalFences)assert.equal(prior.object.visible,prior.visible,name+' restores the original fence visibility on location exit');
   base.dispose();
 }
-for(const name of ['studio','sky','sea','space']){perimeter.setEnvironment({name});assert.equal(perimeter.group.visible,false);assert.equal(meshInventory(perimeter.group).length,0);report.excluded.push(name);}
+for(const name of ['studio','sky','sea','space']){perimeter.setEnvironment({name});assert.equal(perimeter.group.visible,false);assert.equal(meshInventory(perimeter.group).length,0);assert.equal(perimeter.getCollisionSpans().length,0);report.excluded.push(name);}
 terrain.dispose();perimeter.dispose();perimeter.dispose();sourceMaterial.dispose();
+assert.equal(perimeter.getCollisionSpans().length,0,'Disposal clears walker collision data');
 assert.equal(scene.children.length,0,'Disposal leaves no terrain, perimeter or base objects');
 for(const [resource,count] of ownedDisposals)assert.equal(count,1,'Each owned '+resource.type+' resource is disposed exactly once');
 report.disposedResources=ownedDisposals.size;
 assert.equal(report.fielded.length,12);assert.equal(report.excluded.length,7);
 console.log(JSON.stringify(report,null,2));
-console.log('PASS: operational scope, actual ground/water/runway/building clearances, relief anchoring, outward military fence tops, access openings, finite bounds, static buffers, quality budgets and cleanup.');
+console.log('PASS: operational scope, enlarged fence dimensions, 60 m pavement and approach clearance, actual ground/water/building clearances, relief anchoring, outward military fence tops, open-gate walker collisions, finite bounds, static buffers, quality budgets and cleanup.');

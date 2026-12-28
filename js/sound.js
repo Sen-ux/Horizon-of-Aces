@@ -1,18 +1,67 @@
-/* Sound desk: one switch that silences everything, and the short effects (guns in the hangar, effect previews).
-   Effects are drawn in code from the calibre and type written on the record. They are sound design for a fictional archive,
-   not recordings, and they hold no real weapon data. Nothing here plays until someone presses a button. */
+/* Sound desk: master mute and short previews. Aircraft guns use the local recorded
+   bank credited in docs/GUN_AUDIO_SOURCES.md. Several fictional mechanisms use
+   explicitly documented sample edits. Ground and non-gun effects retain the
+   archive's procedural sound design. Nothing plays until someone presses a button. */
 'use strict';
 const Mix=(()=>{let off=store.get('mute',false);const live=new Set,subs=new Set;
 const paint=()=>{const b=document.getElementById('b-sound');if(b){b.hidden=!live.size&&!off;b.classList.toggle('live',!!live.size&&!off);b.setAttribute('aria-pressed',off);const t=off?'Turn sound back on (press S)':'Mute all sound (press S)';b.title=t;b.setAttribute('aria-label',t)}subs.forEach(f=>f(off,live))};
 return{get off(){return off},get live(){return[...live]},toggle(v){off=typeof v==='boolean'?v:!off;store.set('mute',off);paint();toast(off?'All sound muted':'Sound on')},/* who is making a noise right now */active(k,on){if(on===live.has(k))return;on?live.add(k):live.delete(k);paint()},on(f){subs.add(f);return()=>subs.delete(f)},paint}})();
 window.Mix=Mix;
 
-const Fx=(()=>{let ctx,out,wet,vol=store.get('fx-vol',.55),cur=null;const bufs=new Map;
+const Fx=(()=>{let ctx,out,wet,vol=store.get('fx-vol',.55),cur=null,request=0;const bufs=new Map;
+/* The canon's gun labels stay in equipment.js. These are source-family mappings,
+   not assertions that a fictional calibre is an exact real-world weapon. */
+const AIR_GUNS={
+ 'sf-25':'rotary-six-27','sf-25k':'rotary-six-27','ca-22':'rotary-six-27','ca-24':'rotary-six-27','ea-24':'rotary-six-27','gp-27':'rotary-six-27',
+ 'sa-15':'rotary-six-30','acg-30':'rotary-six-30',
+ 'ca-29':'rotary-four','ca-29n':'rotary-four','ca-29d':'rotary-four','ga-10':'rotary-seven',
+ 'sf-61':'revolver-30','sf-61m':'revolver-30','xsf-61':'revolver-30','ca-36':'revolver-30','ea-ca-36':'revolver-30','ca-47':'revolver-30',
+ 'ca-18':'revolver-27','ca-18m':'revolver-27','ca-17':'revolver-27',
+ 'ca-43':'single-30','ca-43m':'single-30','ca-43r':'single-30','ca-43m-voss':'single-30','xsf-92':'single-30',
+ 'if-31':'single-35','sa-34':'single-35','sf-52':'revolver-35','xsf-90':'revolver-35','tr-9':'twin-27','ah-64':'chain-30'
+};
+const RECORDINGS=Object.freeze(Object.fromEntries([
+ ['rotary-six-27','593484',true],['rotary-six-30','593484',true],
+ ['rotary-four','621072',true],['rotary-seven','593485',true],
+ ['chain-30','823876',false],['single-30','823876',true],['single-35','823876',true],
+ ['revolver-27','823876',true],['revolver-30','823876',true],['revolver-35','823876',true],['twin-27','823876',true]
+].map(([family,sourceId,adapted])=>[family,Object.freeze({family,sourceId,adapted,path:'assets/audio/guns/'+family+'.wav?v=1'})])));
+function recording(id,text=''){
+ let family=AIR_GUNS[id];
+ if(!family){const mm=+(/(\d+)\s*mm/i.exec(text)||[])[1];
+  if(/seven-barrel rotary/i.test(text))family='rotary-seven';
+  else if(/four-barrel rotary/i.test(text))family='rotary-four';
+  else if(/six-barrel rotary/i.test(text))family=mm>=30?'rotary-six-30':'rotary-six-27';
+  else if(/revolver/i.test(text))family=mm>=35?'revolver-35':mm>=30?'revolver-30':'revolver-27';
+  else if(/twin-barrel/i.test(text))family='twin-27';
+  else if(/chain gun|chin turret/i.test(text))family='chain-30';
+  else if(/single-barrel/i.test(text))family=mm>=35?'single-35':'single-30';
+ }
+ return RECORDINGS[family]||null;
+}
+/* Fetching is harmless prewarming: it creates no AudioContext. Concurrent warm,
+   ready and fire calls share bytes/decodes; a failed request can be retried. */
+const files=new Map,decoded=new Map,decoding=new Map;
+function readRecording(rec){
+ if(!files.has(rec.path)){
+  const job=(async()=>{const response=await fetch(rec.path);if(!response.ok)throw new Error('Gun preview HTTP '+response.status);const data=await response.arrayBuffer();if(data.byteLength<44)throw new Error('Empty gun preview');return data})();
+  files.set(rec.path,job);job.catch(()=>{if(files.get(rec.path)===job)files.delete(rec.path)});
+ }
+ return files.get(rec.path);
+}
+function recordedBuffer(rec){
+ if(decoded.has(rec.path))return Promise.resolve(decoded.get(rec.path));
+ if(!decoding.has(rec.path)){
+  const job=(async()=>{const bytes=await readRecording(rec),b=await ctx.decodeAudioData(bytes.slice(0));if(!b.length||!Number.isFinite(b.duration))throw new Error('Invalid gun preview');decoded.set(rec.path,b);return b})();
+  decoding.set(rec.path,job);job.then(()=>decoding.delete(rec.path),()=>{decoding.delete(rec.path);files.delete(rec.path)});
+ }
+ return decoding.get(rec.path);
+}
 const rnd=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h=h||1;return()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return(h>>>0)/4294967296}};
 const level=()=>Mix.off?0:vol*.9;
 function init(){if(ctx)return;ctx=new(window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=level();const c=ctx.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=18;c.ratio.value=4;c.attack.value=.002;c.release.value=.18;out.connect(c);c.connect(ctx.destination);
  /* the answer from open ground, with two hangar fronts further off */
- const S=ctx.sampleRate,n=S*1.5|0,b=ctx.createBuffer(2,n,S),r=rnd('field');for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const t=i/S;y+=((r()*2-1)-y)*(.30*Math.exp(-t*1.8)+.035);let g=Math.exp(-t*4.2)*.5;for(const[a,l]of[[.17+k*.012,.55],[.37-k*.016,.34]])g+=t>a?l*Math.exp(-(t-a)*13):0;d[i]=t<.012?0:y*g}}wet=ctx.createConvolver();wet.buffer=b;const w=ctx.createGain();w.gain.value=.55;wet.connect(w);w.connect(out);Mix.on(()=>out.gain.setTargetAtTime(level(),ctx.currentTime,.02))}
+ const S=ctx.sampleRate,n=S*1.5|0,b=ctx.createBuffer(2,n,S),r=rnd('field');for(let k=0;k<2;k++){const d=b.getChannelData(k);let y=0;for(let i=0;i<n;i++){const t=i/S;y+=((r()*2-1)-y)*(.30*Math.exp(-t*1.8)+.035);let g=Math.exp(-t*4.2)*.5;for(const[a,l]of[[.17+k*.012,.55],[.37-k*.016,.34]])g+=t>a?l*Math.exp(-(t-a)*13):0;d[i]=t<.012?0:y*g}}wet=ctx.createConvolver();wet.buffer=b;const w=ctx.createGain();w.gain.value=.55;wet.connect(w);w.connect(out);Mix.on(off=>{out.gain.setTargetAtTime(level(),ctx.currentTime,.02);if(off)stop(true)})}
 /* gun: "30 mm six-barrel rotary gun ..." -> a sound of its own */
 function gunSpec(text,id){const r=rnd(id+'g'),mm=+(/(\d+) mm/.exec(text)||[0,30])[1],rot=/rotary/.test(text),n={four:4,six:6,seven:7,twin:2}[(/(\w+)-barrel/.exec(text)||[])[1]]||1,k=30/mm;
  return{mm,rate:(rot?n===7?58:n===4?54:66:n===2?34:/revolver/.test(text)?25*k**.35:17*k**.4)*(.94+.12*r()),f:96*k*(.90+.20*r()),b:(1500+900*r())*k**.6,m:1800+1600*r(),rot,tone:.8+.4*r(),z:(3000+2600*r())*k**.35,cry:(132+118*r())*k**.8,x:[1.4142,1.0595,1.1225][r()*3|0]}}
@@ -43,10 +92,46 @@ const MADE={gun:(S,e)=>burst(S,gunSpec(GUN[e.id],e.id),.62,e.id),
 const RATE=44100,raws=new Map;/* the wave is worked out ahead of time, before any sound is allowed or needed */
 function wave(key,make){if(!raws.has(key)){if(raws.size>7)raws.delete(raws.keys().next().value);const d=make(RATE);/* every effect sits at the same loudness, with room above it */let m=0,q=0,u=0;for(const v of d)u+=v/d.length;for(const v of d){m=Math.max(m,Math.abs(v-u));q+=(v-u)*(v-u)/d.length}const g=Math.min(.86/Math.max(m,.05),.17/Math.sqrt(Math.max(q,1e-6)));for(let i=0;i<d.length;i++)d[i]=(d[i]-u)*g;raws.set(key,d)}return raws.get(key)}
 function buffer(key,make){if(!bufs.has(key)){if(bufs.size>24)bufs.delete(bufs.keys().next().value);const d=wave(key,make),b=ctx.createBuffer(1,d.length,RATE);b.getChannelData(0).set(d);bufs.set(key,b)}return bufs.get(key)}
-function stop(fast){const v=cur;cur=null;if(!v)return;const t=ctx.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,fast?.012:.05);try{v.s.stop(t+(fast?.08:.3))}catch(e){}Mix.active('fx',false)}
-async function run(key,make,delay=0){if(vol===0||document.hidden)return false;try{init();if(ctx.state!=='running')await ctx.resume();const b=buffer(key,make);stop(true);const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.connect(g);g.connect(out);g.connect(wet);const me=cur={s,g};s.onended=()=>{if(cur===me){cur=null;Mix.active('fx',false)}setTimeout(()=>{s.disconnect();g.disconnect()},60)};s.start(ctx.currentTime+delay);Mix.active('fx',true);return true}catch(e){console.warn('effect',e);return false}}
+const blocked=()=>Mix.off||vol<=0||document.hidden;
+function stop(fast){
+ ++request;const v=cur;cur=null;if(!v)return;
+ const t=ctx.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,fast?.012:.05);
+ try{v.s.stop(t+(fast?.08:.3))}catch(e){}
+ /* Also disconnect if a hidden/suspended context does not dispatch onended. */
+ v.timer=setTimeout(v.clean,fast?130:350);Mix.active('fx',false);
+}
+async function run(getBuffer,isRecording=false){
+ stop(true);const ticket=request;if(blocked())return false;
+ let me;
+ try{
+  init();const resume=ctx.state!=='running'?ctx.resume():Promise.resolve();
+  const[,b]=await Promise.all([resume,getBuffer()]);
+  if(ticket!==request||blocked())return false;
+  const s=ctx.createBufferSource(),g=ctx.createGain();me={s,g,done:false,timer:0};
+  me.clean=()=>{if(me.done)return;me.done=true;clearTimeout(me.timer);if(cur===me){cur=null;Mix.active('fx',false)}s.onended=null;s.disconnect();g.disconnect()};
+  s.buffer=b;s.connect(g);g.connect(out);
+  /* A recording already contains its real acoustic tail. Only the procedural
+     effects use the archive's artificial field/hangar reverb. */
+  if(!isRecording)g.connect(wet);
+  s.onended=me.clean;cur=me;s.start(ctx.currentTime);Mix.active('fx',true);return true;
+ }catch(e){
+  if(me)me.clean();
+  if(ticket===request&&!blocked()){console.warn('effect',e);if(isRecording)toast('Gun preview could not load. Please try again.')}
+  return false;
+ }
+}
+function gun(id,text){const rec=recording(id,text);if(!rec){stop(true);return Promise.resolve(false)}return run(()=>recordedBuffer(rec),true)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(true)});
-return{warm(id,text){try{if(!bufs.has('g-'+id))wave('g-'+id,S=>burst(S,gunSpec(text,id),1.52,id))}catch(e){}},/* prepare the gun while the door opens, so the shot is on time */
- ready(id,text){try{init();ctx.resume();buffer('g-'+id,S=>burst(S,gunSpec(text,id),1.52,id))}catch(e){}},gun:(id,text)=>run('g-'+id,S=>burst(S,gunSpec(text,id),1.52,id)),
- effect:e=>run('e-'+e.id,S=>MADE[kind(e)](S,e,rnd(e.id))),stop,kind,gunSpec,get vol(){return vol},volume(x){vol=x;store.set('fx-vol',vol);if(out)out.gain.setTargetAtTime(level(),ctx.currentTime,.03);if(!x)stop()},get busy(){return!!cur},/* for the tests: the raw wave */_wave:(k,e,t)=>k==='gun'?burst(44100,gunSpec(t,e),1.52,e):MADE[kind(e)](44100,e,rnd(e.id))}})();
+return{
+ warm(id,text){const rec=recording(id,text);return rec?readRecording(rec).then(()=>true,()=>false):Promise.resolve(false)},
+ /* Resume on the user's fire action, then decode while the gun door opens. */
+ async ready(id,text){const rec=recording(id,text);if(!rec||blocked())return false;try{init();await Promise.all([ctx.state!=='running'?ctx.resume():Promise.resolve(),recordedBuffer(rec)]);return true}catch(e){return false}},
+ gun,recording,
+ effect:e=>/^(gp-27|acg-30)$/.test(e.id)?gun(e.id,GUN[e.id]):run(()=>buffer('e-'+e.id,S=>MADE[kind(e)](S,e,rnd(e.id)))),
+ stop,kind,gunSpec,get vol(){return vol},
+ volume(x){vol=Math.max(0,Math.min(1,Number(x)||0));store.set('fx-vol',vol);if(out)out.gain.setTargetAtTime(level(),ctx.currentTime,.03);if(!vol)stop()},
+ get busy(){return!!cur},
+ /* Procedural effect fixtures only: aircraft paths never call burst/cry. */
+ _wave:(k,e)=>k==='gun'||/^(gp-27|acg-30)$/.test(e?.id)?null:MADE[kind(e)](44100,e,rnd(e.id))
+}})();
 window.Fx=Fx;

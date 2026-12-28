@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "collection": "HOA woodland",
+  "source": {
+    "title": "Low Poly Tree Scene Free",
+    "author": "Nicholas-3D (@Nicholas01)",
+    "url": "https://sketchfab.com/3d-models/low-poly-tree-scene-free-89daa5e21f0d4f08a59dba0d566e88bd",
+    "licenseLabel": "CC Attribution",
+    "licenseVersionVerified": true,
+    "archive": "low-poly-tree-scene-free.zip",
+    "archiveSha256": "ae3abde7ff612def445603db7fa04389e425c375913a134c52cd50d61a5ceab1",
+    "blendSha256": "4331dd1f69454c2050fcbc0cae4d746415da6d44025f4eb155e1f86b96f752ab",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseVerificationUrl": "https://api.sketchfab.com/v3/models/89daa5e21f0d4f08a59dba0d566e88bd",
+    "licenseVerifiedDate": "2026-12-28",
+    "sourceNotice": "NoAI"
+  },
+  "coordinateSystem": "glTF Y-up",
+  "metresPerUnit": 1,
+  "files": [
+    {
+      "file": "grass-clump.glb",
+      "bytes": 700432,
+      "sha256": "c42301fc3a57be7b2dbd907b8e5a632dd57189dc7d4b03a60c294a3419d59237",
+      "triangles": 80,
+      "vertices": 160,
+      "meshCount": 1,
+      "materialCount": 1,
+      "textures": [
+        {
+          "name": "grass-normal",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 255937,
+          "mode": "RGB"
+        },
+        {
+          "name": "grass-base",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 430632,
+          "mode": "RGBA"
+        }
+      ],
+      "materials": [
+        {
+          "name": "Woodland_Grass",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "pbr": {
+            "baseColorTexture": {
+              "index": 1
+            },
+            "metallicFactor": 0,
+            "roughnessFactor": 0.7799999713897705
+          },
+          "normal": {
+            "index": 0
+          }
+        }
+      ],
+      "meshes": [
+        {
+          "name": "GrassClump_Grass_Geometry",
+          "triangles": 80,
+          "vertices": 160
+        }
+      ],
+      "extensionsUsed": [],
+      "variants": [
+        {
+          "name": "GrassClump",
+          "heightMetres": 0.3,
+          "localBounds": {
+            "min": [
+              -0.3454546332359314,
+              0.0,
+              -0.3341923654079437
+            ],
+            "max": [
+              0.3413597047328949,
+              0.30000001192092896,
+              0.36163628101348877
+            ]
+          },
+          "dimensionsMetres": [
+            0.6868143379688263,
+            0.30000001192092896,
+            0.6958286464214325
+          ],
+          "collectionTranslation": [
+            0,
+            0,
+            0
+          ],
+          "resetRootPositionBeforePlacement": false,
+          "triangles": 80,
+          "parts": [
+            {
+              "name": "GrassClump_Grass",
+              "sourceObject": "Grass_B_Low_Dense",
+              "triangles": 80,
+              "vertices": 160,
+              "material": "Woodland_Grass"
+            }
+          ],
+          "recommendedRole": "instanced ground clump; alpha-card grass"
+        }
+      ]
+    },
+    {
+      "file": "trees.glb",
+      "bytes": 6497216,
+      "sha256": "46c4409e6a9ce8c7a2fde334649cd32dcaf9a4fff32034d4341448b9a3457022",
+      "triangles": 6405,
+      "vertices": 9273,
+      "meshCount": 4,
+      "materialCount": 2,
+      "textures": [
+        {
+          "name": "bark-normal",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 2625291,
+          "mode": "RGB"
+        },
+        {
+          "name": "bark-base",
+          "mimeType": "image/jpeg",
+          "dimensions": [
+            2048,
+            2048
+          ],
+          "bytes": 1541148,
+          "mode": "RGB"
+        },
+        {
+          "name": "bark-roughness",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 732801,
+          "mode": "RGB"
+        },
+        {
+          "name": "leaf-normal",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 442947,
+          "mode": "RGB"
+        },
+        {
+          "name": "leaf-base",
+          "mimeType": "image/png",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 478088,
+          "mode": "RGBA"
+        }
+      ],
+      "materials": [
+        {
+          "name": "Woodland_Bark",
+          "alphaMode": "OPAQUE",
+          "alphaCutoff": null,
+          "doubleSided": false,
+          "pbr": {
+            "baseColorTexture": {
+              "index": 1
+            },
+            "metallicFactor": 0,
+            "metallicRoughnessTexture": {
+              "index": 2
+            }
+          },
+          "normal": {
+            "index": 0
+          }
+        },
+        {
+          "name": "Woodland_Leaves",
+          "alphaMode": "MASK",
+          "alphaCutoff": 0.5,
+          "doubleSided": true,
+          "pbr": {
+            "baseColorTexture": {
+              "index": 4
+            },
+            "metallicFactor": 0,
+            "roughnessFactor": 0.6800000071525574
+          },
+          "normal": {
+            "index": 3
+          }
+        }
+      ],
+      "meshes": [
+        {
+          "name": "BroadleafTree_Bark_Geometry",
+          "triangles": 2775,
+          "vertices": 2286
+        },
+        {
+          "name": "BroadleafTree_Foliage_Geometry",
+          "triangles": 1824,
+          "vertices": 3648
+        },
+        {
+          "name": "SlenderTree_Bark_Geometry",
+          "triangles": 276,
+          "vertices": 279
+        },
+        {
+          "name": "SlenderTree_Foliage_Geometry",
+          "triangles": 1530,
+          "vertices": 3060
+        }
+      ],
+      "extensionsUsed": [],
+      "variants": [
+        {
+          "name": "BroadleafTree",
+          "heightMetres": 10,
+          "localBounds": {
+            "min": [
+              -3.4030098915100098,
+              0.0,
+              -4.240928649902344
+            ],
+            "max": [
+              3.8054661750793457,
+              10.0,
+              3.718428134918213
+            ]
+          },
+          "dimensionsMetres": [
+            7.2084760665893555,
+            10.0,
+            7.959356784820557
+          ],
+          "collectionTranslation": [
+            -6,
+            0,
+            0
+          ],
+          "resetRootPositionBeforePlacement": true,
+          "triangles": 4599,
+          "parts": [
+            {
+              "name": "BroadleafTree_Bark",
+              "sourceObject": "Bark.001",
+              "triangles": 2775,
+              "vertices": 2262,
+              "material": "Woodland_Bark"
+            },
+            {
+              "name": "BroadleafTree_Foliage",
+              "sourceObject": "Leaves",
+              "triangles": 1824,
+              "vertices": 3648,
+              "material": "Woodland_Leaves"
+            }
+          ],
+          "recommendedRole": "foreground and middle distance; leaf-card foliage"
+        },
+        {
+          "name": "SlenderTree",
+          "heightMetres": 8,
+          "localBounds": {
+            "min": [
+              -2.6067678928375244,
+              0.0,
+              -2.357224702835083
+            ],
+            "max": [
+              2.2499685287475586,
+              7.999999523162842,
+              2.3849830627441406
+            ]
+          },
+          "dimensionsMetres": [
+            4.856736421585083,
+            7.999999523162842,
+            4.742207765579224
+          ],
+          "collectionTranslation": [
+            6,
+            0,
+            0
+          ],
+          "resetRootPositionBeforePlacement": true,
+          "triangles": 1806,
+          "parts": [
+            {
+              "name": "SlenderTree_Bark",
+              "sourceObject": "Bark",
+              "triangles": 276,
+              "vertices": 279,
+              "material": "Woodland_Bark"
+            },
+            {
+              "name": "SlenderTree_Foliage",
+              "sourceObject": "Leaves.001",
+              "triangles": 1530,
+              "vertices": 3060,
+              "material": "Woodland_Leaves"
+            }
+          ],
+          "recommendedRole": "secondary and distant planting; leaf-card foliage"
+        }
+      ]
+    }
+  ]
+}

@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/site.css?v=20261228">
 <link rel="stylesheet" href="css/archive.css?v=20261228">
 <link rel="stylesheet" href="css/immersion.css?v=20261228-terrain">
+<link rel="stylesheet" href="css/bases.css?v=20261228-field-audio">
 <link rel="stylesheet" href="css/radar.css?v=20261228-2k.1">
 <script>try{var p=JSON.parse(localStorage.getItem('hoa-prefs')||'{}');document.documentElement.dataset.motion=(p.motion&&p.motion!=='auto')?p.motion:(matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full');document.documentElement.dataset.text=p.text||'m';if(p.contrast)document.documentElement.dataset.contrast='high';if(sessionStorage.getItem('hoa-boot')||p.skipIntro||document.documentElement.dataset.motion==='calm')document.documentElement.dataset.boot='done'}catch(e){document.documentElement.dataset.motion='full'}</script>
 </head>
@@ -39,7 +40,7 @@
     <span>Horizon of Aces</span>
   </a>
   <nav id="nav" aria-label="Main">
-    <a href="#home" data-r="home">Overview</a><a href="#atlas" data-r="atlas">Theatre</a><a href="#factions" data-r="factions">Factions</a><a href="#personnel" data-r="personnel">Personnel</a><a href="#armaments" data-r="armaments">Armaments</a><a href="#lattice" data-r="lattice">Lattice</a><a href="#lore" data-r="lore">World lore</a><a href="#archive" data-r="archive">Archive</a>
+    <a href="#home" data-r="home">Overview</a><a href="#atlas" data-r="atlas">Theatre</a><a href="#bases" data-r="bases">Bases</a><a href="#factions" data-r="factions">Factions</a><a href="#personnel" data-r="personnel">Personnel</a><a href="#armaments" data-r="armaments">Armaments</a><a href="#lattice" data-r="lattice">Lattice</a><a href="#lore" data-r="lore">World lore</a><a href="#archive" data-r="archive">Archive</a>
   </nav>
   <div class="tools">
     <button type="button" id="b-search" title="Search (press /)" aria-label="Search the archive"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button>
@@ -59,7 +60,7 @@
 <footer id="foot">
   <div><strong class="plate sm"><span>Horizon of Aces</span></strong><p>One sky. Divided nations. A fictional universe: every nation, person, aircraft and event here is invented.</p></div>
   <div><a href="#lore">World lore and national histories</a><a href="#lore-aviation">History of aviation</a><a href="#lore-conflicts">Wars and crises</a><a href="#archive">Chronology and glossary</a><a href="#atlas">Theatre atlas</a><button type="button" class="link" id="f-random">Open a random file</button><button type="button" class="link" id="f-keys">Keyboard shortcuts</button></div>
-  <div><p>Records describe the world as it stood on Day Zero, 17 September 2038. Labels marked proposed are design suggestions awaiting canon approval.</p><p>Engine sounds are made from recordings by <a class="in" href="https://freesound.org/people/cliftonmcarlson/" rel="noopener">cliftonmcarlson</a>, <a class="in" href="https://freesound.org/people/Terwelp/" rel="noopener">Terwelp</a> and <a class="in" href="https://freesound.org/people/Bram/" rel="noopener">Bram</a>, and for the ground vehicles by <a class="in" href="https://freesound.org/people/lonemonk/" rel="noopener">lonemonk</a>, <a class="in" href="https://freesound.org/people/Benboncan/" rel="noopener">Benboncan</a>, <a class="in" href="https://freesound.org/people/BoilingSand/" rel="noopener">BoilingSand</a>, <a class="in" href="https://freesound.org/people/Corsica_S/" rel="noopener">Corsica_S</a>, <a class="in" href="https://freesound.org/people/Stevious42/" rel="noopener">Stevious42</a>, <a class="in" href="https://freesound.org/people/phenoxy/" rel="noopener">phenoxy</a>, <a class="in" href="https://freesound.org/people/Yuval/" rel="noopener">Yuval</a>, <a class="in" href="https://freesound.org/people/wikusv/" rel="noopener">wikusv</a> and <a class="in" href="https://freesound.org/people/ceberation/" rel="noopener">ceberation</a>, changed under <a class="in" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY</a>, and by others who released theirs as CC0.</p><a href="https://github.com/Sen-ux/Horizon-of-Aces" rel="noopener">Source repository</a></div>
+  <div><p>Records describe the world as it stood on Day Zero, 17 September 2038. Labels marked proposed are design suggestions awaiting canon approval.</p><p>Ground engine recordings include work by <a class="in" href="https://freesound.org/people/Benboncan/" rel="noopener">Benboncan</a>, <a class="in" href="https://freesound.org/people/BoilingSand/" rel="noopener">BoilingSand</a>, <a class="in" href="https://freesound.org/people/ceberation/" rel="noopener">ceberation</a>, <a class="in" href="https://freesound.org/people/cliftonmcarlson/" rel="noopener">cliftonmcarlson</a>, <a class="in" href="https://freesound.org/people/Corsica_S/" rel="noopener">Corsica_S</a>, <a class="in" href="https://freesound.org/people/lonemonk/" rel="noopener">lonemonk</a>, <a class="in" href="https://freesound.org/people/phenoxy/" rel="noopener">phenoxy</a>, <a class="in" href="https://freesound.org/people/Stevious42/" rel="noopener">Stevious42</a>, <a class="in" href="https://freesound.org/people/wikusv/" rel="noopener">wikusv</a>, <a class="in" href="https://freesound.org/people/Yuval/" rel="noopener">Yuval</a> and CC0 contributors. <a class="in" href="https://github.com/Sen-ux/Horizon-of-Aces/blob/main/docs/AUDIO_CREDITS.md#retained-ground-vehicle-sound-bank" rel="noopener">Individual source licences and edits</a>.</p><p>Aircraft engine and cannon previews use adapted public-domain field recordings. <a class="in" href="https://github.com/Sen-ux/Horizon-of-Aces/blob/main/docs/AUDIO_CREDITS.md" rel="noopener">Recording sources and changes</a>.</p><p>Additional woodland, meadow and forest-floor assets: Nicholas-3D, MMC Works, 3dhdscan and Loïc Norgeot. <a class="in" href="https://github.com/Sen-ux/Horizon-of-Aces/blob/main/docs/LIVING_BASES_UPDATE.md#supplied-landscape-assets" rel="noopener">Asset credits and changes</a>.</p><a href="https://github.com/Sen-ux/Horizon-of-Aces" rel="noopener">Source repository</a></div>
 </footer>
 
 <div id="doors" aria-hidden="true"><i></i><i></i><b class="plate"><span></span></b></div>
@@ -80,20 +81,22 @@
 <script src="data/tracks.js"></script>
 <script src="data/portraits.js"></script>
 <script src="data/geo.js"></script>
-<script src="data/engines.js"></script>
+<script src="data/engines.js?v=20261228-recorded"></script>
 <script src="data/history.js?v=20261228"></script>
 <script src="data/dossiers.js?v=20261228"></script>
-<script src="js/doors.js?v=20261228-immersion"></script><script src="js/core.js?v=20261228-immersion"></script>
+<script src="data/base-tours.js?v=20261228-field-audio"></script>
+<script src="js/doors.js?v=20261228-immersion"></script><script src="js/core.js?v=20261228-field-audio"></script>
 <script src="js/portraits.js"></script>
 <script src="js/atlas.js"></script>
-<script src="js/sound.js?v=20261228-immersion"></script>
+<script src="js/sound.js?v=20261228-recorded"></script>
 <script src="js/ambience.js?v=20261228-immersion"></script>
-<script src="js/engine.js"></script>
+<script src="js/engine.js?v=20261228-recorded"></script>
 <script src="js/dossier-ui.js?v=20261228"></script>
 <script src="js/pages.js?v=20261228"></script>
+<script src="js/base-pages.js?v=20261228-field-audio"></script>
 <script src="js/lore-ui.js?v=20261228"></script>
 <script src="js/player.js?v=20261228-immersion"></script>
 <script src="js/boot.js?v=20261228-2k"></script>
-<script src="js/app.js?v=20261228-perimeter"></script>
+<script src="js/app.js?v=20261228-field-audio"></script>
 </body>
 </html>

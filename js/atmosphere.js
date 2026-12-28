@@ -13,8 +13,8 @@ const fbm=(x,z)=>noise(x,z)*.5+noise(x*2.1+3,z*2.1+3)*.27+noise(x*4.3+7,z*4.3+7)
 const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 const GLSL_NOISE=`float h2(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1.,0.)),f.x),mix(h2(i+vec2(0.,1.)),h2(i+vec2(1.,1.)),f.x),f.y);}float fb(vec2 p){return ns(p)*.5+ns(p*2.1+3.)*.27+ns(p*4.3+7.)*.15+ns(p*9.1)*.08;}`;
 const VERT=`varying vec2 vUv;varying vec3 vWorld;void main(){vUv=uv;vec4 p=modelMatrix*vec4(position,1.);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`;
-const CLOUD=`uniform float weatherTime,cloudCover,cloudOpacity;uniform vec2 weatherWind;uniform vec3 sunDirection,sunColour;varying vec2 vUv;varying vec3 vWorld;${GLSL_NOISE}
-void main(){vec2 p=vWorld.xz*.004+weatherWind*weatherTime*.0006;float f=fb(p),edge=.64-cloudCover*.28;float den=smoothstep(edge-.06,edge+.13,f);float detail=fb(p*2.2+7.);float rim=smoothstep(edge-.045,edge+.025,f)*(1.-smoothstep(edge+.025,edge+.10,f));vec3 V=normalize(cameraPosition-vWorld);float forward=pow(max(dot(-V,sunDirection),0.),8.);vec3 c=mix(vec3(.46,.54,.59),vec3(.80,.85,.87),clamp(detail*.8+.33,0.,1.));c+=sunColour*rim*(.08+forward*.18);float border=smoothstep(0.,.12,vUv.x)*smoothstep(0.,.12,1.-vUv.x)*smoothstep(0.,.12,vUv.y)*smoothstep(0.,.12,1.-vUv.y);float horizon=smoothstep(.035,.16,abs(V.y));gl_FragColor=vec4(c,den*cloudOpacity*border*horizon);
+const CLOUD=`uniform float weatherTime,cloudCover,cloudOpacity,night;uniform vec2 weatherWind;uniform vec3 sunDirection,sunColour;varying vec2 vUv;varying vec3 vWorld;${GLSL_NOISE}
+void main(){vec2 p=vWorld.xz*.004+weatherWind*weatherTime*.0006;float f=fb(p),edge=.64-cloudCover*.28;float den=smoothstep(edge-.06,edge+.13,f);float detail=fb(p*2.2+7.);float rim=smoothstep(edge-.045,edge+.025,f)*(1.-smoothstep(edge+.025,edge+.10,f));vec3 V=normalize(cameraPosition-vWorld);float forward=pow(max(dot(-V,sunDirection),0.),8.);vec3 c=mix(vec3(.46,.54,.59),vec3(.80,.85,.87),clamp(detail*.8+.33,0.,1.));c+=sunColour*rim*(.08+forward*.18);float border=smoothstep(0.,.12,vUv.x)*smoothstep(0.,.12,1.-vUv.x)*smoothstep(0.,.12,vUv.y)*smoothstep(0.,.12,1.-vUv.y);float horizon=smoothstep(.035,.16,abs(V.y));c*=mix(vec3(1.),vec3(.035,.055,.10),night);gl_FragColor=vec4(c,den*cloudOpacity*border*horizon);
 #include <colorspace_fragment>
 }`;
 const FOG=`uniform float weatherTime,fogOpacity,fogHeight,hasShadow;uniform vec2 weatherWind;uniform vec3 sunDirection,sunColour,fogColour;uniform sampler2D baseShadow;uniform mat4 baseShadowMatrix;varying vec2 vUv;varying vec3 vWorld;${GLSL_NOISE}
@@ -118,7 +118,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
  }
  function cone(parent,x,z){const g=new T.Group;box([0,.025,0],[.38,.05,.38],black,g);const c=mesh(g,primitive('cone',()=>new T.CylinderGeometry(.026,.14,.46,12)),safety,[0,.28,0]);c.receiveShadow=true;mesh(g,primitive('cone-band',()=>new T.CylinderGeometry(.068,.087,.08,12)),ivory,[0,.34,0]);g.position.set(x,0,z);parent.add(g);}
 
- const uniforms={weatherTime:{value:0},cloudCover:{value:.4},cloudOpacity:{value:.2},weatherWind:{value:new T.Vector2(.75,.27)},sunDirection:{value:new T.Vector3(-5,7,6).normalize()},sunColour:{value:new T.Color('#f4e6cf')},fogColour:{value:new T.Color('#a3b2b7')},fogOpacity:{value:.025},fogHeight:{value:2},baseShadow:{value:null},baseShadowMatrix:{value:new T.Matrix4},hasShadow:{value:0}};
+ const uniforms={night:baseUniforms.night||{value:0},weatherTime:{value:0},cloudCover:{value:.4},cloudOpacity:{value:.2},weatherWind:{value:new T.Vector2(.75,.27)},sunDirection:{value:new T.Vector3(-5,7,6).normalize()},sunColour:{value:new T.Color('#f4e6cf')},fogColour:{value:new T.Color('#a3b2b7')},fogOpacity:{value:.025},fogHeight:{value:2},baseShadow:{value:null},baseShadowMatrix:{value:new T.Matrix4},hasShadow:{value:0}};
  const cloudMaterial=material(new T.ShaderMaterial({uniforms,vertexShader:VERT,fragmentShader:CLOUD,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
  const cloud=mesh(group,keep(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2)),cloudMaterial,[0,250,0]);cloud.name='wind-driven-cloud-cover';cloud.castShadow=cloud.receiveShadow=false;cloud.frustumCulled=false;cloud.renderOrder=-5;
  const fogMaterial=material(new T.ShaderMaterial({uniforms,vertexShader:VERT,fragmentShader:FOG,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
@@ -128,7 +128,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
  const beamMaterial=material(new T.ShaderMaterial({uniforms:beamUniforms,vertexShader:VERT,fragmentShader:SHAFT,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
  const beamGeometry=keep(new T.PlaneGeometry(1,1));
  const frameQuaternion=new T.Quaternion,frameCentre=new T.Vector3,frameTarget=new T.Vector3,frameDirection=new T.Vector3,framePoint=new T.Vector3,frameSize=new T.Vector3,frameRay=new T.Ray;
- let profile=environmentProfile('studio'),vehicle=null,currentBase=null,elapsed=0,disposed=false,lastCalm=false,lastNear=true,lastHeading=null,latePlacement=false,visible=true,weatherEnabled=true,supportEnabled=true,appearanceDirty=false;
+ let profile=environmentProfile('studio'),vehicle=null,currentBase=null,elapsed=0,disposed=false,lastCalm=false,lastNear=true,lastHeading=null,latePlacement=false,visible=true,weatherEnabled=true,supportEnabled=true,appearanceDirty=false,volumetric=false;
 
  function clearVehicle(){nearEquipment.clear();distantEquipment.clear();for(const g of vehicleGeometries)g.dispose();vehicleGeometries.clear();vehicle=null;lastHeading=null;latePlacement=false;}
  function setEnvironment({name,base=null,sun=null,color=null}){
@@ -154,7 +154,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
   if(tugX>worldBox.max.x+2.5&&tugX>=centre.x+radius+2.6&&tugX<apron[1]-1){const tug=towTractor();tug.position.set(tugX,0,tugZ);tug.rotation.y=-.28;distantEquipment.add(tug);const gpu=gpuCart();gpu.position.set(tugX,0,tugZ-5.2);gpu.rotation.y=.30;distantEquipment.add(gpu);cone(distantEquipment,tugX-1.6,tugZ+2.8);cone(distantEquipment,tugX-1.6,tugZ-2.8);}
   const canopy=nodes.find(n=>/canopy/i.test(n.grp||'')||/canopy/i.test(n.label||'')||/canopy/i.test(n.o?.name||''));
   if(canopy&&sz.z<43&&!/helicopter|rotor|drone|unmanned/i.test(item.role||'')){
-   const cb=boundsInFrame(canopy.o,model),c=cb.getCenter(new T.Vector3),height=clamp(cb.min.y-.11,.8,4.8);
+   const cb=vehicle.canopyBounds??=boundsInFrame(canopy.o,model),c=cb.getCenter(new T.Vector3),height=clamp(cb.min.y-.11,.8,4.8);
    const from=new T.Vector3(bounds.min.x-3,height,c.z),dir=new T.Vector3(1,0,0),worldFrom=model.localToWorld(from.clone()),worldDir=dir.transformDirection(model.matrixWorld),ray=new T.Raycaster(worldFrom,worldDir);
    const hits=ray.intersectObject(model,true).filter(h=>h.object.userData.k!=='plume'&&h.object.visible);let port=cb.min.x;
    if(hits.length)port=model.worldToLocal(hits[0].point.clone()).x;
@@ -165,23 +165,25 @@ export function createAtmosphere({scene,baseUniforms={}}){
   /* Preserve the parked world heading; the near equipment is removed while the model turns. */
   lastHeading=q.clone();nearEquipment.updateMatrixWorld(true);distantEquipment.updateMatrixWorld(true);for(const o of distantEquipment.children)o.userData.occlusionBox=new T.Box3().setFromObject(o).expandByScalar(.25);
  }
- function update({dt=.016,time=0,camera,quality=0,calm=false,enginesRunning=false,turntable=false,gearMoving=false}={}){
+ function update({dt=.016,time=0,camera,quality=0,calm=false,enginesRunning=false,turntable=false,gearMoving=false,wind=null}={}){
   if(disposed||!visible)return {animated:false,shadowDirty:false,sunlight:1};if(!calm)elapsed+=Math.min(.1,Math.max(0,dt));uniforms.weatherTime.value=weatherEnabled?elapsed:0;if(baseUniforms.weatherTime)baseUniforms.weatherTime.value=weatherEnabled?elapsed:0;
+  if(wind?.time){uniforms.weatherTime.value=weatherEnabled?wind.time.value*(wind.speed??5)/5:0;if(baseUniforms.weatherTime)baseUniforms.weatherTime.value=uniforms.weatherTime.value;}if(wind?.direction?.value){profile.wind.copy(wind.direction.value);uniforms.weatherWind.value.copy(profile.wind);if(baseUniforms.weatherWind)baseUniforms.weatherWind.value.copy(profile.wind);}if(baseUniforms.shm)uniforms.baseShadowMatrix.value.copy(baseUniforms.shm.value);
   const level=clamp(quality|0,0,3),count=level===3?0:level===2?4:level===1?8:12;let shadowDirty=appearanceDirty;appearanceDirty=false;
   if(vehicle&&latePlacement){vehicle.model.updateWorldMatrix(true,true);const q=vehicle.model.getWorldQuaternion(frameQuaternion);if(!lastHeading||1-Math.abs(q.dot(lastHeading))>1e-6){placeSupport();shadowDirty=true;}latePlacement=false;}
-  const movingCanopy=vehicle?.nodes.some(n=>/canopy/i.test((n.grp||'')+' '+(n.label||''))&&Math.abs((n.v||0)-(n.t||0))>.005);
-  const nearOn=!!currentBase&&!enginesRunning&&!turntable&&!gearMoving&&!movingCanopy;
+  /* Access steps belong to the parked aircraft, not its moving canopy. The
+     canopy hinge must never remove them or rebuild them at the raised height. */
+  const nearOn=!!currentBase&&!enginesRunning&&!turntable&&!gearMoving;
   if(nearOn!==lastNear){nearEquipment.visible=nearOn;lastNear=nearOn;shadowDirty=true;}
   if(vehicle&&!turntable&&nearOn){const q=vehicle.model.getWorldQuaternion(frameQuaternion);if(lastHeading&&1-Math.abs(q.dot(lastHeading))>1e-5){placeSupport();shadowDirty=true;}}
   support.visible=visible&&supportEnabled&&profile.land&&isAircraft(vehicle?.item);group.visible=visible&&weatherEnabled&&profile.active;
   if(camera&&vehicle){const target=vehicle.model.localToWorld(vehicle.bounds.getCenter(frameTarget)),direction=frameDirection.copy(target).sub(camera.position),distance=direction.length(),ray=frameRay.set(camera.position,direction.normalize()),point=framePoint;for(const o of distantEquipment.children){const hit=ray.intersectBox(o.userData.occlusionBox,point),on=!hit||point.distanceTo(camera.position)>distance;if(o.visible!==on){o.visible=on;shadowDirty=true;}}}
   const r=vehicle?Math.max(10,vehicle.bounds.getSize(frameSize).length()*.35):18;
-  for(let i=0;i<fogs.length;i++){const f=fogs[i];f.visible=i<count&&profile.fog>0;if(!f.visible)continue;const a=i*2.39996,d=r+7+(i%4)*15,drift=Math.sin(elapsed*.017+i)*2.8;f.position.set(Math.cos(a)*d+drift*profile.wind.x,profile.height*.5,Math.sin(a)*d+drift*profile.wind.y);f.scale.set(23+(i%3)*8,profile.height,1);if(camera)f.rotation.y=Math.atan2(camera.position.x-f.position.x,camera.position.z-f.position.z);}
-  lampShafts.visible=level<2;for(const beam of lampShafts.children)if(camera)beam.rotation.y=Math.atan2(camera.position.x-beam.position.x,camera.position.z-beam.position.z);
+  for(let i=0;i<fogs.length;i++){const f=fogs[i];f.visible=!volumetric&&i<count&&profile.fog>0;if(!f.visible)continue;const a=i*2.39996,d=r+7+(i%4)*15,drift=Math.sin(elapsed*.017+i)*2.8;f.position.set(Math.cos(a)*d+drift*profile.wind.x,profile.height*.5,Math.sin(a)*d+drift*profile.wind.y);f.scale.set(23+(i%3)*8,profile.height,1);if(camera)f.rotation.y=Math.atan2(camera.position.x-f.position.x,camera.position.z-f.position.z);}
+  lampShafts.visible=!volumetric&&level<2;for(const beam of lampShafts.children)if(camera)beam.rotation.y=Math.atan2(camera.position.x-beam.position.x,camera.position.z-beam.position.z);
   cloud.visible=profile.active;if(camera){cloud.position.x=camera.position.x;cloud.position.z=camera.position.z;}
   amber.emissiveIntensity=calm?.45:.42+Math.pow(Math.max(0,Math.sin(elapsed*.75)),7)*.24;
   const centre=vehicle?vehicle.model.getWorldPosition(frameCentre):frameCentre.set(0,0,0),dir=profile.sun,projection=250/Math.max(.15,dir.y);
-  const x=(centre.x+dir.x*projection)*.004+profile.wind.x*elapsed*.0006,z=(centre.z+dir.z*projection)*.004+profile.wind.y*elapsed*.0006,edge=.64-profile.cover*.28;
+  const x=(centre.x+dir.x*projection)*.004+profile.wind.x*uniforms.weatherTime.value*.0006,z=(centre.z+dir.z*projection)*.004+profile.wind.y*uniforms.weatherTime.value*.0006,edge=.64-profile.cover*.28;
   const sunlight=weatherEnabled&&profile.active?1-profile.shadow*smooth(edge-.06,edge+.13,fbm(x,z)):1;
   const motionChanged=lastCalm!==calm;lastCalm=calm;
   return {animated:visible&&profile.active&&!calm&&level<3&&(weatherEnabled||supportEnabled&&support.visible),shadowDirty:shadowDirty||motionChanged,sunlight,profile};
@@ -190,5 +192,5 @@ export function createAtmosphere({scene,baseUniforms={}}){
  function setWeatherVisible(on){if(weatherEnabled!==!!on)appearanceDirty=true;weatherEnabled=!!on;group.visible=visible&&weatherEnabled&&profile.active;if(baseUniforms.cloudShadow)baseUniforms.cloudShadow.value=weatherEnabled?profile.shadow:0;if(baseUniforms.weatherTime)baseUniforms.weatherTime.value=weatherEnabled?elapsed:0;uniforms.weatherTime.value=weatherEnabled?elapsed:0;}
  function setSupportVisible(on){if(supportEnabled!==!!on)appearanceDirty=true;supportEnabled=!!on;support.visible=visible&&supportEnabled&&profile.land&&isAircraft(vehicle?.item);}
  function dispose(){if(disposed)return;disposed=true;clearVehicle();group.removeFromParent();support.removeFromParent();for(const g of allGeometries)g.dispose();for(const m of materials)m.dispose();allGeometries.clear();materials.clear();primitives.clear();}
- return {group,support,nearEquipment,distantEquipment,setEnvironment,setVehicle,clearVehicle,update,setVisible,setWeatherVisible,setSupportVisible,dispose,get profile(){return profile},get vehicle(){return vehicle}};
+ return {group,support,nearEquipment,distantEquipment,setEnvironment,setVehicle,clearVehicle,update,setVisible,setWeatherVisible,setSupportVisible,setVolumetric(on){volumetric=!!on;appearanceDirty=true;for(const f of fogs)f.visible=false;lampShafts.visible=!volumetric;},setLighting({sun,color}={}){if(sun)profile.sun.fromArray(sun).normalize();if(color)profile.colour.set(color);uniforms.sunDirection.value.copy(profile.sun);uniforms.sunColour.value.copy(profile.colour);appearanceDirty=true;},dispose,get profile(){return profile},get vehicle(){return vehicle}};
 }
