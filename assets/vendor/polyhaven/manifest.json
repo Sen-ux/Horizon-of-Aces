@@ -1,0 +1,650 @@
+[
+  {
+    "asset": "asphalt_track",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/asphalt_track/arm.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_arm_2k.jpg",
+    "source_md5": "a528253bac67e8570553c4eac14d97e8",
+    "sha256": "a2a9ee8075d6f825fc4caef6093a4ab743e0f8ffbe50ebf0b15cfaf3f78d1366",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 908812,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/asphalt_track/arm-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_arm_2k.jpg",
+    "source_md5": "a528253bac67e8570553c4eac14d97e8",
+    "sha256": "cc2dcedfe183684895f8160bfa87c767752b814d78810928fa29dcbf65f46f2a",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 137682,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/asphalt_track/arm-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_arm_2k.jpg",
+    "source_md5": "a528253bac67e8570553c4eac14d97e8",
+    "sha256": "e91cc0bfca38589d7fb902562ce62b213db00a9a90b6dae56255454b2e2f579a",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 26146,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/asphalt_track/base.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_diff_2k.jpg",
+    "source_md5": "faec159f1f29d231581c32bd256b5ede",
+    "sha256": "44d011e7ebd07354305cebd931c55d1d500f83870b591967c26b3785a0be62fb",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 1531844,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/asphalt_track/base-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_diff_2k.jpg",
+    "source_md5": "faec159f1f29d231581c32bd256b5ede",
+    "sha256": "bb7864aca720eb0cad675e1f6e6e775f4a905f4a98e7b07bc1d3c61140b72be6",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 321246,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/asphalt_track/base-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_diff_2k.jpg",
+    "source_md5": "faec159f1f29d231581c32bd256b5ede",
+    "sha256": "68d9dfecdb8c2b89d8a5f0270a536a935b589f7a2f0ddbe7e22ba5c300242a26",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 57936,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/asphalt_track/normal.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_nor_gl_2k.jpg",
+    "source_md5": "5381e78d5deda41e9ff5dd9c317bfa62",
+    "sha256": "f899ab9103f8280b3d424f549c6d630c9cfe51c274ce1e17f57730df424f4b4b",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 2013556,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/asphalt_track/normal-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_nor_gl_2k.jpg",
+    "source_md5": "5381e78d5deda41e9ff5dd9c317bfa62",
+    "sha256": "4539e3c9054292186a306087012ee63a5f9d17c0aa1921e199d8326cf8e8fe07",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 436534,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "asphalt_track",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/asphalt_track/normal-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_track/asphalt_track_nor_gl_2k.jpg",
+    "source_md5": "5381e78d5deda41e9ff5dd9c317bfa62",
+    "sha256": "815589743a9b42f117155e624ebd33f2b1ce43b157d032aa1c25f1842017b349",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 78718,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/arm.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg",
+    "source_md5": "d99c4dc230d549d6cb6cd8927920f95c",
+    "sha256": "bc63f52102e53d86b4f9463eae5e9e1b9dbe063d26ddf6a996dbf5f2ff258608",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 1405776,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/arm-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg",
+    "source_md5": "d99c4dc230d549d6cb6cd8927920f95c",
+    "sha256": "320d3ba47adb5fd67e4d52fd0f849bef7e473d5ad8c8a301402ed718038317c6",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 292410,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/arm-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_arm_2k.jpg",
+    "source_md5": "d99c4dc230d549d6cb6cd8927920f95c",
+    "sha256": "00ba3c38cf40e2820cddd4cb4ddde785c3e723784d74f593e7f9d575c4c3e507",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 68038,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/base.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "source_md5": "35e620ca791e0105e680ef775ecf719d",
+    "sha256": "2e35b2b9227861447a16f7f425666e9e6aac9bcb49f86c50e93e69054d05b961",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 717088,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/base-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "source_md5": "35e620ca791e0105e680ef775ecf719d",
+    "sha256": "b884f3ee1666b618e5436ac60e36f5014a412f059ded235fff36ab2b794a5665",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 149940,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/base-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+    "source_md5": "35e620ca791e0105e680ef775ecf719d",
+    "sha256": "46f8992bc536a02994b12f08b1f5e16738c3fbd829f1df6e119425aeaa5964b8",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 32176,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/normal.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "source_md5": "c255711a514478d91cd6e0424def0471",
+    "sha256": "0051232c7911f09fe66ced27ae1bbb49c782816023b7f5d652ee614838ec20fb",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 1443150,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/normal-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "source_md5": "c255711a514478d91cd6e0424def0471",
+    "sha256": "e64882578f5babccbd7459233e9654b5fccb70a6da8cc7bc4e0d01843afc1b24",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 383414,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "hangar_concrete_floor",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/hangar_concrete_floor/normal-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+    "source_md5": "c255711a514478d91cd6e0424def0471",
+    "sha256": "1753fcac8b5dfdf8d1018b0bad8bd2ff140f0ca43fd4fa7b004abe846bfacd2a",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 104300,
+    "author": "Dimitrios Savva",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/arm.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_arm_2k.jpg",
+    "source_md5": "d86dcfb1f4dcd8bc2c49f5cf28dd6cce",
+    "sha256": "6afe62489fb339f7303dba10805c7bf8664ad862783a837d8061a0f6133ebe3d",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 589842,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/arm-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_arm_2k.jpg",
+    "source_md5": "d86dcfb1f4dcd8bc2c49f5cf28dd6cce",
+    "sha256": "c5c24a8c3a49c5ddd0d8bcc8e3bd9f76e1dac2891c315c186bc94da04fa5fac3",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 169184,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/arm-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_arm_2k.jpg",
+    "source_md5": "d86dcfb1f4dcd8bc2c49f5cf28dd6cce",
+    "sha256": "fef0170b862bd718fa74dbe20d5c40d36a3c74cc08ad4eae25ed35e9c55a8eeb",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 49536,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/base.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg",
+    "source_md5": "68f9c94575ff3c3512be9b010eb03f0e",
+    "sha256": "479c9e2bb923b2a5aa72ab751ff6a9635c79f1bd3233f08171d85a0c3f055d5b",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 990344,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/base-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg",
+    "source_md5": "68f9c94575ff3c3512be9b010eb03f0e",
+    "sha256": "edaa4962e716400eaaf0f6e9bc8b8a64a58afda3072d27508f9308865e9abc09",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 278842,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/base-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_diff_2k.jpg",
+    "source_md5": "68f9c94575ff3c3512be9b010eb03f0e",
+    "sha256": "e761df99cf68d0c2caaf647e07b68f87b095b5b37719b47bcf4b2065a41d4cd6",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 71018,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/normal.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_nor_gl_2k.jpg",
+    "source_md5": "672bfdf5e7835fa369da6a5d1209026a",
+    "sha256": "d3c077a83a81f97d804ad2ddc3e87dfe1a7c0e80a8f91b1cec144cce952fe6c9",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 2147218,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/normal-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_nor_gl_2k.jpg",
+    "source_md5": "672bfdf5e7835fa369da6a5d1209026a",
+    "sha256": "e8595977492863ef8fec786728cf331a6094f3fd314b5f3b3d5e20b6d8b5f60c",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 513626,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "rocky_terrain_02",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/rocky_terrain_02/normal-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_terrain_02/rocky_terrain_02_nor_gl_2k.jpg",
+    "source_md5": "672bfdf5e7835fa369da6a5d1209026a",
+    "sha256": "792354793d238abb26f3557726385cb2671cab993b087ce877d10ac3f51c5b21",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 131346,
+    "author": "Amal Kumar",
+    "physicalWidthM": 90.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/sparse_grass/arm.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_arm_2k.jpg",
+    "source_md5": "d30e667f7d576bc19fface66e98f7ce2",
+    "sha256": "02327f8a8fe5994c77e7f110c23de76b24769cda9274e383f7d78070ea7af37f",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 1685028,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/sparse_grass/arm-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_arm_2k.jpg",
+    "source_md5": "d30e667f7d576bc19fface66e98f7ce2",
+    "sha256": "4a255e7b59c219cfef27860a884be450398f23bc52f0988ccaaa0de86971748b",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 484138,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "arm",
+    "file": "assets/vendor/polyhaven/sparse_grass/arm-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_arm_2k.jpg",
+    "source_md5": "d30e667f7d576bc19fface66e98f7ce2",
+    "sha256": "8b698c5a344c739d12fd84bba5350531b7d5c85715ce6cda2f4fb7590126f30e",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 125166,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/sparse_grass/base.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+    "source_md5": "b181e9c61bae87c1bb9b14eecd767d65",
+    "sha256": "122701f43ea32717ac49ab8b85886196894b0663b081263b2f09972e628ae706",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 1325274,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/sparse_grass/base-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+    "source_md5": "b181e9c61bae87c1bb9b14eecd767d65",
+    "sha256": "831fd50abb2f4d0db98d8a6276ea836c5bc7a57429f9528528971f4b2c0797b7",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 345300,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "base",
+    "file": "assets/vendor/polyhaven/sparse_grass/base-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
+    "source_md5": "b181e9c61bae87c1bb9b14eecd767d65",
+    "sha256": "fc2dd88c93f2f2de7ecc8ef91a7db1896b300d8c04c095f5364fed109d4d799a",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 84668,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/sparse_grass/normal.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
+    "source_md5": "8ec54ff3b639e6e044ea83792d7c49b0",
+    "sha256": "22eecbfa002f7581e420a764427aff4a13c3f0bf0dde6c8d1cfb356391e15950",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "bytes": 3065230,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/sparse_grass/normal-1024.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
+    "source_md5": "8ec54ff3b639e6e044ea83792d7c49b0",
+    "sha256": "2df333533f24efe426485062af58b7ab4470bfe5f3e5451699cc80c6765789bc",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "bytes": 760166,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  },
+  {
+    "asset": "sparse_grass",
+    "channel": "normal",
+    "file": "assets/vendor/polyhaven/sparse_grass/normal-512.webp",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
+    "source_md5": "8ec54ff3b639e6e044ea83792d7c49b0",
+    "sha256": "aa7b60796a4a183df3f5fa257e40ed752be5afa9c0186d310f7fa8daae6a457d",
+    "dimensions": [
+      512,
+      512
+    ],
+    "bytes": 172180,
+    "author": "Amal Kumar",
+    "physicalWidthM": 2.0,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "conversion": "JPEG to WebP at original pixel dimensions; colour quality90; data maps96; no creative alteration; filtered working variant for lower rendering budgets"
+  }
+]

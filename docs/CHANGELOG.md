@@ -1,5 +1,17 @@
 # Overhaul change log
 
+## 28 December 2026 — terrain, architecture and GPU rendering
+
+- Added source-aligned terrain relief, GPU wind grass, licensed grass accents and boulders, and distinct service stations for each base profile.
+- Added guarded curved-surface refinement across the vehicle catalogue while protecting intake boundaries, artwork, dimensions and working joints.
+- Detailed retained building surfaces and integrated CC0 hangars with footprint checks, shared materials and three distance LODs.
+- Added military security perimeter fencing to fielded base layouts, with chain-link panels, outward-angled post tops, barbed-wire strands and access gates; proposed sites remain excluded.
+- Imported CC0 scanned asphalt, concrete, grass and rocky-ground materials with genuine 2K sources and smaller direct-download working variants.
+- Added the Horizon frame/pass engine over the existing WebGL 2 backend: capped simulation, adaptive quality, cached shadows/reflections, visibility rejection and optional CPU/GPU render information.
+- Reduced repeated picking work, unused texture-array layers and static-shadow memory; fixed graphics resource, stale loading and callback ownership issues.
+- Verified all 97 vehicle models, 15 base layouts and the renderer/resource regressions. GPU frame rates remain device measurements because the review browser disables WebGL.
+- See [TERRAIN_GPU_UPDATE.md](TERRAIN_GPU_UPDATE.md) for the asset licences, measured costs, validation scope and remaining visual review limits.
+
 ## 28 December 2026 — 2K model surfaces and radar opening
 
 - Standardised the viewer's model working textures to 2048 × 2048, including liveries, while preserving original texture files, UVs and markings.

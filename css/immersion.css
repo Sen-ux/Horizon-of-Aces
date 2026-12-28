@@ -141,3 +141,8 @@ html:not([data-motion=calm]) #music-dialog[open]{animation:record-arrive .2s eas
 @media(prefers-reduced-motion:reduce){#doors,#deck,#music-dialog,.dk-strip button,.card,.pc,.history-card,#b-music .music-chevron{animation:none!important;transition:none!important}.dr-enter{transition:none!important}}
 [data-motion=calm] #doors{display:none}
 @media print{#music-dialog{display:none!important}}
+
+/* Optional measurements stay inside the control tray, clear of the model. */
+.hg-render-info{flex:1 0 100%;max-width:100%;padding:8px 10px;color:#c1d1d8;background:#101b22e8;border-left:2px solid #b89b60;font:11px/1.6 var(--mono);overflow-wrap:anywhere}
+.hg-render-info[hidden]{display:none}
+.hg-g button[data-a=render-info]{min-height:38px;font-size:.76rem}

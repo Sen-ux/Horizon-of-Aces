@@ -3,6 +3,7 @@
    supplement the existing baked base light, PMREM probes and planar reflections;
    this module does not claim to trace light paths through the scene. */
 import * as T from './vendor/three.min.js';
+import {roundedBoxGeometry,tyreProfileGeometry} from './model-refinement.js?v=20261228-terrain';
 
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const frac=n=>n-Math.floor(n);
@@ -67,10 +68,12 @@ export function createAtmosphere({scene,baseUniforms={}}){
  const cylinder=(parent,r,length,m,p,axis='y',segments=14)=>{const q=mesh(parent,primitive('c'+segments,()=>new T.CylinderGeometry(1,1,1,segments)),m,p,[r,length,r]);if(axis==='x')q.rotation.z=Math.PI/2;else if(axis==='z')q.rotation.x=Math.PI/2;return q;};
  const rod=(parent,a,b,r,m)=>{const v=new T.Vector3(...a),w=new T.Vector3(...b),q=cylinder(parent,r,v.distanceTo(w),m,v.clone().add(w).multiplyScalar(.5).toArray());q.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),w.sub(v).normalize());return q;};
  function bevel(parent,p,s,m,bevel=.06){
-  const key='b'+s.join(':')+':'+bevel;
-  const g=primitive(key,()=>{const [w,h,d]=s,b=Math.min(bevel,w*.15,h*.15,d*.15),g=new T.BoxGeometry(w,h,d,4,4,4),p=g.attributes.position,n=g.attributes.normal,v=new T.Vector3,c=new T.Vector3;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(clamp(v.x,-w/2+b,w/2-b),clamp(v.y,-h/2+b,h/2-b),clamp(v.z,-d/2+b,d/2-b));v.sub(c).normalize();n.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(b).add(c);p.setXYZ(i,v.x,v.y,v.z);}p.needsUpdate=n.needsUpdate=true;return g;});return mesh(parent,g,m,p);
+  return mesh(parent,primitive('rounded:'+s.join(':')+':'+bevel,()=>roundedBoxGeometry(s,bevel)),m,p);
  }
- function tyre(parent,x,z,r=.38,y=r){cylinder(parent,r,.27,rubber,[x,y,z],'x',20);cylinder(parent,r*.52,.285,silver,[x,y,z],'x',16);cylinder(parent,r*.22,.3,dark,[x,y,z],'x',12);}
+ function tyre(parent,x,z,r=.38,y=r){
+  mesh(parent,primitive('support-tyre-profile',()=>tyreProfileGeometry(32)),rubber,[x,y,z],[.27,r,r]);
+  cylinder(parent,r*.52,.285,silver,[x,y,z],'x',24);cylinder(parent,r*.22,.3,dark,[x,y,z],'x',16);
+ }
  function batch(parent){
   parent.updateMatrixWorld(true);const inv=parent.matrixWorld.clone().invert(),byMaterial=new Map;
   parent.traverse(o=>{if(!o.isMesh)return;let g=o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(inv,o.matrixWorld));if(g.index){const flat=g.toNonIndexed();g.dispose();g=flat;}if(!byMaterial.has(o.material))byMaterial.set(o.material,[]);byMaterial.get(o.material).push(g);});
@@ -124,6 +127,7 @@ export function createAtmosphere({scene,baseUniforms={}}){
  const beamUniforms={weatherTime:uniforms.weatherTime,strength:{value:0},colour:{value:new T.Color('#f4c992')}};
  const beamMaterial=material(new T.ShaderMaterial({uniforms:beamUniforms,vertexShader:VERT,fragmentShader:SHAFT,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false}));
  const beamGeometry=keep(new T.PlaneGeometry(1,1));
+ const frameQuaternion=new T.Quaternion,frameCentre=new T.Vector3,frameTarget=new T.Vector3,frameDirection=new T.Vector3,framePoint=new T.Vector3,frameSize=new T.Vector3,frameRay=new T.Ray;
  let profile=environmentProfile('studio'),vehicle=null,currentBase=null,elapsed=0,disposed=false,lastCalm=false,lastNear=true,lastHeading=null,latePlacement=false,visible=true,weatherEnabled=true,supportEnabled=true,appearanceDirty=false;
 
  function clearVehicle(){nearEquipment.clear();distantEquipment.clear();for(const g of vehicleGeometries)g.dispose();vehicleGeometries.clear();vehicle=null;lastHeading=null;latePlacement=false;}
@@ -162,21 +166,21 @@ export function createAtmosphere({scene,baseUniforms={}}){
   lastHeading=q.clone();nearEquipment.updateMatrixWorld(true);distantEquipment.updateMatrixWorld(true);for(const o of distantEquipment.children)o.userData.occlusionBox=new T.Box3().setFromObject(o).expandByScalar(.25);
  }
  function update({dt=.016,time=0,camera,quality=0,calm=false,enginesRunning=false,turntable=false,gearMoving=false}={}){
-  if(disposed)return {animated:false,shadowDirty:false,sunlight:1};if(!calm)elapsed+=Math.min(.1,Math.max(0,dt));uniforms.weatherTime.value=weatherEnabled?elapsed:0;if(baseUniforms.weatherTime)baseUniforms.weatherTime.value=weatherEnabled?elapsed:0;
+  if(disposed||!visible)return {animated:false,shadowDirty:false,sunlight:1};if(!calm)elapsed+=Math.min(.1,Math.max(0,dt));uniforms.weatherTime.value=weatherEnabled?elapsed:0;if(baseUniforms.weatherTime)baseUniforms.weatherTime.value=weatherEnabled?elapsed:0;
   const level=clamp(quality|0,0,3),count=level===3?0:level===2?4:level===1?8:12;let shadowDirty=appearanceDirty;appearanceDirty=false;
-  if(vehicle&&latePlacement){vehicle.model.updateWorldMatrix(true,true);const q=vehicle.model.getWorldQuaternion(new T.Quaternion);if(!lastHeading||1-Math.abs(q.dot(lastHeading))>1e-6){placeSupport();shadowDirty=true;}latePlacement=false;}
+  if(vehicle&&latePlacement){vehicle.model.updateWorldMatrix(true,true);const q=vehicle.model.getWorldQuaternion(frameQuaternion);if(!lastHeading||1-Math.abs(q.dot(lastHeading))>1e-6){placeSupport();shadowDirty=true;}latePlacement=false;}
   const movingCanopy=vehicle?.nodes.some(n=>/canopy/i.test((n.grp||'')+' '+(n.label||''))&&Math.abs((n.v||0)-(n.t||0))>.005);
   const nearOn=!!currentBase&&!enginesRunning&&!turntable&&!gearMoving&&!movingCanopy;
   if(nearOn!==lastNear){nearEquipment.visible=nearOn;lastNear=nearOn;shadowDirty=true;}
-  if(vehicle&&!turntable&&nearOn){const q=vehicle.model.getWorldQuaternion(new T.Quaternion);if(lastHeading&&1-Math.abs(q.dot(lastHeading))>1e-5){placeSupport();shadowDirty=true;}}
+  if(vehicle&&!turntable&&nearOn){const q=vehicle.model.getWorldQuaternion(frameQuaternion);if(lastHeading&&1-Math.abs(q.dot(lastHeading))>1e-5){placeSupport();shadowDirty=true;}}
   support.visible=visible&&supportEnabled&&profile.land&&isAircraft(vehicle?.item);group.visible=visible&&weatherEnabled&&profile.active;
-  if(camera&&vehicle){const target=vehicle.model.localToWorld(vehicle.bounds.getCenter(new T.Vector3)),direction=target.clone().sub(camera.position),distance=direction.length(),ray=new T.Ray(camera.position,direction.normalize()),point=new T.Vector3;for(const o of distantEquipment.children){const hit=ray.intersectBox(o.userData.occlusionBox,point),on=!hit||point.distanceTo(camera.position)>distance;if(o.visible!==on){o.visible=on;shadowDirty=true;}}}
-  const r=vehicle?Math.max(10,vehicle.bounds.getSize(new T.Vector3).length()*.35):18;
+  if(camera&&vehicle){const target=vehicle.model.localToWorld(vehicle.bounds.getCenter(frameTarget)),direction=frameDirection.copy(target).sub(camera.position),distance=direction.length(),ray=frameRay.set(camera.position,direction.normalize()),point=framePoint;for(const o of distantEquipment.children){const hit=ray.intersectBox(o.userData.occlusionBox,point),on=!hit||point.distanceTo(camera.position)>distance;if(o.visible!==on){o.visible=on;shadowDirty=true;}}}
+  const r=vehicle?Math.max(10,vehicle.bounds.getSize(frameSize).length()*.35):18;
   for(let i=0;i<fogs.length;i++){const f=fogs[i];f.visible=i<count&&profile.fog>0;if(!f.visible)continue;const a=i*2.39996,d=r+7+(i%4)*15,drift=Math.sin(elapsed*.017+i)*2.8;f.position.set(Math.cos(a)*d+drift*profile.wind.x,profile.height*.5,Math.sin(a)*d+drift*profile.wind.y);f.scale.set(23+(i%3)*8,profile.height,1);if(camera)f.rotation.y=Math.atan2(camera.position.x-f.position.x,camera.position.z-f.position.z);}
   lampShafts.visible=level<2;for(const beam of lampShafts.children)if(camera)beam.rotation.y=Math.atan2(camera.position.x-beam.position.x,camera.position.z-beam.position.z);
   cloud.visible=profile.active;if(camera){cloud.position.x=camera.position.x;cloud.position.z=camera.position.z;}
   amber.emissiveIntensity=calm?.45:.42+Math.pow(Math.max(0,Math.sin(elapsed*.75)),7)*.24;
-  const centre=vehicle?vehicle.model.getWorldPosition(new T.Vector3):new T.Vector3,dir=profile.sun,projection=250/Math.max(.15,dir.y);
+  const centre=vehicle?vehicle.model.getWorldPosition(frameCentre):frameCentre.set(0,0,0),dir=profile.sun,projection=250/Math.max(.15,dir.y);
   const x=(centre.x+dir.x*projection)*.004+profile.wind.x*elapsed*.0006,z=(centre.z+dir.z*projection)*.004+profile.wind.y*elapsed*.0006,edge=.64-profile.cover*.28;
   const sunlight=weatherEnabled&&profile.active?1-profile.shadow*smooth(edge-.06,edge+.13,fbm(x,z)):1;
   const motionChanged=lastCalm!==calm;lastCalm=calm;

@@ -18,13 +18,16 @@ Open `http://localhost:8000`. Use a local server rather than opening `index.html
 node tools/validate.mjs
 node tools/model-check.mjs
 node tools/rendering-check.mjs
+node tools/texture-check.mjs
+node tools/performance-check.mjs
+node tools/perimeter-check.mjs
 ```
 
 The first command checks the source registers, references, historical chapters, personnel dossier coverage, scripts, styles, music and model assets. The second examines the existing model geometry. Geometry checks do not replace viewing a model and testing its moving parts in a WebGL-capable browser.
 
 The deployed site is served from this repository through GitHub Pages. Preserve `.nojekyll` and relative asset paths. After publishing changes, verify the live page and the Pages deployment; a successful commit alone does not establish that a new deployment is visible yet.
 
-The latest rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
+The latest terrain, sourced assets and GPU rendering notes are in [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md). Earlier rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
 
 ## Explore
 
@@ -86,8 +89,9 @@ The header's labelled Music control and the viewer's Music dialog use the same p
 - `js/viewer.js`, `js/bases.js`, `js/xray.js`: 3D inspection and base lighting.
 - `js/rendering.js`: physical materials, water geometry and adaptive rendering budget.
 - `js/atmosphere.js`: clouds, fog, light shafts and model-aware ground equipment.
+- `js/base-perimeter.js`: terrain-following military security fencing and access gates at operational bases.
 - `js/ambience.js`: scene ambience, crossfades, visibility and mixer integration.
 
 ## Licences
 
-The bundled Three.js library is MIT licensed; Saira and B612 use the SIL Open Font Licence. Their licence files sit beside the assets. Vehicle, base, flag and emblem artwork was supplied by the project owner. Terrain, skies and 3D models were made for this site. Engine recordings and derived mixes retain the credits and licences listed in `docs/AUDIO_CREDITS.md`.
+The bundled Three.js library is MIT licensed; Saira and B612 use the SIL Open Font Licence. Their licence files sit beside the assets. Vehicle, original base, flag and emblem artwork was supplied by the project owner. The new hangar, pallet, boulder and grass-clump assets are adapted CC0 models from tevy.dev; the scanned ground surfaces are CC0 textures from Poly Haven. Source records are stored alongside those assets. See [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md) for provenance, preparation and rendering limits. Engine recordings and derived mixes retain the credits and licences listed in `docs/AUDIO_CREDITS.md`.

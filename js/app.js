@@ -127,7 +127,7 @@ async function openHangar(id){
   if(!hangar){
     h.innerHTML=Doors.html(E[id].model?.env);$('.hg-l i',h)?.style.setProperty('--p','8%');
     try{
-      hgLoad=hgLoad||import(new URL('js/viewer.js?v=20261228-2k'+(hgTry?'&try='+hgTry:''),document.baseURI).href);
+      hgLoad=hgLoad||import(new URL('js/viewer.js?v=20261228-perimeter'+(hgTry?'&try='+hgTry:''),document.baseURI).href);
       hangar=await hgLoad;
     }catch(e){hgLoad=null;console.error(e);if(mine())noHangar(id,'The viewer could not be loaded. Check the connection and try again.');return;}
   }
