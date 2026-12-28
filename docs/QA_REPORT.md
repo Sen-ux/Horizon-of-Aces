@@ -1,5 +1,7 @@
 # Test and repair report, 26 December 2026
 
+**Historical report.** The later world-lore, dossier and usability review is documented in [UX_LORE_UPDATE.md](UX_LORE_UPDATE.md). The publication and release statements below refer to this earlier correction-pack review.
+
 This answers the master correction pack. It was checked against exactly the version the pack audited, which is kept as a backup. Nothing was published and the repository was not touched.
 
 **Release gate: not fully met.** Everything that can be tested on this computer passes. The lines marked **Not tested** need your devices, your ears or your GitHub page. The lines marked **Open** need something only you can supply.

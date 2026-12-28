@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#161c21">
 <link rel="icon" href="assets/ui/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/saira-latin-standard-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261228">
+<link rel="stylesheet" href="css/archive.css?v=20261228">
 <script>try{var p=JSON.parse(localStorage.getItem('hoa-prefs')||'{}');document.documentElement.dataset.motion=(p.motion&&p.motion!=='auto')?p.motion:(matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'full');document.documentElement.dataset.text=p.text||'m';if(p.contrast)document.documentElement.dataset.contrast='high';if(sessionStorage.getItem('hoa-boot')||p.skipIntro||document.documentElement.dataset.motion==='calm')document.documentElement.dataset.boot='done'}catch(e){document.documentElement.dataset.motion='full'}</script>
 </head>
 <body>
@@ -28,7 +29,7 @@
     <span>Horizon of Aces</span>
   </a>
   <nav id="nav" aria-label="Main">
-    <a href="#home" data-r="home">Overview</a><a href="#atlas" data-r="atlas">Theatre</a><a href="#factions" data-r="factions">Factions</a><a href="#personnel" data-r="personnel">Personnel</a><a href="#armaments" data-r="armaments">Armaments</a><a href="#lattice" data-r="lattice">Lattice</a><a href="#archive" data-r="archive">Archive</a>
+    <a href="#home" data-r="home">Overview</a><a href="#atlas" data-r="atlas">Theatre</a><a href="#factions" data-r="factions">Factions</a><a href="#personnel" data-r="personnel">Personnel</a><a href="#armaments" data-r="armaments">Armaments</a><a href="#lattice" data-r="lattice">Lattice</a><a href="#lore" data-r="lore">World lore</a><a href="#archive" data-r="archive">Archive</a>
   </nav>
   <div class="tools">
     <button type="button" id="b-search" title="Search (press /)" aria-label="Search the archive"><svg viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg></button>
@@ -47,17 +48,17 @@
 
 <footer id="foot">
   <div><strong class="plate sm"><span>Horizon of Aces</span></strong><p>One sky. Divided nations. A fictional universe: every nation, person, aircraft and event here is invented.</p></div>
-  <div><a href="#archive">Chronology and glossary</a><a href="#atlas">Theatre atlas</a><button type="button" class="link" id="f-random">Open a random file</button><button type="button" class="link" id="f-keys">Keyboard shortcuts</button></div>
+  <div><a href="#lore">World lore and national histories</a><a href="#lore-aviation">History of aviation</a><a href="#lore-conflicts">Wars and crises</a><a href="#archive">Chronology and glossary</a><a href="#atlas">Theatre atlas</a><button type="button" class="link" id="f-random">Open a random file</button><button type="button" class="link" id="f-keys">Keyboard shortcuts</button></div>
   <div><p>Records describe the world as it stood on Day Zero, 17 September 2038. Labels marked proposed are design suggestions awaiting canon approval.</p><p>Engine sounds are made from recordings by <a class="in" href="https://freesound.org/people/cliftonmcarlson/" rel="noopener">cliftonmcarlson</a>, <a class="in" href="https://freesound.org/people/Terwelp/" rel="noopener">Terwelp</a> and <a class="in" href="https://freesound.org/people/Bram/" rel="noopener">Bram</a>, and for the ground vehicles by <a class="in" href="https://freesound.org/people/lonemonk/" rel="noopener">lonemonk</a>, <a class="in" href="https://freesound.org/people/Benboncan/" rel="noopener">Benboncan</a>, <a class="in" href="https://freesound.org/people/BoilingSand/" rel="noopener">BoilingSand</a>, <a class="in" href="https://freesound.org/people/Corsica_S/" rel="noopener">Corsica_S</a>, <a class="in" href="https://freesound.org/people/Stevious42/" rel="noopener">Stevious42</a>, <a class="in" href="https://freesound.org/people/phenoxy/" rel="noopener">phenoxy</a>, <a class="in" href="https://freesound.org/people/Yuval/" rel="noopener">Yuval</a>, <a class="in" href="https://freesound.org/people/wikusv/" rel="noopener">wikusv</a> and <a class="in" href="https://freesound.org/people/ceberation/" rel="noopener">ceberation</a>, changed under <a class="in" href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY</a>, and by others who released theirs as CC0.</p><a href="https://github.com/Sen-ux/Horizon-of-Aces" rel="noopener">Source repository</a></div>
 </footer>
 
 <div id="doors" aria-hidden="true"><i></i><i></i><b class="plate"><span></span></b></div>
 <dialog id="file" aria-label="Personnel file"></dialog>
-<dialog id="find" aria-label="Search the archive"><form method="dialog"><label for="q" class="sr">Search the archive</label><input id="q" type="search" autocomplete="off" placeholder="Name, callsign, aircraft, place, term"><button type="submit" class="x" aria-label="Close search">Esc</button></form><div id="hits" role="listbox" aria-label="Results"></div><p class="tip">Arrow keys to move, Enter to open.</p></dialog>
+<dialog id="find" aria-label="Search the archive"><form method="dialog"><label for="q" class="sr">Search the archive</label><input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hits" aria-describedby="search-status" autocomplete="off" placeholder="Name, callsign, aircraft, history, term"><button type="submit" class="x" aria-label="Close search">Esc</button></form><p id="search-status" class="sr" role="status" aria-live="polite"></p><div id="hits" role="listbox" aria-label="Results"></div><p class="tip">Search people, equipment and lore. Arrow keys to move, Enter to open.</p></dialog>
 <dialog id="side" aria-label="Panel"></dialog>
 <dialog id="light" aria-label="Image viewer"></dialog>
 <dialog id="part" aria-labelledby="part-h"></dialog>
-<section id="hangar" hidden aria-label="3D inspection hangar"></section>
+<section id="hangar" hidden role="dialog" aria-modal="true" aria-label="3D inspection hangar" tabindex="-1"></section>
 <div id="tray" hidden aria-label="Comparison tray"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" preload="none"></audio>
@@ -70,14 +71,18 @@
 <script src="data/portraits.js"></script>
 <script src="data/geo.js"></script>
 <script src="data/engines.js"></script>
-<script src="js/doors.js"></script><script src="js/core.js"></script>
+<script src="data/history.js?v=20261228"></script>
+<script src="data/dossiers.js?v=20261228"></script>
+<script src="js/doors.js?v=20261228"></script><script src="js/core.js?v=20261228"></script>
 <script src="js/portraits.js"></script>
 <script src="js/atlas.js"></script>
 <script src="js/sound.js"></script>
 <script src="js/engine.js"></script>
-<script src="js/pages.js"></script>
+<script src="js/dossier-ui.js?v=20261228"></script>
+<script src="js/pages.js?v=20261228"></script>
+<script src="js/lore-ui.js?v=20261228"></script>
 <script src="js/player.js"></script>
-<script src="js/boot.js"></script>
-<script src="js/app.js"></script>
+<script src="js/boot.js?v=20261228"></script>
+<script src="js/app.js?v=20261228"></script>
 </body>
 </html>

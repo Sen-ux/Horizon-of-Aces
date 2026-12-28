@@ -8,5 +8,5 @@ const t0=performance.now();const f=n=>{if(!run)return;requestAnimationFrame(f);c
  for(const p of pts){let d=(sw-p.a+Math.PI*2)%(Math.PI*2);if(t*2.5<d)continue;const e=Math.max(.13,1-d/3.4);x.fillStyle=`rgba(216,226,231,${e*.85})`;x.fillRect(cx+p[0]*k,cy+p[1]*k,1.8,1.8)}
  for(const q of HOA.points){if(q.kind!=='capital')continue;const p=[q.x-515,q.y-200],a=(Math.atan2(p[1],p[0])+Math.PI*2)%(Math.PI*2),d=(sw-a+Math.PI*2)%(Math.PI*2);if(t*2.5<d)continue;const w=q.own==='darsen'||q.own==='veyra';x.fillStyle=w?'#cf5146':'#d8a441';x.globalAlpha=Math.max(.3,1-d/4);x.beginPath();x.arc(cx+p[0]*k,cy+p[1]*k,4,0,7);x.fill();x.globalAlpha=1}
  if(t>3.3)end()};requestAnimationFrame(f);
-function end(){if(!run)return;run=0;document.documentElement.dataset.boot='done';try{sessionStorage.setItem('hoa-boot','1')}catch(e){}removeEventListener('resize',S);removeEventListener('keydown',key)}
+function end(){if(!run)return;run=0;document.documentElement.dataset.boot='done';try{sessionStorage.setItem('hoa-boot','1')}catch(e){}removeEventListener('resize',S);removeEventListener('keydown',key);if(b.contains(document.activeElement))$('#main').focus({preventScroll:true})}
 const key=e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();end()}};addEventListener('keydown',key);$('#boot-skip').onclick=end;b.onclick=end;$('#boot-skip').focus({preventScroll:true})})();

@@ -1,51 +1,88 @@
-# Horizon of Aces: world archive
+# Horizon of Aces
 
-A static website. No build step, no server code, no trackers, no external requests: open it through any web server or GitHub Pages.
+A static world archive for the Horizon of Aces setting. The website combines a theatre atlas, national and company profiles, 237 personnel files, 101 equipment records, interactive vehicle inspection, and an expanded historical collection.
 
-## Put it live
+**Website:** https://sen-ux.github.io/Horizon-of-Aces/
 
-1. On a new branch of `Sen-ux/Horizon-of-Aces` (for example `overhaul`), delete `app.js`, `data.js`, `style.css`, `assets/hero.svg` and `assets/mark.svg`, then unzip this folder over the top. There are nearly 900 files and GitHub's web page takes about 100 at a time, so GitHub Desktop or git is easier.
-2. Open a pull request, look it over, merge. GitHub Pages serves it from `/Horizon-of-Aces/`; every path is relative.
-3. To run it on your computer: `python -m http.server` in this folder, then open http://localhost:8000. Double-clicking `index.html` shows most pages, but browsers block the 3D models without a server.
+## Run and check
 
-`node tools/validate.mjs` checks canon counts and that every file the site refers to exists.
-`node tools/model-check.mjs` reads every 3D model and reports broken points, bad indices and triangles without area.
-`node tools/manifest.mjs` rewrites `docs/ASSET_STATUS.md` after you add things.
+No build step or application server is required. From the repository directory:
 
-## Add things later
+```sh
+python3 -m http.server 8000
+```
 
-| To add | Do this |
-|---|---|
-| A song | Put the file in `assets/audio/`, add a line to `data/tracks.js`. Give it a `cue` such as `atlas` and it follows that page. |
-| A finished portrait | Save a 4:5 picture as `assets/personnel/<id>.webp`, add the id to `data/portraits.js`. |
-| New base art | Replace `assets/bases/<name>.webp` and `assets/bases/thumb/<name>.webp`. These pictures are used on the country and company pages. The 3D bases are separate. |
-| The light on a 3D base | Edit that base's line in `BASES`, in `js/bases.js`: sun, haze, wetness, lamps and exposure. |
-| A different engine sound | Replace `assets/audio/engines/<id>.mp3`, keeping the layout described in `docs/AUDIO_CREDITS.md`, and update the credit there and in `data/engines.js`. |
-| A vehicle's size | Change `fit` for that vehicle in `data/equipment.js`: width, height and length multipliers. |
-| New vehicle art | Replace `assets/equipment/<id>.webp` and its `thumb`. |
-| A person, place or term | Edit one line in `data/people.js`, `data/world.js` or `data/lore.js`. |
-| The public story link | Not supplied yet, so there is no Play button. Add it to `#foot` in `index.html` and the modes section in `js/pages.js` once confirmed. |
+Open `http://localhost:8000`. Use a local server rather than opening `index.html` directly, because browsers restrict module and model loading from file URLs.
 
-## Addresses
+```sh
+node tools/validate.mjs
+node tools/model-check.mjs
+```
 
-`#home #atlas #factions #personnel #armaments #lattice #archive`, and records as `#nation-veyra`, `#company-vulture-aviation`, `#file-eleanor-mercer`, `#equip-ca-43`, `#inspect-ca-43`, `#atlas-darsen`. The old `#equipment` address still works.
+The first command checks the source registers, references, historical chapters, personnel dossier coverage, scripts, styles, music and model assets. The second examines the existing model geometry. Geometry checks do not replace viewing a model and testing its moving parts in a WebGL-capable browser.
 
-## Layout
+The deployed site is served from this repository through GitHub Pages. Preserve `.nojekyll` and relative asset paths. After publishing changes, verify the live page and the Pages deployment; a successful commit alone does not establish that a new deployment is visible yet.
 
-    index.html          page shell
-    css/site.css        all styling
-    js/core.js          helpers, preferences, router, page doors
-    js/pages.js         page templates
-    js/doors.js         hangar doors   js/xray.js   X-ray view and close-up surfaces
-    js/atlas.js         map        js/viewer.js   3D hangar
-    js/player.js        music      js/portraits.js placeholders
-    js/engine.js        engine sound   js/bases.js   the modelled bases
-    js/sound.js         master mute, gun and effect sounds
-    js/boot.js          start-up   js/app.js      search, panels, shortcuts
-    data/               the archive itself, one record per line
-    assets/             art, map, models, fonts
-    docs/               change log, asset status, canon notes, audio credits, test report
+The latest content, usability and validation notes are in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
+
+## Explore
+
+| Section | Address |
+| --- | --- |
+| Overview | `#home` |
+| Theatre atlas | `#atlas` |
+| Nations and companies | `#factions` |
+| Personnel | `#personnel` |
+| Aircraft, ground vehicles, ships and armaments | `#armaments` |
+| The civilian Lattice | `#lattice` |
+| National histories and historical collections | `#lore` |
+| Chronology, glossary and play guide | `#archive` |
+
+Records have stable links such as `#nation-veyra`, `#company-vulture-aviation`, `#file-eleanor-mercer`, `#equip-ca-43`, and `#inspect-ca-43`. Historical chapters can be linked directly, for example `#lore-veyra~aviation`, `#lore-aviation~turbines`, or `#lore-conflicts~karskan-war`.
+
+Search supports names, callsigns, aircraft, places, glossary terms, and the historical collection. Pins, list filters, recent records, 3D preferences and playback position are saved in the current browser. Display preferences can be reset separately from that saved activity.
+
+## Maintain the content
+
+| Content | Source |
+| --- | --- |
+| Original national, company and place facts | `data/world.js` |
+| Original character identity, rank, role and appearance | `data/people.js` |
+| Expanded service records, assessments and current appointments | `data/dossiers.js` |
+| National histories, wars and aviation development | `data/history.js` |
+| Equipment and model configuration | `data/equipment.js` |
+| Glossary, original timeline and play commands | `data/lore.js` |
+| Approved portrait IDs | `data/portraits.js` |
+| Music playlist and optional page cues | `data/tracks.js` |
+| Engine profiles and attribution | `data/engines.js` |
+
+The expanded histories and dossiers are authored fiction, not records about real people or countries. They retain the original identities and the Day Zero viewpoint. The civilian purpose of the Lattice, the separation between contracts and state allegiance, and the distinction between prototypes and operational fleets should remain consistent across files. See `docs/CANON_NOTES.md` for the existing source constraints.
+
+Add a finished 4:5 portrait at `assets/personnel/<id>.webp` and list its ID in `data/portraits.js`. Until then, the site uses an identification placeholder. New art should retain the established character design.
+
+The public interactive-story link has not been supplied to this repository. Add the confirmed link to the footer and the home page's play-mode section when it is available.
+
+## Music and sound
+
+The current seven tracks are user-supplied MP3s in the repository root, referenced with encoded relative URLs in `data/tracks.js`. New files can also be placed in `assets/audio/` and registered there.
+
+The compact header player collapses without replacing the audio element. It remembers the selected track and position. Page soundtrack switching is opt-in through Preferences; it is off by default so navigation continues the current track. The site attempts playback on entry and retries on the first eligible interaction if the browser requires one.
+
+Engine and effect volume controls are independent. The master mute remains available while audio is active. Engine sources and licence requirements are documented in `docs/AUDIO_CREDITS.md`.
+
+## Main presentation files
+
+- `index.html`: page shell and script order.
+- `css/site.css`: original airfield theme, atlas and hangar styling.
+- `css/archive.css`: reading views, service dossier presentation and usability refinements.
+- `js/core.js`: routing, search index, storage and navigation history.
+- `js/pages.js`: core page templates and personnel-file shell.
+- `js/lore-ui.js`: historical collection and chapter navigation.
+- `js/dossier-ui.js`: service-record sections.
+- `js/app.js`: search, menus, comparison, preferences and modal behavior.
+- `js/player.js`: continuous soundtrack playback.
+- `js/viewer.js`, `js/bases.js`, `js/xray.js`: 3D inspection.
 
 ## Licences
 
-three.js r188 (MIT) and the Saira and B612 typefaces (SIL Open Font Licence) are bundled; licence texts sit beside the files. Vehicle, base, flag and emblem artwork was supplied by the project owner. Terrain, skies and all 3D models were made for this site. Engine sounds were built from openly licensed recordings, credited in `docs/AUDIO_CREDITS.md`.
+The bundled Three.js library is MIT licensed; Saira and B612 use the SIL Open Font Licence. Their licence files sit beside the assets. Vehicle, base, flag and emblem artwork was supplied by the project owner. Terrain, skies and 3D models were made for this site. Engine recordings and derived mixes retain the credits and licences listed in `docs/AUDIO_CREDITS.md`.

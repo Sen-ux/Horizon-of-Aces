@@ -1,5 +1,15 @@
 # Overhaul change log
 
+## 28 December 2026 — world histories, service dossiers and usability
+
+- Added nine national histories with 63 chapters, ten chronology entries, eight aviation essays and five conflict studies. The collection has chapter navigation, searchable content, direct links, pins, aircraft references and links back to each nation and the atlas.
+- Expanded all 237 personnel files with individual career records, qualifications, assessments, current appointments, tasking, equipment responsibilities and professional contacts. Added dossier section navigation and a desktop print layout.
+- Refined the airfield-themed presentation with national-history cards, readable article layouts, clearer dossier hierarchy, responsive navigation and visible touch actions.
+- Repaired callsign sorting, personnel pagination restoration, direct glossary-result navigation and a deferred navigation race. Invalid inherited-property routes now show the missing-record page.
+- Improved menu and modal focus, search announcements, comparison-tray space, loading cancellation and the separation between display resets and saved activity.
+- Verified that the existing compact music player retains playback while collapsing and navigating, and restores the saved track position after a fresh load.
+- See [UX_LORE_UPDATE.md](UX_LORE_UPDATE.md) for content scope, validation results and the limits of the available WebGL review environment.
+
 Baseline: commit 21587ce of Sen-ux/Horizon-of-Aces (six files).
 
 ## Problems found in the original
