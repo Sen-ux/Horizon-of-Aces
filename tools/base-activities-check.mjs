@@ -73,12 +73,12 @@ function fixture({explorer=false,assets=serviceAssets,modelLoader=null}={}){
  const loadGLTF=async url=>{state.assetCalls.push(url);assert(url.startsWith('test-fixture:'),'Only explicit test fixtures may be decoded here');return fixtureModel(url.split(':')[1]);};
  let activities=null,walker=null,bridge=null;
  if(explorer){
-  bridge=createBaseExplorer({root,scene,camera,base,name:'fort-halden',terrain,perimeter,living:{group:new T.Group,getColliders:()=>[]},onChange:()=>state.changes++,activityOptions:{equipment,nations,serviceAssets:assets,loadModel,loadGLTF}});
+  bridge=createBaseExplorer({root,scene,camera,base,name:'fort-halden',terrain,perimeter,living:{group:new T.Group,getColliders:()=>[]},onChange:()=>state.changes++,activityOptions:{equipment,nations,serviceAssets:assets,supportAssets:[],landscapePropsAssets:[],loadModel,loadGLTF}});
   activities=bridge.activities;walker=bridge.walker;
  }else{
   walker=createBaseTour({camera,element:canvas,sampleFloor:terrain.sampleFloor,getColliders:()=>[...state.walls,...(activities?.getColliders()||[])],getCollisionSpans:()=>state.spans,onChange:()=>state.changes++,bindKeyboard:true});
   walker.setEnvironment({spawn:[0,0,28]});
-  activities=createBaseActivities({root,scene,camera,base,name:'fort-halden',walker,terrain,perimeter,getStaticColliders:()=>state.walls,onChange:()=>state.changes++,onDrivingChange:value=>state.drivingChanges.push(value),equipment,nations,serviceAssets:assets,loadModel,loadGLTF});
+  activities=createBaseActivities({root,scene,camera,base,name:'fort-halden',walker,terrain,perimeter,getStaticColliders:()=>state.walls,onChange:()=>state.changes++,onDrivingChange:value=>state.drivingChanges.push(value),equipment,nations,serviceAssets:assets,supportAssets:[],landscapePropsAssets:[],loadModel,loadGLTF});
   walker.enter({spawn:[0,0,28]});camera.clearViewOffset();
  }
  Object.assign(state,{root,canvas,scene,base,camera,original,terrain,perimeter,activities,walker,bridge});

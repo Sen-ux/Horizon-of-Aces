@@ -4,7 +4,9 @@ import * as T from './vendor/three.min.js';
 import {createBaseVehicles} from './base-vehicles.js?v=20261228-base-life';
 import {createBaseShuttle} from './base-shuttle.js?v=20261228-base-life';
 import {createBaseClutter} from './base-clutter.js?v=20261228-base-life';
-import {BASE_SERVICE_ASSETS} from './base-service-assets.js?v=20261228-base-life';
+import {createBaseSupportAssets} from './base-support-assets.js?v=20261228-supplied-assets';
+import {createBaseLandscapeProps} from './base-landscape-props.js?v=20261228-supplied-assets';
+import {BASE_SERVICE_ASSETS} from './base-service-assets.js?v=20261228-supplied-assets';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const editable=target=>target?.isContentEditable||/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(target?.tagName||'');
 const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space']);
@@ -23,7 +25,7 @@ function fenceBlocks(origin,end,span){
 export function createBaseActivities({root,scene,camera,base,name,walker,terrain,perimeter,
  getCamera=()=>camera,isCAD=()=>false,getStaticColliders=()=>[],onChange=()=>{},onDrivingChange=()=>{},
  equipment=globalThis.window?.HOA?.equipment||[],nations=globalThis.window?.HOA?.nations||[],
- serviceAssets=BASE_SERVICE_ASSETS,loadModel,loadGLTF}={}){
+ serviceAssets=BASE_SERVICE_ASSETS,supportAssets,landscapePropsAssets,loadModel,loadGLTF}={}){
  const canvas=root.querySelector('canvas.gl'),panel=root.querySelector('.tour-tools'),off=new AbortController;
  const listen=(target,event,fn,options={})=>target.addEventListener(event,fn,{...options,signal:off.signal});
  const hint=document.createElement('div'),rosterButton=document.createElement('button'),dialog=document.createElement('dialog');
@@ -32,12 +34,15 @@ export function createBaseActivities({root,scene,camera,base,name,walker,terrain
  dialog.className='tour-vehicle-dialog';dialog.setAttribute('aria-labelledby','tour-vehicle-title');
  root.append(hint,dialog);panel?.querySelector('.tour-mode')?.append(rosterButton);
  const keys=new Set,mobile={forward:0,right:0,brake:false},raycaster=new T.Raycaster,eye=new T.Vector3,point=new T.Vector3,hit=new T.Vector3,ray=new T.Ray;
- let disposed=false,dirty=true,shadowDirty=true,loading=null,current=null,lastHint=-Infinity,vehicles=null,shuttle=null,clutter=null,restoreFocus=null;
- const externalColliders=()=>[...getStaticColliders(),...(vehicles?.getColliders()||[]),...(clutter?.getColliders()||[])];
+ let disposed=false,dirty=true,shadowDirty=true,loading=null,current=null,lastHint=-Infinity,vehicles=null,shuttle=null,clutter=null,support=null,landscapeProps=null,restoreFocus=null;
+ const sceneryColliders=()=>[...getStaticColliders(),...(vehicles?.getColliders()||[]),...(support?.getColliders()||[]),...(landscapeProps?.getColliders()||[])];
+ const externalColliders=()=>[...sceneryColliders(),...(clutter?.getColliders()||[])];
  function changed(){if(disposed)return;dirty=true;onChange();}
  function refreshColliders(){if(disposed)return;walker.refreshColliders();shuttle?.refreshColliders();shadowDirty=true;changed();}
  vehicles=createBaseVehicles({scene,base,name,equipment,nations,loadModel,onChange:refreshColliders});
- clutter=createBaseClutter({scene,name,base,sampleFloor:terrain?.sampleFloor,surfaceAt:terrain?.surfaceAt,getColliders:()=>[...getStaticColliders(),...vehicles.getColliders()],getCollisionSpans:()=>perimeter?.getCollisionSpans?.()||[],onChange:refreshColliders,loadGLTF});
+ support=createBaseSupportAssets({scene,name,base,sampleFloor:terrain?.sampleFloor,surfaceAt:terrain?.surfaceAt,getColliders:()=>[...getStaticColliders(),...vehicles.getColliders()],getCollisionSpans:()=>perimeter?.getCollisionSpans?.()||[],onChange:refreshColliders,loadGLTF});
+ landscapeProps=createBaseLandscapeProps({scene,name,base,sampleFloor:terrain?.sampleFloor,surfaceAt:terrain?.surfaceAt,getColliders:()=>[...getStaticColliders(),...vehicles.getColliders(),...support.getColliders()],getCollisionSpans:()=>perimeter?.getCollisionSpans?.()||[],onChange:refreshColliders,loadGLTF});
+ clutter=createBaseClutter({scene,name,base,sampleFloor:terrain?.sampleFloor,surfaceAt:terrain?.surfaceAt,getColliders:sceneryColliders,getCollisionSpans:()=>perimeter?.getCollisionSpans?.()||[],onChange:refreshColliders,loadGLTF});
  shuttle=createBaseShuttle({scene,camera,name,sampleFloor:terrain?.sampleFloor,surfaceAt:terrain?.surfaceAt,getColliders:externalColliders,getCollisionSpans:()=>perimeter?.getCollisionSpans?.()||[],onChange:changed,loadGLTF,bounds:new T.Box3(new T.Vector3(-1500,-80,-1500),new T.Vector3(1500,800,1500))});
  rosterButton.hidden=!vehicles.roster.length;
  function clearInput({stop=false}={}){keys.clear();mobile.forward=mobile.right=0;mobile.brake=false;shuttle.setInput({forward:0,right:0,brake:false});if(stop)shuttle.stop();walker.setInput({forward:0,right:0,sprint:false});}
@@ -94,15 +99,15 @@ export function createBaseActivities({root,scene,camera,base,name,walker,terrain
  },{capture:true});
  listen(window,'keyup',event=>{if(!keys.delete(event.code))return;pushInput();if(shuttle.state.enabled){event.preventDefault();event.stopPropagation();}},{capture:true});
  listen(window,'blur',()=>clearInput({stop:true}));listen(document,'visibilitychange',()=>{if(document.hidden)clearInput({stop:true});});
- function loadAssets(){if(loading)return loading;loading=(async()=>{await vehicles.loadAssets();if(disposed)return;await clutter.loadAssets(serviceAssets||{});if(disposed)return;if(serviceAssets?.shuttle?.url)await shuttle.loadAssets(serviceAssets.shuttle);if(!disposed)refreshColliders();})();return loading;}
+ function loadAssets(){if(loading)return loading;loading=(async()=>{await vehicles.loadAssets();if(disposed)return;await support.loadAssets(supportAssets);if(disposed)return;await landscapeProps.loadAssets(landscapePropsAssets);if(disposed)return;await clutter.loadAssets(serviceAssets||{});if(disposed)return;if(serviceAssets?.shuttle?.url)await shuttle.loadAssets(serviceAssets.shuttle);if(!disposed)refreshColliders();})();return loading;}
  function update(dt,{now=performance.now(),calm=false,quality=1}={}){if(disposed)return {animated:false,dirty:false,shadowDirty:false};
   if(document.querySelector('dialog[open]')&&(keys.size||mobile.forward||mobile.right||mobile.brake))clearInput({stop:true});
-  const parked=vehicles.update({camera:getCamera(),quality}),props=clutter.update({camera:getCamera(),quality}),drive=shuttle.update(dt,{paused:isCAD(),calm});refreshHint(now);
-  const result={animated:!!drive.animated,dirty:dirty||parked||!!props?.dirty||drive.dirty,shadowDirty:shadowDirty||parked||!!props?.shadowDirty||drive.shadowDirty};dirty=shadowDirty=false;return result;
+  const activeCamera=getCamera(),parked=vehicles.update({camera:activeCamera,quality}),props=clutter.update({camera:activeCamera,quality}),workshop=support.update({camera:activeCamera,quality}),landscape=landscapeProps.update({camera:activeCamera,quality}),drive=shuttle.update(dt,{paused:isCAD(),calm});refreshHint(now);
+  const result={animated:!!drive.animated,dirty:dirty||parked||!!props?.dirty||!!workshop?.dirty||!!landscape?.dirty||drive.dirty,shadowDirty:shadowDirty||parked||!!props?.shadowDirty||!!workshop?.shadowDirty||!!landscape?.shadowDirty||drive.shadowDirty};dirty=shadowDirty=false;return result;
  }
- function dispose(){if(disposed)return;disposed=true;off.abort();clearInput({stop:true});shuttle.dispose();clutter.dispose();vehicles.dispose();hint.remove();dialog.remove();rosterButton.remove();root.classList.remove('driving-mode');}
+ function dispose(){if(disposed)return;disposed=true;off.abort();clearInput({stop:true});shuttle.dispose();clutter.dispose();landscapeProps.dispose();support.dispose();vehicles.dispose();hint.remove();dialog.remove();rosterButton.remove();root.classList.remove('driving-mode');}
  return {loadAssets,update,dispose,interact,inspect,inspectAt,showRoster,board,exit,setInput,clearInput,refreshColliders,
   lookBy:(dx,dy)=>shuttle.lookBy(dx,dy),zoom:delta=>shuttle.zoom(delta),reset:()=>shuttle.reset(),
-  getColliders:()=>[...vehicles.getColliders(),...clutter.getColliders(),...shuttle.getColliders()],getPickRoots:()=>[vehicles.group,clutter.group,shuttle.group],
-  get driving(){return shuttle.state.enabled},get vehicles(){return vehicles},get shuttle(){return shuttle},get clutter(){return clutter},get dialog(){return dialog}};
+  getColliders:()=>[...vehicles.getColliders(),...support.getColliders(),...landscapeProps.getColliders(),...clutter.getColliders(),...shuttle.getColliders()],getPickRoots:()=>[vehicles.group,support.group,landscapeProps.group,clutter.group,shuttle.group],
+  get driving(){return shuttle.state.enabled},get vehicles(){return vehicles},get shuttle(){return shuttle},get clutter(){return clutter},get support(){return support},get landscapeProps(){return landscapeProps},get dialog(){return dialog}};
 }

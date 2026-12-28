@@ -1,5 +1,14 @@
 # Asset status
 
+## Supplied airfield additions — 28 December 2026
+
+The uploaded Jeep, military container, covered crate/barrel assemblies, Tall Bush,
+three winter-tree variants, four small-rock variants, cliff/moss scans and
+brushwood pile are prepared for the walking scenes. Sources and current status
+are in [UPLOADED_ASSETS_UPDATE.md](UPLOADED_ASSETS_UPDATE.md). These are generic
+environment assets, separate from the equipment archive below. The shuttle bus,
+cargo truck and Marboré engine still need authorised source models.
+
 ## In place
 
 | Folder | Holds | Size | Source |

@@ -1,0 +1,614 @@
+{
+  "license": "CC-BY-4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+  "sourcePolicy": "Only uploaded original GLBs are used. Source uploads remain unmodified. No fetched replacement models.",
+  "sources": [
+    {
+      "key": "rocks",
+      "file": "lowpoly_rocks_-_1.glb",
+      "zip": "lowpoly-rocks-1.zip",
+      "title": "Lowpoly Rocks - 1",
+      "author": "Loïc Norgeot",
+      "authorURL": "https://sketchfab.com/norgeotloic",
+      "url": "https://sketchfab.com/3d-models/lowpoly-rocks-1-d9ffac943bb24a609c1082c1aa118d76",
+      "outputs": [
+        "rock-46",
+        "rock-40",
+        "rock-33",
+        "rock-17"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceFiles": [
+        {
+          "filename": "lowpoly_rocks_-_1.glb",
+          "bytes": 55410232,
+          "sha256": "a8b471d51d155b40dd30c895d4ac6230618aae880fb2863a69bafb2a3ac86b42"
+        },
+        {
+          "filename": "lowpoly-rocks-1.zip",
+          "bytes": 26459054,
+          "sha256": "24ab5f44aa8dbf59aae246beecdcc82eb7f48377d1e785c3bfd718fb35ee9a6a"
+        }
+      ]
+    },
+    {
+      "key": "cliff",
+      "file": "cliff_rock_boulder_field.glb",
+      "zip": "cliff-rock-boulder-field.zip",
+      "title": "Cliff Rock Boulder Field",
+      "author": "Per's Scan Collection / PersScans",
+      "authorURL": "https://sketchfab.com/perz_scans",
+      "url": "https://sketchfab.com/3d-models/cliff-rock-boulder-field-d1f2ce6f71aa4c19adbdc541cc888194",
+      "outputs": [
+        "cliff-field"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceFiles": [
+        {
+          "filename": "cliff_rock_boulder_field.glb",
+          "bytes": 42444000,
+          "sha256": "ea970a1a1431797515eff0611cd8c74298586fa842f67faab8cf4dbc2adad341"
+        },
+        {
+          "filename": "cliff-rock-boulder-field.zip",
+          "bytes": 144353454,
+          "sha256": "a5fcf3ae7846e922ac34192ad4813903394e2d204c9c8fdf498ca012a3d84448"
+        }
+      ]
+    },
+    {
+      "key": "moss",
+      "file": "moss_covered_rock_pile.glb",
+      "zip": "moss-covered-rock-pile.zip",
+      "title": "Moss covered rock pile",
+      "author": "Lassi Kaukonen",
+      "authorURL": "https://sketchfab.com/thesidekick",
+      "url": "https://sketchfab.com/3d-models/moss-covered-rock-pile-b7461a9388fc4a6f96726d54df7e641d",
+      "outputs": [
+        "moss-pile"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceFiles": [
+        {
+          "filename": "moss_covered_rock_pile.glb",
+          "bytes": 47342704,
+          "sha256": "4d3a4fc9862ec3a0a44879e7979257c9bd67be34487322fbcad229ad2a376ed1"
+        },
+        {
+          "filename": "moss-covered-rock-pile.zip",
+          "bytes": 61357719,
+          "sha256": "2ba1a0f8a5fae504ee002c226b276d43cbabccd8879097bb6a6ef3acb6314645"
+        }
+      ]
+    },
+    {
+      "key": "sticks",
+      "file": "thats_one_big_pile_of_stick.glb",
+      "zip": "thats-one-big-pile-of-stick.zip",
+      "title": "That's one big pile of stick",
+      "author": "Loïc Norgeot",
+      "authorURL": "https://sketchfab.com/norgeotloic",
+      "url": "https://sketchfab.com/3d-models/thats-one-big-pile-of-stick-ded075151a294ad094b43903ba2f8f59",
+      "outputs": [
+        "stick-pile"
+      ],
+      "license": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceFiles": [
+        {
+          "filename": "thats_one_big_pile_of_stick.glb",
+          "bytes": 21437608,
+          "sha256": "2c2b1d09f260788c035af36c3566fa875554b0903b8781e1665feb3770266eaf"
+        },
+        {
+          "filename": "thats-one-big-pile-of-stick.zip",
+          "bytes": 12781059,
+          "sha256": "bfea33a0d33819d130c5be68588990d7060d46ff5732fd1aa97ea5e9abaa2bc4"
+        }
+      ]
+    },
+    {
+      "key": "road",
+      "file": "update_dirt_road_through_forest.glb",
+      "zip": "update-dirt-road-through-forest.zip",
+      "title": "[UPDATE] Dirt Road Through Forest",
+      "author": "99.Miles",
+      "authorURL": "https://sketchfab.com/99.Miles",
+      "url": "https://sketchfab.com/3d-models/update-dirt-road-through-forest-c4676cdf7715484382400ff63faffd45",
+      "outputs": [],
+      "status": "reference-only",
+      "reason": "Road, banks and broken-rock surfaces are baked into an elevated forest diorama. Wood_Log is the roadside fence-post mesh. Importing these would overlay the existing airfield terrain/collision and disrupt roads; no road geometry or imagery is shipped.",
+      "license": "CC-BY-4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceFiles": [
+        {
+          "filename": "update_dirt_road_through_forest.glb",
+          "bytes": 123084444,
+          "sha256": "508b50ff8c41671e65822c829971209d0480ebfdcf41e76035f3f4dfdcb954b6"
+        },
+        {
+          "filename": "update-dirt-road-through-forest.zip",
+          "bytes": 157009838,
+          "sha256": "a13138ac15448bc2606a03c685264a3f75997d4ac60fbb20ec2ee5463c6c02df"
+        }
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "id": "rock-46",
+      "filename": "rock-46.glb",
+      "sourceKey": "rocks",
+      "sourceFile": "lowpoly_rocks_-_1.glb",
+      "sourceSHA256": "a8b471d51d155b40dd30c895d4ac6230618aae880fb2863a69bafb2a3ac86b42",
+      "sha256": "b1d0445d84b34140f687cd72241ca5e16939f5a0a0141502382a1288ccdc71af",
+      "bytes": 1057948,
+      "sourceNodes": [
+        4
+      ],
+      "metresPerSourceUnit": 0.05953989899516402,
+      "nearTriangles": 499,
+      "farTriangles": 0,
+      "nearBounds": [
+        [
+          -1.2000000476837158,
+          0.0,
+          -0.7499849796295166
+        ],
+        [
+          1.2000000476837158,
+          1.3387812376022339,
+          0.7499849796295166
+        ]
+      ],
+      "farBounds": null,
+      "materials": 1,
+      "textures": [
+        {
+          "name": "lowpoly_rocks_-_1_image_1",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 460249,
+          "sha256": "7939059bcd8f5d1cc262a8aed8bd1d2877c18f479ea891035712050ace17d076",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "lowpoly_rocks_-_1_image_0",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 569372,
+          "sha256": "3f2665d6f92609ccf0ccde27c8217a17f0d78ed2f7d732de47f852e31eba5175",
+          "decodedRGBABytes": 4194304
+        }
+      ]
+    },
+    {
+      "id": "rock-40",
+      "filename": "rock-40.glb",
+      "sourceKey": "rocks",
+      "sourceFile": "lowpoly_rocks_-_1.glb",
+      "sourceSHA256": "a8b471d51d155b40dd30c895d4ac6230618aae880fb2863a69bafb2a3ac86b42",
+      "sha256": "c2df981ecdec1e9211d615cf1b6b12f9cd1b141d698d891203861cc448b5ad24",
+      "bytes": 1337796,
+      "sourceNodes": [
+        12
+      ],
+      "metresPerSourceUnit": 0.061807424845052854,
+      "nearTriangles": 500,
+      "farTriangles": 0,
+      "nearBounds": [
+        [
+          -1.399999976158142,
+          0.0,
+          -0.7344534397125244
+        ],
+        [
+          1.399999976158142,
+          0.440803200006485,
+          0.7344534397125244
+        ]
+      ],
+      "farBounds": null,
+      "materials": 1,
+      "textures": [
+        {
+          "name": "lowpoly_rocks_-_1_image_9",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 678910,
+          "sha256": "2524e3a20eac3af24c7998578ad2b84b3277d8e0c0ac824d8e146387dc80f96f",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "lowpoly_rocks_-_1_image_8",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 631034,
+          "sha256": "86bd1da51fafe74d8db9a7cfcde432d1cad45bf37b1b93dff33d9cb31d84b51c",
+          "decodedRGBABytes": 4194304
+        }
+      ]
+    },
+    {
+      "id": "rock-33",
+      "filename": "rock-33.glb",
+      "sourceKey": "rocks",
+      "sourceFile": "lowpoly_rocks_-_1.glb",
+      "sourceSHA256": "a8b471d51d155b40dd30c895d4ac6230618aae880fb2863a69bafb2a3ac86b42",
+      "sha256": "4481a595624386d0863bb6f24506544bcb2589111f48cd865ad496b3be530f4f",
+      "bytes": 1432816,
+      "sourceNodes": [
+        22
+      ],
+      "metresPerSourceUnit": 0.060565286608601124,
+      "nearTriangles": 499,
+      "farTriangles": 0,
+      "nearBounds": [
+        [
+          -1.0499999523162842,
+          0.0,
+          -0.9978213310241699
+        ],
+        [
+          1.0499999523162842,
+          1.8451951742172241,
+          0.9978213310241699
+        ]
+      ],
+      "farBounds": null,
+      "materials": 1,
+      "textures": [
+        {
+          "name": "lowpoly_rocks_-_1_image_19",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 938684,
+          "sha256": "c2c3843a7596ef794125a051ea0d383b69f372ca9ab958d1aeb9f304bdd171ed",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "lowpoly_rocks_-_1_image_18",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 468874,
+          "sha256": "6d9e7023db0f86c0af5bc725eb3507cfb9435ac72fa01e435bcc94045de5ae11",
+          "decodedRGBABytes": 4194304
+        }
+      ]
+    },
+    {
+      "id": "rock-17",
+      "filename": "rock-17.glb",
+      "sourceKey": "rocks",
+      "sourceFile": "lowpoly_rocks_-_1.glb",
+      "sourceSHA256": "a8b471d51d155b40dd30c895d4ac6230618aae880fb2863a69bafb2a3ac86b42",
+      "sha256": "723aea569fad9ddcb4441e7bccb3a45666e508a1e9a9467add94e6b1e070786c",
+      "bytes": 1510768,
+      "sourceNodes": [
+        54
+      ],
+      "metresPerSourceUnit": 0.0522109933676774,
+      "nearTriangles": 500,
+      "farTriangles": 0,
+      "nearBounds": [
+        [
+          -0.8050883412361145,
+          0.0,
+          -0.8999999761581421
+        ],
+        [
+          0.8050883412361145,
+          1.122999668121338,
+          0.8999999761581421
+        ]
+      ],
+      "farBounds": null,
+      "materials": 1,
+      "textures": [
+        {
+          "name": "lowpoly_rocks_-_1_image_51",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 944858,
+          "sha256": "418f4a4913424253dea60f171b3e22963143910b47d89c710df6c234ded4c9e2",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "lowpoly_rocks_-_1_image_50",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 538970,
+          "sha256": "1322bde04f91550adc12059075ebdf6e281917b13e2f2a2af0e4b1b2b4a1270e",
+          "decodedRGBABytes": 4194304
+        }
+      ]
+    },
+    {
+      "id": "cliff-field",
+      "filename": "cliff-field.glb",
+      "sourceKey": "cliff",
+      "sourceFile": "cliff_rock_boulder_field.glb",
+      "sourceSHA256": "ea970a1a1431797515eff0611cd8c74298586fa842f67faab8cf4dbc2adad341",
+      "sha256": "1d9799895d7d758043d0075c6e6cfd1377e9add36386a535c8c9c80791c29415",
+      "bytes": 7414096,
+      "sourceNodes": [
+        3,
+        4,
+        5
+      ],
+      "metresPerSourceUnit": 0.03737906633117788,
+      "nearTriangles": 24000,
+      "farTriangles": 5279,
+      "nearBounds": [
+        [
+          -5.500196933746338,
+          0.0,
+          -4.658233642578125
+        ],
+        [
+          5.504017353057861,
+          2.747384786605835,
+          4.660232067108154
+        ]
+      ],
+      "farBounds": [
+        [
+          -5.505544662475586,
+          0.0,
+          -4.6245646476745605
+        ],
+        [
+          5.485382080078125,
+          2.818873167037964,
+          4.622081756591797
+        ]
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "cliff_rock_boulder_field_image_2",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/png",
+          "bytes": 2286236,
+          "sha256": "bcb210e5771ece9adb02ad22e4f51c308e93f55f06fc1049aac35dec189056d0",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "cliff_rock_boulder_field_image_0",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 2188291,
+          "sha256": "9fe9e9d9e84e4943b06150dca0efd21544a7093e8d327006b6fefd32cb474392",
+          "decodedRGBABytes": 16777216
+        },
+        {
+          "name": "cliff_rock_boulder_field_image_1",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/png",
+          "bytes": 793500,
+          "sha256": "c7eb19b7b3d22d4d181d956a415211f5362afbaea7aa2d0ae0c02581ea0559a0",
+          "decodedRGBABytes": 4194304
+        }
+      ]
+    },
+    {
+      "id": "moss-pile",
+      "filename": "moss-pile.glb",
+      "sourceKey": "moss",
+      "sourceFile": "moss_covered_rock_pile.glb",
+      "sourceSHA256": "4d3a4fc9862ec3a0a44879e7979257c9bd67be34487322fbcad229ad2a376ed1",
+      "sha256": "51726d8a28f180d654d1b39fe0f3bd90dce801616b68b4444ffbc0c2aa1a3087",
+      "bytes": 7978480,
+      "sourceNodes": [
+        4,
+        5,
+        6
+      ],
+      "metresPerSourceUnit": 0.6044083740662178,
+      "nearTriangles": 32000,
+      "farTriangles": 7040,
+      "nearBounds": [
+        [
+          -2.9352102279663086,
+          0.0,
+          -3.7567977905273438
+        ],
+        [
+          2.9030046463012695,
+          1.664520502090454,
+          3.772918224334717
+        ]
+      ],
+      "farBounds": [
+        [
+          -2.8855252265930176,
+          0.0,
+          -3.7567977905273438
+        ],
+        [
+          2.868807554244995,
+          1.7039706707000732,
+          3.7649083137512207
+        ]
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "moss_covered_rock_pile_image_2",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/png",
+          "bytes": 1717240,
+          "sha256": "8c88f8caa15923fb9c508c602723a1c80bc8ae031363521ac824eeafda055e72",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "moss_covered_rock_pile_image_1",
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "mimeType": "image/png",
+          "bytes": 877850,
+          "sha256": "34d235ee93932d1cac8e717357b7b250e37be41ac0a8dc83a5cada105a370f56",
+          "decodedRGBABytes": 4194304
+        },
+        {
+          "name": "moss_covered_rock_pile_image_0",
+          "size": [
+            2048,
+            2048
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 2447040,
+          "sha256": "203d6e9f9e268b3743c50d03c1ef9e2a7062bcaa81421a00e0bbf76a63450991",
+          "decodedRGBABytes": 16777216
+        }
+      ]
+    },
+    {
+      "id": "stick-pile",
+      "filename": "stick-pile.glb",
+      "sourceKey": "sticks",
+      "sourceFile": "thats_one_big_pile_of_stick.glb",
+      "sourceSHA256": "2c2b1d09f260788c035af36c3566fa875554b0903b8781e1665feb3770266eaf",
+      "sha256": "f087f4f07054af940c761f42bf66970a3c9b1e3250f7aadef8644432272a3c51",
+      "bytes": 7682984,
+      "sourceNodes": [
+        [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      ],
+      "metresPerSourceUnit": 0.013550963836803216,
+      "nearTriangles": 39999,
+      "farTriangles": 8799,
+      "nearBounds": [
+        [
+          -2.4021599292755127,
+          0.0,
+          -2.020346164703369
+        ],
+        [
+          2.4087016582489014,
+          0.7960765361785889,
+          2.0105538368225098
+        ]
+      ],
+      "farBounds": [
+        [
+          -2.3658783435821533,
+          0.0,
+          -2.014187812805176
+        ],
+        [
+          2.4295668601989746,
+          0.8502678275108337,
+          2.0150692462921143
+        ]
+      ],
+      "materials": 1,
+      "textures": [
+        {
+          "name": "thats_one_big_pile_of_stick_image_41",
+          "size": [
+            1360,
+            1088
+          ],
+          "mode": "RGB",
+          "mimeType": "image/png",
+          "bytes": 2148826,
+          "sha256": "0d0e62d01a5c9650e3b847d698c5a8c08d93c68964c43c3bac4f216c1eac4b8a",
+          "decodedRGBABytes": 5918720
+        },
+        {
+          "name": "thats_one_big_pile_of_stick_image_40",
+          "size": [
+            1360,
+            1088
+          ],
+          "mode": "RGB",
+          "mimeType": "image/jpeg",
+          "bytes": 729798,
+          "sha256": "8b99b7fdefbb1130fcc14eb12c8638320e62f8e7e1fe72cae1038799e998aa1d",
+          "decodedRGBABytes": 5918720
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "networkBytes": 28414888,
+    "decodedRGBABytes": 95723520,
+    "estimatedWithMipmapsBytes": 127631360
+  }
+}

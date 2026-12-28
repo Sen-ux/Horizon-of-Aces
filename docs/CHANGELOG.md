@@ -1,5 +1,15 @@
 # Overhaul change log
 
+## 28 December 2026 — supplied workshop and landscape models
+
+- Integrated the uploaded Jeep Wrangler into safe service parking, with supplied military containers and covered crate/barrel assemblies in paved storage yards and mechanic areas.
+- Added the actual Tall Bush and three complete winter-tree variants, retaining source alpha masks and the shared automatic wind field.
+- Added four supplied rock variants, grounded cliff/moss scans and brushwood piles, with reduced distant geometry, persistent collisions and runway/doorway clearance.
+- Connected all new groups to the base explorer's collision, survey picking, ground-shadow, loading and disposal paths.
+- Removed an unfinished reference to an unavailable maintenance-engine file and corrected grounding after scan decimation.
+- Retained source attribution, conversion scripts, dimensions, image records and hashes for nine CC BY collections. Bus, truck and Marboré source models remain pending.
+- See [UPLOADED_ASSETS_UPDATE.md](UPLOADED_ASSETS_UPDATE.md) for sources, placement and verification details.
+
 ## 28 December 2026 — base aircraft, inspection and grounded lighting
 
 - Parked two full-size archive aircraft per operational base, using recorded operators and squadron rosters, with a clear central walking aisle.

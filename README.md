@@ -46,6 +46,12 @@ The deployed site is served from this repository through GitHub Pages. Preserve 
 
 The combined release and verification summary is in [docs/CONTINUATION_RELEASE.md](docs/CONTINUATION_RELEASE.md). Aircraft audio, canopy access steps and exhaust are covered in [docs/AIRCRAFT_EFFECTS_UPDATE.md](docs/AIRCRAFT_EFFECTS_UPDATE.md). The latest walking, wind, volumetric rendering and survey tools are documented in [docs/LIVING_BASES_UPDATE.md](docs/LIVING_BASES_UPDATE.md), including CAD/CFD scope, DOM-test setup and visual-review limits. Terrain, sourced assets and the GPU scheduling layer are covered in [docs/TERRAIN_GPU_UPDATE.md](docs/TERRAIN_GPU_UPDATE.md). Earlier rendering, environment, music and validation notes are in [docs/IMMERSION_UPDATE.md](docs/IMMERSION_UPDATE.md). The expanded historical collection and dossiers are documented in [docs/UX_LORE_UPDATE.md](docs/UX_LORE_UPDATE.md).
 
+The supplied Jeep, workshop storage, winter trees, bushes and natural clutter are
+documented in [docs/UPLOADED_ASSETS_UPDATE.md](docs/UPLOADED_ASSETS_UPDATE.md).
+The actual Sketchfab source geometry and credits are retained. Bus and cargo
+truck models still require their source archives; the Marboré engine remains a
+reference pending an authorised source upload.
+
 ## Explore
 
 | Section | Address |

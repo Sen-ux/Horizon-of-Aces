@@ -3,7 +3,7 @@
 import * as T from './vendor/three.min.js';
 import {createBaseTour} from './base-tour.js?v=20261228-field-audio';
 import {createEngineeringView} from './engineering-view.js?v=20261228-field-audio';
-import {createBaseActivities} from './base-activities.js?v=20261228-base-life';
+import {createBaseActivities} from './base-activities.js?v=20261228-supplied-assets';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=(s,r)=>r.querySelector(s),$$=(s,r)=>[...r.querySelectorAll(s)];
 

@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "licence": "CC-BY-4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "generator": "tools/build-field-foliage.py",
+  "textureMaximum": 1024,
+  "additionalTallBushCredits": [
+    "Original work: @yellika",
+    "Optimisation: @Moora",
+    "Uploaded by SCADL & Co"
+  ],
+  "assets": [
+    {
+      "file": "winter-trees.glb",
+      "bytes": 5052144,
+      "sha256": "0724d0c994c3a118a73e6fe4cca1e5e7f1b6301a5df53185df295b458b7aef4f",
+      "sourceFile": "low_poly_winter_tree_pack.glb",
+      "sourceSha256": "dc5a9ed0cebd22752d2420b212e2cc2ac23d00ae61b27f6f11285b9ce1d3763e",
+      "sourceMetadata": {
+        "author": "99.Miles (https://sketchfab.com/99.Miles)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/low-poly-winter-tree-pack-824b124215fe4e459b895c9a5ff6f5a5",
+        "title": "Low Poly Winter Tree Pack"
+      },
+      "changes": [
+        "Selected complete authored plant meshes; source display terrain and unselected layout plants omitted.",
+        "Geometry accessors including indices, positions, UVs and normals copied without decimation or regeneration.",
+        "Node transforms remove display placement, ground roots at Y=0 and set metre scale.",
+        "Embedded original textures downsampled to at most 1024 pixels without enlargement; RGBA cutout alpha and normal/metallic-roughness maps retained.",
+        "Alpha blending converted to double-sided MASK with cutoff 0.25 for stable instanced leaf and branch cutouts."
+      ],
+      "variants": [
+        {
+          "name": "WinterFrostBirch",
+          "sourceNodes": [
+            "Winter_Trees_Planes_Winter_Trees_Planes_0",
+            "Winter_Trees_Branches.009_Winter_Trees_Branches_0"
+          ],
+          "heightMetres": 9,
+          "rootSourceMetres": [
+            95.49019768383027,
+            0.9600444110877664,
+            -168.76853911956124
+          ],
+          "sourceScale": 0.5938506682284089,
+          "bounds": {
+            "min": [
+              -2.9925663847810955,
+              0.0,
+              -2.8489719615690414
+            ],
+            "max": [
+              2.3467896348779975,
+              9.0,
+              2.8206885239271275
+            ]
+          },
+          "maxRadiusMetres": 3.0570162129566163,
+          "triangles": 88,
+          "meshParts": 2
+        },
+        {
+          "name": "WinterBareBirch",
+          "sourceNodes": [
+            "Winter_Trees_Planes.001_Winter_Trees_Planes_0",
+            "Winter_Trees_Branches.010_Winter_Trees_Branches_0"
+          ],
+          "heightMetres": 9,
+          "rootSourceMetres": [
+            90.41682094240332,
+            -0.12215836889019105,
+            -167.9525611850016
+          ],
+          "sourceScale": 0.7420091104325464,
+          "bounds": {
+            "min": [
+              -3.377462203024038,
+              0.0,
+              -2.474483839267411
+            ],
+            "max": [
+              2.9674865655591143,
+              9.0,
+              3.1193457905478965
+            ]
+          },
+          "maxRadiusMetres": 3.843145217669071,
+          "triangles": 85,
+          "meshParts": 2
+        },
+        {
+          "name": "WinterSlenderTree",
+          "sourceNodes": [
+            "Winter_Trees_Planes.007_Winter_Trees_Planes_0",
+            "Winter_Trees_Branches.011_Winter_Trees_Branches_0"
+          ],
+          "heightMetres": 9,
+          "rootSourceMetres": [
+            60.11930796714181,
+            2.446213551896241,
+            -139.23440344571657
+          ],
+          "sourceScale": 1.0662466861399382,
+          "bounds": {
+            "min": [
+              -2.3179610386622795,
+              0.0,
+              -2.6292062216648957
+            ],
+            "max": [
+              2.941942134794896,
+              9.0,
+              2.482810355682748
+            ]
+          },
+          "maxRadiusMetres": 2.979309095524099,
+          "triangles": 70,
+          "meshParts": 2
+        }
+      ],
+      "images": [
+        {
+          "sourceIndex": 11,
+          "outputIndex": 0,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "bytes": 216475,
+          "sha256": "0b97a16b3c033cd1d1a490e27697acc93d4d7c768155bdbaa54e815e51080bdd"
+        },
+        {
+          "sourceIndex": 9,
+          "outputIndex": 1,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "bytes": 1663494,
+          "sha256": "045acd27442aa8f523514d5e7ff628ba3a4f8cba192ca299bf64934c4526882c"
+        },
+        {
+          "sourceIndex": 10,
+          "outputIndex": 2,
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "bytes": 429452,
+          "sha256": "44f936d75dafae63c4d997ad569d85ab160b59c346232f5695825ef69a49a549"
+        },
+        {
+          "sourceIndex": 2,
+          "outputIndex": 3,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "bytes": 971799,
+          "sha256": "0450f5a48f7e3c8d90540785c0d610bc6056241101949050d56b5e3afc4c657f"
+        },
+        {
+          "sourceIndex": 0,
+          "outputIndex": 4,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "bytes": 1383190,
+          "sha256": "4b508f5134f8ede47866a010c54f012ffca5bce33990d412365a237ba64652d0"
+        },
+        {
+          "sourceIndex": 1,
+          "outputIndex": 5,
+          "sourceSize": [
+            1024,
+            1024
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGB",
+          "bytes": 345104,
+          "sha256": "492d2ca6b71fd556bc407b81fd1be098cf830c2e0888c962f3cc928dfa334f1c"
+        }
+      ]
+    },
+    {
+      "file": "tall-bush.glb",
+      "bytes": 1909648,
+      "sha256": "71cdc450f786af680f4183eb7a892f371856a4569f6cb49e2e22a73c6f7a32ca",
+      "sourceFile": "tall_bush.glb",
+      "sourceSha256": "c1a42377bf06f44aab48aca0a18b0f29d3bed9bcbcae0cb95704bb0a892e563c",
+      "sourceMetadata": {
+        "author": "SCADL & Co (https://sketchfab.com/scadl)",
+        "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+        "source": "https://sketchfab.com/3d-models/tall-bush-acc6c43913864ace8d5942d65417ab35",
+        "title": "Tall Bush"
+      },
+      "changes": [
+        "Selected complete authored plant meshes; source display terrain and unselected layout plants omitted.",
+        "Geometry accessors including indices, positions, UVs and normals copied without decimation or regeneration.",
+        "Node transforms remove display placement, ground roots at Y=0 and set metre scale.",
+        "Embedded original textures downsampled to at most 1024 pixels without enlargement; RGBA cutout alpha and normal/metallic-roughness maps retained.",
+        "Alpha blending converted to double-sided MASK with cutoff 0.25 for stable instanced leaf and branch cutouts."
+      ],
+      "variants": [
+        {
+          "name": "TallBush",
+          "sourceNodes": [
+            "ST_TallBush_ST_Blades_2_Mat_0",
+            "ST_TallBush_ST_Blades_1_Mat_0"
+          ],
+          "heightMetres": 1.65,
+          "rootSourceMetres": [
+            0.819037526845932,
+            -0.0028468824260693116,
+            -0.7258342429995515
+          ],
+          "sourceScale": 0.1523903719764384,
+          "bounds": {
+            "min": [
+              -1.2141440521558697,
+              0.0,
+              -1.0420077319123846
+            ],
+            "max": [
+              1.2141440521558697,
+              1.65,
+              1.0420077319123846
+            ]
+          },
+          "maxRadiusMetres": 1.2310917904513585,
+          "triangles": 96,
+          "meshParts": 2
+        }
+      ],
+      "images": [
+        {
+          "sourceIndex": 0,
+          "outputIndex": 0,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "bytes": 953462,
+          "sha256": "b22bdde3ff3d654a927b5d94595c9819d7745475d080b6e1da5bb5bd15cc240d"
+        },
+        {
+          "sourceIndex": 1,
+          "outputIndex": 1,
+          "sourceSize": [
+            2048,
+            2048
+          ],
+          "outputSize": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "bytes": 940839,
+          "sha256": "9e4f87e96a1f9c050e8f7ed87b8ff3afaf19498913435474ea43b02d98f33ff6"
+        }
+      ]
+    }
+  ]
+}

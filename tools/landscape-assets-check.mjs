@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import * as T from '../js/vendor/three.min.js';
 import {BASES,uni} from '../js/bases.js';
-import {createTerrain} from '../js/terrain.js';
+import {createTerrain,createBaseSurfaceSampler} from '../js/terrain.js';
 import {createLivingAirfield} from '../js/living-airfield.js';
 import {createLandscapeAssets} from '../js/landscape-assets.js';
 
@@ -50,20 +50,29 @@ for(const name of ['fort-halden','shiosaki','severograd']){
  assert(living.trees.visible,'The original trees remain until the supplied assets are usable');
  await landscape.loadAssets();await Promise.resolve();
  assert.deepEqual(landscape.stats.errors,[],name+' loads the real asset node names');
- assert.equal(landscape.stats.assetStates.trees,'ready');
+ assert.equal(landscape.stats.assetStates[name==='severograd'?'winterTrees':'trees'],'ready');
  assert(landscape.stats.trees>0&&landscape.stats.trees<=192,name+' has bounded supplied tree instances');
- if(name==='severograd'){assert.equal(landscape.stats.trees,192);assert.equal(landscape.stats.sticks,0);assert.equal(landscape.stats.patches,0);assert.equal(requested.length,1);assert(requested[0].endsWith('/hoa-woodland/trees.glb'),'Winter requests only the already supplied source trees');assert(landscape.stats.draws<=32);}
- else{assert(landscape.stats.sticks>0&&landscape.stats.sticks<=60,name+' has bounded raised debris');assert(landscape.stats.patches>0&&landscape.stats.patches<=20,name+' has forest material patches');}
- assert(landscape.stats.draws<=136,'Spatial grouping bounds the submitted asset draw groups');
+ if(name==='severograd'){assert.equal(landscape.stats.trees,192);assert.equal(landscape.stats.bushes,0);assert.equal(landscape.stats.sticks,0);assert.equal(landscape.stats.patches,0);assert.equal(requested.length,1);assert(requested[0].endsWith('/hoa-field-foliage/winter-trees.glb'),'Winter loads the actual supplied winter pack');assert(landscape.stats.draws<=64);assert(landscape.stats.triangles<=192*88,'All winter instances retain their authored low triangle counts');}
+ else{assert.equal(landscape.stats.assetStates.bush,'ready');assert(landscape.stats.bushes>0&&landscape.stats.bushes<=96,name+' has bounded real bush instances');assert(landscape.stats.sticks>0&&landscape.stats.sticks<=60,name+' has bounded raised debris');assert(landscape.stats.patches>0&&landscape.stats.patches<=20,name+' has forest material patches');}
+ assert(landscape.stats.draws<=168,'Spatial grouping bounds the submitted asset draw groups including bush clusters');
  assert(landscape.stats.layoutVersion<=3,'Asynchronous assets are assembled in a bounded batch');
  assert.equal(living.trees.visible,false,'Loaded supplied trees replace the original tree set');
  if(name==='fort-halden')assert(landscape.stats.flowers>0&&landscape.stats.flowers<=120);
  else assert.equal(landscape.stats.flowers,0,'Coastal and winter sites do not receive meadow flowers');
- for(const p of landscape.stats.placements){const surface=terrain.sampleFloor(p.x,p.z);assert((name==='severograd'?[11,12,13]:[11,13]).includes(surface?.layer),p.kind+' stays on natural ground');assert(Math.abs(surface.height-p.y)<.05,p.kind+' follows the real terrain height');}
+ const sampler=createBaseSurfaceSampler(base,{radius:720}),obstacles=living.getColliders().filter(b=>b.userData?.id!=='tree-trunk');
+ for(const p of landscape.stats.placements){const surface=terrain.sampleFloor(p.x,p.z);assert((name==='severograd'?[11,12,13]:[11,13]).includes(surface?.layer),p.kind+' stays on natural ground');assert(Math.abs(surface.height-p.y)<.05,p.kind+' follows the real terrain height');
+  if(name==='severograd')assert(p.windEnvelope<=p.canopyRadius+1e-7,'Actual winter crown plus maximum wind bend fits the existing tree clearance');
+  if(p.kind==='bush'){
+   assert(Math.hypot(p.x-10,p.z-34)>92+p.clearance,'Bush wind envelopes avoid the shuttle parking search area');
+   assert(sampler.clearCell(p.x-p.clearance,p.z-p.clearance,p.clearance*2,p.y-.05),'The full bush and wind envelope avoids pavement, buildings and base obstructions');
+   for(const b of obstacles)assert(!(p.x+p.clearance>b.min.x&&p.x-p.clearance<b.max.x&&p.z+p.clearance>b.min.z&&p.z-p.clearance<b.max.z&&b.max.y>p.y+.1),'Bush clusters do not intersect stations or their routes');
+  }
+ }
  let patchVertices=0;const matrices=[],buffers=[];
  landscape.group.traverse(o=>{
   if(!o.isMesh)return;
-  if(name==='severograd'){assert.equal(o.userData.authoredPart,'bark','Winter displays only source bark and branch geometry');assert([2775,276].includes(o.geometry.index.count/3),'Both winter silhouettes are the authored source meshes');}
+  if(name==='severograd'){assert(['winter-silhouette','winter-branches'].includes(o.userData.authoredPart),'Winter displays complete authored card and branch pairs');assert([12,76,29,56,18,52].includes(o.geometry.index.count/3),'Winter retains actual source topology');assert.equal(o.material.alphaTest,.25);assert.equal(o.material.transparent,false);assert(o.material.map&&o.material.normalMap,'Winter albedo alpha and original normal maps survive import');}
+  if(o.userData.landscapeKind==='bush'){assert([44,52].includes(o.geometry.index.count/3),'Bush geometry is copied from the uploaded model');assert.equal(o.material.alphaTest,.25);assert.equal(o.customDepthMaterial.alphaTest,o.material.alphaTest,'Bush depth shadows share the actual cutout');assert.equal(o.material.transparent,false);const shader={uniforms:{},vertexShader:'#include <beginnormal_vertex>\n#include <begin_vertex>',fragmentShader:'#include <tonemapping_fragment>'};o.material.onBeforeCompile(shader);assert(shader.vertexShader.includes('transformed=hoaBendAsset(transformed)'),'Bush vertices use the shared wind field');assert.equal(shader.uniforms.hoaAssetMaxBend.value,.28);}
   if(o.isInstancedMesh){matrices.push([o.instanceMatrix,o.instanceMatrix.version]);assert(Number.isFinite(o.boundingSphere.radius));}
   for(const a of Object.values(o.geometry.attributes))buffers.push([a,a.version]);
   if(o.userData.landscapeKind==='floor'){
@@ -75,11 +84,17 @@ for(const name of ['fort-halden','shiosaki','severograd']){
  for(let i=0;i<40;i++){terrain.update({dt:1/60,camera});living.update({dt:1/60,camera,wind:terrain.wind});landscape.update({camera,wind:terrain.wind});}
  const before=landscape.stats.visibleTriangles;landscape.update({camera,quality:3,wind:terrain.wind});assert(landscape.stats.visibleTriangles<=before,'Performance mode reduces submitted geometry');
  for(const [a,version]of [...matrices,...buffers])assert.equal(a.version,version,'Wind animation does not upload instance or vertex buffers');
+ const survey=new T.OrthographicCamera(-1600,1600,1600,-1600,.1,25000);survey.position.set(0,12000,0);survey.lookAt(0,0,0);survey.updateMatrixWorld(true);
+ landscape.update({camera:survey,wind:terrain.wind});const wide=landscape.stats.visibleTriangles;assert.equal(wide,0,'A broad survey view omits small foliage detail');
+ survey.zoom=40;survey.updateProjectionMatrix();landscape.update({camera:survey,wind:terrain.wind});assert(landscape.stats.visibleTriangles>wide,'Zooming the high CAD camera restores the planted geometry');
+ assert(landscape.group.getObjectByName('supplied-woodland-trees').children.some(o=>o.visible),'Winter and summer trees remain available in a zoomed orthographic view');
+ if(name!=='severograd'){assert(landscape.group.getObjectByName('supplied-verge-bushes').children.some(o=>o.visible),'Bush LOD uses orthographic span, not camera height');assert(landscape.group.getObjectByName('conforming-forest-floor').children.some(o=>o.visible),'Ground patches use the same orthographic LOD metric');}
+ const closeSurvey=landscape.stats.visibleTriangles;landscape.update({camera:survey,quality:3,wind:terrain.wind});assert(landscape.stats.visibleTriangles<=closeSurvey,'CAD view preserves performance quality limits');
  const time=landscape.uniforms.time.value;terrain.update({dt:1/60,camera});landscape.update({camera,wind:terrain.wind,calm:true});assert.equal(landscape.uniforms.time.value,time,'Reduced motion holds the asset pose');
  landscape.setVisible(false);assert(living.trees.visible,'Hiding the supplied layer restores the original trees');landscape.setVisible(true);assert(!living.trees.visible);
  const resources=new Set;landscape.group.traverse(o=>{if(o.isMesh){resources.add(o.geometry);resources.add(o.material);if(o.customDepthMaterial)resources.add(o.customDepthMaterial);}});
  const disposed=new Map;for(const r of resources)r.addEventListener('dispose',()=>disposed.set(r,(disposed.get(r)||0)+1));
- reports.push({name,trees:landscape.stats.trees,flowers:landscape.stats.flowers,sticks:landscape.stats.sticks,patches:landscape.stats.patches,patchVertices,draws:landscape.stats.draws,triangles:landscape.stats.triangles});
+ reports.push({name,trees:landscape.stats.trees,bushes:landscape.stats.bushes,flowers:landscape.stats.flowers,sticks:landscape.stats.sticks,patches:landscape.stats.patches,patchVertices,draws:landscape.stats.draws,triangles:landscape.stats.triangles});
  landscape.dispose();landscape.dispose();assert(living.trees.visible);assert(!scene.children.includes(landscape.group));for(const r of resources)assert.equal(disposed.get(r),1,'Every owned rendered resource is released once');
  // A base switch during loading must not restore trees into the wrong scene.
  const pending=[];const late=createLandscapeAssets({scene,loadGLTF:url=>new Promise(resolve=>pending.push({url,resolve})),loadTexture});late.setEnvironment({name,base,terrain,living});const loading=late.loadAssets();late.setEnvironment({name:'studio'});late.dispose();
@@ -88,4 +103,4 @@ for(const name of ['fort-halden','shiosaki','severograd']){
 }
 material.dispose();
 console.log(JSON.stringify({scope:'Shipped GLB structure, real-base placement and lifecycle; image pixels and GPU output are not assessed',reports},null,2));
-console.log('PASS: source node names, batched loading, planted roots, pavement/water exclusion, coastal/winter selection, GPU-only wind buffers, quality budgets, late-load teardown and original-tree restoration.');
+console.log('PASS: real winter trees and bush source meshes, batched loading, planted roots, full foliage/wind clearances, pavement/water exclusion, coastal/winter selection, GPU-only wind buffers, quality budgets, late-load teardown and original-tree restoration.');

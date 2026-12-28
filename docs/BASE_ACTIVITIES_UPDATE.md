@@ -2,6 +2,13 @@
 
 28 December 2026. This update builds on the published Realtime Grass and automatic wind release.
 
+This describes the earlier base-activities release. The subsequent
+[supplied-assets update](UPLOADED_ASSETS_UPDATE.md) enables the uploaded Jeep and
+Tall Bush, adds workshop storage and natural clutter, and replaces the extra
+Severograd trees with complete supplied winter variants. Its source-status
+section supersedes the pending Jeep/bush entries below. Bus and truck sources
+remain pending.
+
 ## Available in the base explorer
 
 Two original website aircraft are parked at full scale in each operational base scene. Selection follows the base's recorded squadrons in `data/world.js` and checks the equipment's existing operator list. Existing records and their established/proposed status are preserved.

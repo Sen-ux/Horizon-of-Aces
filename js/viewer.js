@@ -18,8 +18,8 @@ import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20
 import {createLivingAirfield} from './living-airfield.js?v=20261228-base-life';
 import {createHorizonVolume} from './horizon-volume.js?v=20261228-base-life';
 import {createEngineExhaust} from './exhaust-effects.js?v=20261228-exhaust';
-import {createLandscapeAssets} from './landscape-assets.js?v=20261228-base-life';
-import {createBaseExplorer} from './base-explorer.js?v=20261228-base-life';
+import {createLandscapeAssets} from './landscape-assets.js?v=20261228-supplied-assets';
+import {createBaseExplorer} from './base-explorer.js?v=20261228-supplied-assets';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];const H_=window.HOA;
 /* solid parts need no picture to cast a shadow; without this the shadow pass kept the last vehicle's picture in memory */
 Object.getPrototypeOf(T.Mesh.prototype).onBeforeShadow=function(r,o,c,s,g,m){if(m&&!(m.alphaTest>0))m.map=null};
