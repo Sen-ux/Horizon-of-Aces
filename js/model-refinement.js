@@ -195,4 +195,4 @@ export function refineModelGeometry({model,item={},maxAddedTriangles=18000}={}){
   return {stats,dispose(){if(disposed)return;disposed=true;for(const{mesh,original,refined}of changes){if(mesh.geometry===refined)mesh.geometry=original;refined.dispose();}changes.length=0;}};
 }
 
-export {refineBaseGeometry} from './building-details.js?v=20261228-base-life';
+export {refineBaseGeometry} from './building-details.js?v=20261229-hangar-interior';

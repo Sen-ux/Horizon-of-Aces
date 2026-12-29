@@ -3,7 +3,7 @@
    camera round it, and only the turntable turns the vehicle. The surroundings light the model, and wet ground reflects both. Ships and
    airborne giants get an open sky. Only one model is held in memory, and drawing stops when the hangar is closed. */
 import * as T from './vendor/three.min.js';
-import {BASES,load as loadBase,uni,reset as resetBases} from './bases.js?v=20261228-base-life';
+import {BASES,load as loadBase,uni,reset as resetBases} from './bases.js?v=20261229-hangar-interior';
 import {createAtmosphere} from './atmosphere.js?v=20261228-startup-access';
 import {RenderBudget,waterGeometry,WATER_VERTEX,paintMaterial,setGlassQuality,refineSurfaceNormals} from './rendering.js?v=20261228-2k';
 import {isModelTexture,prepareModelTexture} from './model-textures.js?v=20261228-2k';
@@ -14,7 +14,7 @@ import {createEnvironmentMaterials} from './environment-materials.js?v=20261228-
 import {createAirfieldDressing} from './airfield-dressing.js?v=20261228-terrain';
 import {createTerrain} from './terrain.js?v=20261228-grass';
 import {createBasePerimeter} from './base-perimeter.js?v=20261228-field-audio';
-import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20261228-base-life';
+import {refineModelGeometry,refineBaseGeometry} from './model-refinement.js?v=20261229-hangar-interior';
 import {createLivingAirfield} from './living-airfield.js?v=20261228-base-life';
 import {createHorizonVolume} from './horizon-volume.js?v=20261228-base-life';
 import {createEngineExhaust} from './exhaust-effects.js?v=20261228-exhaust';

@@ -74,6 +74,9 @@ function placementCandidates(base){
 function materialFor(source,base){
   const m=source.clone(),nation=base.B?.f||'',tints={veyra:'#b8bdb8',darsen:'#aab6bf',vostral:'#a9b1b9',seiran:'#c6cccb','vulture-aviation':'#a4aaa5',ostavia:'#a6ada3',karska:'#c2c7c4',rensia:'#b2bbb4',valenne:'#c1c2bc',avelorn:'#b4bfc0'};
   if(/wall_cladding|door_cladding|roof_cladding/.test(m.name))m.color.multiply(new T.Color(tints[nation]||'#bec3bd'));
+  // Retain original transparent windows and floor overlays. Opaque shell panels
+  // and structure must remain visible from within the hangar, at every LOD.
+  if(!m.transparent&&!/floor|marking/i.test(m.name||'')){m.side=T.DoubleSide;m.shadowSide=T.DoubleSide;}
   if(m.emissiveIntensity)m.emissiveIntensity=Math.min(m.emissiveIntensity,.65);
   const cut=base.solids.find(o=>o.material?.uniforms?.cut)?.material.uniforms.cut;
   if(cut){m.onBeforeCompile=shader=>{
