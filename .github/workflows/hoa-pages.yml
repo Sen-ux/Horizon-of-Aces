@@ -1,0 +1,132 @@
+name: Deploy Horizon of Aces
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hoa-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download and verify the exact commit archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/hoa-${GITHUB_SHA}.tar.gz"
+          src="$RUNNER_TEMP/hoa-source"
+          url="https://codeload.github.com/${GITHUB_REPOSITORY}/tar.gz/${GITHUB_SHA}"
+          ok=false
+          for attempt in 1 2 3; do
+            echo "Archive download attempt $attempt of 3 ($GITHUB_SHA)"
+            rm -f "$archive.part"
+            if curl --proto '=https' --proto-redir '=https' --fail --location --silent --show-error \
+                --connect-timeout 20 --max-time 360 --speed-limit 1024 --speed-time 90 \
+                --output "$archive.part" "$url" && \
+                gzip -t "$archive.part" && tar -tzf "$archive.part" > /dev/null; then
+              mv "$archive.part" "$archive"
+              ok=true
+              break
+            fi
+            if (( attempt < 3 )); then sleep "$((attempt * 10))"; fi
+          done
+          if [[ "$ok" != true ]]; then
+            echo '::error::Could not download a complete repository archive after three attempts.'
+            exit 1
+          fi
+          mkdir -p "$src"
+          tar -xzf "$archive" --directory "$src" --strip-components=1 --no-same-owner --no-same-permissions
+          rm -f "$archive"
+          test -s "$src/index.html"
+          echo "Verified archive for $GITHUB_SHA"
+
+      - name: Set up Node.js for existing tests
+        uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Validate site and protected model corrections
+        shell: bash
+        working-directory: ${{ runner.temp }}/hoa-source
+        run: |
+          set -euo pipefail
+          node --version
+          node tools/validate.mjs
+          node tools/model-check.mjs
+          node tools/gun-models-check.mjs
+          node tools/model-corrections-check.mjs
+          node tools/cockpit-clearance-check.mjs
+
+      - name: Package production website without changing assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/hoa-source"
+          site="$GITHUB_WORKSPACE/_site"
+          mkdir -p "$site"
+          cp -a -- "$src"/{assets,css,data,js,docs,index.html} "$site/"
+          shopt -s nullglob
+          tracks=("$src"/*.mp3)
+          if (( ${#tracks[@]} == 0 )); then
+            echo '::error::The root music files are missing.'
+            exit 1
+          fi
+          cp -a -- "${tracks[@]}" "$site/"
+          touch "$site/.nojekyll"
+          for file in CNAME robots.txt sitemap.xml favicon.ico; do
+            if [[ -f "$src/$file" ]]; then cp -a -- "$src/$file" "$site/"; fi
+          done
+          if [[ -n "$(find "$site" \( -type l -o -type f -links +1 \) -print -quit)" ]]; then
+            echo '::error::Pages artifact contains a symbolic or hard link.'
+            exit 1
+          fi
+          bytes=$(find "$site" -type f -printf '%s\n' | awk '{s+=$1} END {printf "%.0f\n", s}')
+          if (( bytes >= 1000000000 )); then
+            echo "::error::Production website is $bytes bytes; exceeds the configured 1 GB safety limit."
+            exit 1
+          fi
+          models=$(find "$site/assets/models" -name model.bin.gz -type f | wc -l)
+          files=$(find "$site" -type f | wc -l)
+          {
+            echo '## Horizon of Aces production package'
+            echo "Commit: $GITHUB_SHA"
+            echo "Files: $files | Models: $models | Music tracks: ${#tracks[@]}"
+            echo "Total uncompressed size: $bytes bytes"
+            echo 'Archive integrity and existing validation checks passed.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          include-hidden-files: true
+          retention-days: 1
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy validated artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
