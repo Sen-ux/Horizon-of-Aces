@@ -56,7 +56,7 @@ function personnelGroups(records){
 function rosterRow(p){return `<tr><td><a href="#file-${p.id}">${esc(p.name)}</a></td><td>${esc(p.call||'')}${p.title?`<br><span class="dim">${esc(p.title)}</span>`:''}</td><td>${esc([p.rank,p.role].filter(Boolean).join(', '))}</td><td>${esc(fac(p.aff).short)}</td><td>${esc(p.air)}</td></tr>`;}
 function rosterGroup(g,kind,view){
   const o=g.faction,colour=/^#[0-9a-f]{6}$/i.test(o.col||'')?o.col:'#94a5b1',titleId='roster-'+o.id;
-  const heading=`<header class="roster-heading"><a href="#${kind}-${o.id}" class="roster-faction-link">${flag(o.id,'roster-flag')}<span><h3 id="${titleId}">${esc(o.name)}</h3><span class="roster-total">${g.people.length} ${g.people.length===1?'file':'files'}</span></span></a></header>`;
+  const heading=`<header class="roster-heading"><a href="#${kind}-${o.id}" class="roster-faction-link">${flag(o.id,'roster-flag')}<div><h3 id="${titleId}">${esc(o.name)}</h3><span class="roster-total">${g.people.length} ${g.people.length===1?'file':'files'}</span></div></a></header>`;
   const contents=view==='grid'?`<div class="roster-cards">${g.people.map(pCard).join('')}</div>`:`<div class="scroll"><table class="plist" aria-labelledby="${titleId}"><thead><tr><th scope="col">Name</th><th scope="col">Callsign</th><th scope="col">Rank and role</th><th scope="col">Affiliation</th><th scope="col">Aircraft or unit</th></tr></thead><tbody>${g.people.map(rosterRow).join('')}</tbody></table></div>`;
   return `<section class="roster-affiliation" aria-labelledby="${titleId}" data-roster-aff="${o.id}" style="--roster-accent:${colour}">${heading}${contents}</section>`;
 }
